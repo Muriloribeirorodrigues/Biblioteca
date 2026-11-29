@@ -188,10 +188,18 @@ public class EmpregadoC {
 
         System.out.println("Livros disponiveis para emprestimo:");
 
+        boolean livrosparaemprestimo = false;
+
         for (Livro livro : biblioteca.getVetBiblioteca()) {
             if (livro.getQuantidade() > 0) {
                 System.out.println("- " + livro.getNomeDoLivro());
+                livrosparaemprestimo = true;
             }
+        }
+
+        if(!livrosparaemprestimo){
+            System.out.println("Sem livros disponiveis para emprestimo");
+            return;
         }
 
         String nomeLivro = ValidadorM.lerTextoObrigatorio(
