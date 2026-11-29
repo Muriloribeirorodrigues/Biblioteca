@@ -45,4 +45,12 @@ public class EmprestimoC {
 
         return false;
     }
+
+    public boolean EmprestimoAtivo(){
+            if(vetEmprestimo.isEmpty()){
+                System.out.println("Nao existe emprestimo ativo");
+                return true;
+            }
+        return false;
+    }
 }

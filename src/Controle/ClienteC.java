@@ -162,8 +162,8 @@ public class ClienteC {
             }
         }
     } 
-    public void DevolverLivro(BibliotecaC biblioteca, EmpregadoC empregado, EmprestimoC emprestimos, Scanner sc){
-        if (SemClientes()) {
+    public void DevolverLivro(EmprestimoC emprestimos, Scanner sc){
+        if (emprestimos.EmprestimoAtivo()) {
             return;
         }
         if(emprestimos.getVetEmprestimo().isEmpty()){
