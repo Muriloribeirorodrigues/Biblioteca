@@ -14,10 +14,6 @@ public class EmpregadoC {
 
     }
 
-    public void CadastroDadosPessoais(EmpregadoM dpm){
-        vetEmpregado.add(dpm);
-    }
-
     public void CadastrarEmpregado(Scanner sc){
 
         String CPF = ValidadorM.lerCPF(sc, "CPF: ");
@@ -251,13 +247,16 @@ public class EmpregadoC {
         if (SemEmprestimo(emprestimos)){
             return;
         }
+        int encontrado = 0;
         for (EmprestimoM emprestimo : emprestimos.getVetEmprestimo()) {
             if (emprestimo.isAtivo() && emprestimo.getCliente().isAtivo()) {
                 System.out.println(emprestimo);
-                return;
+                encontrado++;
             }
         }
-        System.out.println("Sem emprestimos ativos");
+        if(encontrado == 0){
+            System.out.println("Sem emprestimos ativos");
+        }
     }
     public void ConsultarEmprestimoPorCPF(EmprestimoC emprestimos, Scanner sc){
         if (SemEmprestimo(emprestimos)){
