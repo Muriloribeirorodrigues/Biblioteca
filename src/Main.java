@@ -52,7 +52,7 @@ public class Main {
                 case 2 -> executar(() -> biblioteca.ListarLivro());
                 case 3 -> executar(() -> biblioteca.BuscarLivro(sc));
                 case 4 -> executar(() -> biblioteca.RemoveLivro(sc, emprestimo));
-                case 5 -> executar(() -> biblioteca.AtualizarDadosLivro(sc));
+                case 5 -> executar(() -> biblioteca.AtualizarDadosLivro(sc, emprestimo));
                 case 6 -> executar(() -> biblioteca.AlterarEstoque(sc));
                 case 7 -> executar(() -> biblioteca.ListarLivroPor(sc));
                 case 8 -> System.out.println("Voltando ao menu principal...");
