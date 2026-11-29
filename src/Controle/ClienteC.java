@@ -18,11 +18,11 @@ public class ClienteC {
         vetClientes.add(dpm);
     }
 
-    public void CadastrarCliente(Scanner sc){
+    public void cadastrarCliente(Scanner sc){
 
         String CPF = ValidadorM.lerCPF(sc, "CPF: ");
         
-        ClienteM existente = BuscaClientesPorCPFIncluindoInativos(CPF);
+        ClienteM existente = buscaClientesPorCPFIncluindoInativos(CPF);
 
         if (existente != null){
             if(existente.isAtivo()){
@@ -58,7 +58,7 @@ public class ClienteC {
     }
 
     public void listarClientes() {
-        if (SemClientes()) {
+        if (semClientes()) {
             return;
         }
         for (ClienteM cliente : vetClientes) {
@@ -68,12 +68,12 @@ public class ClienteC {
         }
     }
 
-    public void BuscarClientePorCPF(Scanner sc){
-        if (SemClientes()) {
+    public void buscarClientePorCPF(Scanner sc){
+        if (semClientes()) {
             return;
         }
         String cpfFormatado = ValidadorM.lerCPF(sc, "Digite o CPF do cliente que deseja buscar: ");
-        ClienteM cliente = BuscarPorCPF(cpfFormatado);
+        ClienteM cliente = buscarPorCPF(cpfFormatado);
         if(cliente == null){
             System.out.println("Cliente nao encontrado");
             return;
@@ -81,7 +81,7 @@ public class ClienteC {
         cliente.PrintCliente();
     }
 
-    public ClienteM BuscarPorCPF(String cpf){
+    public ClienteM buscarPorCPF(String cpf){
         for (ClienteM cliente : vetClientes) {
             if (cliente.getCPF().equals(cpf) && cliente.isAtivo()) {
                 return cliente;
@@ -90,7 +90,7 @@ public class ClienteC {
         return null;
     }
 
-    private ClienteM BuscaClientesPorCPFIncluindoInativos(String cpf){
+    private ClienteM buscaClientesPorCPFIncluindoInativos(String cpf){
         for(ClienteM cliente : vetClientes){
             if(cliente.getCPF().equals(cpf)){
                 return cliente;
@@ -99,12 +99,12 @@ public class ClienteC {
         return null;
     }
 
-    public void RemoverClientePorCPF(Scanner sc, EmprestimoC emprestimos){
-        if (SemClientes()) {
+    public void removerClientePorCPF(Scanner sc, EmprestimoC emprestimos){
+        if (semClientes()) {
             return;
         }
         String cpf = ValidadorM.lerCPF(sc, "Digite o cpf do cliente que deseja remover: ");
-        ClienteM cliente = BuscarPorCPF(cpf);
+        ClienteM cliente = buscarPorCPF(cpf);
         if(cliente == null){
             System.out.println("Cliente nao encontrado");
                 return;
@@ -117,12 +117,12 @@ public class ClienteC {
         System.out.println("Cliente removido com sucesso!");
     }
 
-    public void AtualizarDadosCliente(Scanner sc){
-        if (SemClientes()) {
+    public void atualizarDadosCliente(Scanner sc){
+        if (semClientes()) {
             return;
         }
         String cpfcliente = ValidadorM.lerCPF(sc,"Digite o CPF do cliente que deseja atualizar: ");
-        ClienteM cliente = BuscarPorCPF(cpfcliente);
+        ClienteM cliente = buscarPorCPF(cpfcliente);
             if(cliente == null){
                 System.out.println("Cliente nao encontrado");
                 return;
@@ -151,19 +151,20 @@ public class ClienteC {
                 case 4 -> {cliente.setSexo(ValidadorM.lerSexo(sc, "Digite o novo sexo do cliente: "));
                     System.out.println("Alteracao feita com sucesso");
                 }
-                case 5 -> {cliente.setNome(ValidadorM.lerTextoSemNumero(sc, "Digite o novo nome do cliente: "));
-                           cliente.setTelefone(ValidadorM.lerTelefone(sc, "Digite o novo telefone do cliente: "));
-                           cliente.setNascimento(ValidadorM.lerData(sc, "Digite a nova data de nascimento do cliente: "));
-                           cliente.setSexo(ValidadorM.lerSexo(sc, "Digite o novo sexo do cliente: "));
-                           System.out.println("Alteracao feita com sucesso");
+                case 5 -> {
+                    cliente.setNome(ValidadorM.lerTextoSemNumero(sc, "Digite o novo nome do cliente: "));
+                    cliente.setTelefone(ValidadorM.lerTelefone(sc, "Digite o novo telefone do cliente: "));
+                    cliente.setNascimento(ValidadorM.lerData(sc, "Digite a nova data de nascimento do cliente: "));
+                    cliente.setSexo(ValidadorM.lerSexo(sc, "Digite o novo sexo do cliente: "));
+                    System.out.println("Alteracao feita com sucesso");
                 }
                 case 6 -> System.out.println("Voltar");
                 default -> System.out.println("Opcao invalida");
             }
         }
     } 
-    public void DevolverLivro(EmprestimoC emprestimos, Scanner sc){
-        if (emprestimos.EmprestimoAtivo()) {
+    public void devolverLivro(EmprestimoC emprestimos, Scanner sc){
+        if (emprestimos.emprestimoAtivo()) {
             return;
         }
         if(emprestimos.getVetEmprestimo().isEmpty()){
@@ -189,8 +190,8 @@ public class ClienteC {
         }
         System.out.println("Emprestimo nao encontrado para esse cliente");
     }
-    public void ConsultarEmprestimoPorCPF(EmpregadoC empregado, EmprestimoC emprestimos, Scanner sc){
-        if (SemClientes()) {
+    public void consultarEmprestimoPorCPF(EmpregadoC empregado, EmprestimoC emprestimos, Scanner sc){
+        if (semClientes()) {
             return;
         }
         if(emprestimos.getVetEmprestimo().isEmpty()){
@@ -209,7 +210,7 @@ public class ClienteC {
             System.out.println("Nao existe emprestimo para o CPF informado.");
         }
     }
-    private boolean SemClientes(){
+    private boolean semClientes(){
         for(ClienteM cliente : vetClientes){
             if(cliente.isAtivo()){
                 return false;
@@ -218,7 +219,7 @@ public class ClienteC {
         System.out.println("Sem clientes ativos");
         return true;
     }
-    public void ReativarCadastro(Scanner sc){
+    public void reativarCadastro(Scanner sc){
         boolean encontrou = false;
         for(ClienteM cliente : vetClientes){
             if(!cliente.isAtivo()){
