@@ -151,11 +151,12 @@ public class ClienteC {
                 case 4 -> {cliente.setSexo(ValidadorM.lerSexo(sc, "Digite o novo sexo do cliente: "));
                     System.out.println("Alteracao feita com sucesso");
                 }
-                case 5 -> {cliente.setNome(ValidadorM.lerTextoSemNumero(sc, "Digite o novo nome do cliente: "));
-                           cliente.setTelefone(ValidadorM.lerTelefone(sc, "Digite o novo telefone do cliente: "));
-                           cliente.setNascimento(ValidadorM.lerData(sc, "Digite a nova data de nascimento do cliente: "));
-                           cliente.setSexo(ValidadorM.lerSexo(sc, "Digite o novo sexo do cliente: "));
-                           System.out.println("Alteracao feita com sucesso");
+                case 5 -> {
+                    cliente.setNome(ValidadorM.lerTextoSemNumero(sc, "Digite o novo nome do cliente: "));
+                    cliente.setTelefone(ValidadorM.lerTelefone(sc, "Digite o novo telefone do cliente: "));
+                    cliente.setNascimento(ValidadorM.lerData(sc, "Digite a nova data de nascimento do cliente: "));
+                    cliente.setSexo(ValidadorM.lerSexo(sc, "Digite o novo sexo do cliente: "));
+                    System.out.println("Alteracao feita com sucesso");
                 }
                 case 6 -> System.out.println("Voltar");
                 default -> System.out.println("Opcao invalida");
