@@ -14,15 +14,11 @@ public class ClienteC {
         this.vetClientes = new ArrayList<ClienteM>();
     }
 
-    public void CadastroDadosPessoais(ClienteM dpm) {
-        vetClientes.add(dpm);
-    }
-
-    public void CadastrarCliente(Scanner sc){
+    public void cadastrarCliente(Scanner sc){
 
         String CPF = ValidadorM.lerCPF(sc, "CPF: ");
         
-        ClienteM existente = BuscaClientesPorCPFIncluindoInativos(CPF);
+        ClienteM existente = buscaClientesPorCPFIncluindoInativos(CPF);
 
         if (existente != null){
             if(existente.isAtivo()){
@@ -58,30 +54,30 @@ public class ClienteC {
     }
 
     public void listarClientes() {
-        if (SemClientes()) {
+        if (semClientes()) {
             return;
         }
         for (ClienteM cliente : vetClientes) {
             if(cliente.isAtivo()){
-                cliente.PrintCliente();
+                cliente.printCliente();
             }
         }
     }
 
     public void BuscarClientePorCPF(Scanner sc){
-        if (SemClientes()) {
+        if (semClientes()) {
             return;
         }
         String cpfFormatado = ValidadorM.lerCPF(sc, "Digite o CPF do cliente que deseja buscar: ");
-        ClienteM cliente = BuscarPorCPF(cpfFormatado);
+        ClienteM cliente = buscarPorCPF(cpfFormatado);
         if(cliente == null){
             System.out.println("Cliente nao encontrado");
             return;
         }
-        cliente.PrintCliente();
+        cliente.printCliente();
     }
 
-    public ClienteM BuscarPorCPF(String cpf){
+    public ClienteM buscarPorCPF(String cpf){
         for (ClienteM cliente : vetClientes) {
             if (cliente.getCPF().equals(cpf) && cliente.isAtivo()) {
                 return cliente;
@@ -90,7 +86,7 @@ public class ClienteC {
         return null;
     }
 
-    private ClienteM BuscaClientesPorCPFIncluindoInativos(String cpf){
+    private ClienteM buscaClientesPorCPFIncluindoInativos(String cpf){
         for(ClienteM cliente : vetClientes){
             if(cliente.getCPF().equals(cpf)){
                 return cliente;
@@ -99,12 +95,12 @@ public class ClienteC {
         return null;
     }
 
-    public void RemoverClientePorCPF(Scanner sc, EmprestimoC emprestimos){
-        if (SemClientes()) {
+    public void removerClientePorCPF(Scanner sc, EmprestimoC emprestimos){
+        if (semClientes()) {
             return;
         }
         String cpf = ValidadorM.lerCPF(sc, "Digite o cpf do cliente que deseja remover: ");
-        ClienteM cliente = BuscarPorCPF(cpf);
+        ClienteM cliente = buscarPorCPF(cpf);
         if(cliente == null){
             System.out.println("Cliente nao encontrado");
                 return;
@@ -117,12 +113,12 @@ public class ClienteC {
         System.out.println("Cliente removido com sucesso!");
     }
 
-    public void AtualizarDadosCliente(Scanner sc){
-        if (SemClientes()) {
+    public void atualizarDadosCliente(Scanner sc){
+        if (semClientes()) {
             return;
         }
         String cpfcliente = ValidadorM.lerCPF(sc,"Digite o CPF do cliente que deseja atualizar: ");
-        ClienteM cliente = BuscarPorCPF(cpfcliente);
+        ClienteM cliente = buscarPorCPF(cpfcliente);
             if(cliente == null){
                 System.out.println("Cliente nao encontrado");
                 return;
@@ -163,7 +159,7 @@ public class ClienteC {
             }
         }
     } 
-    public void DevolverLivro(EmprestimoC emprestimos, Scanner sc){
+    public void devolverLivro(EmprestimoC emprestimos, Scanner sc){
         boolean emprestimoAtivo = false;
         for(EmprestimoM emprestimo : emprestimos.getVetEmprestimo()){
             if(emprestimo.isAtivo()){
@@ -194,8 +190,8 @@ public class ClienteC {
         }
         System.out.println("Emprestimo nao encontrado para esse cliente");
     }
-    public void ConsultarEmprestimosAtivosPorCPF(EmprestimoC emprestimos, Scanner sc){
-        if (SemClientes()) {
+    public void consultarEmprestimosAtivosPorCPF(EmprestimoC emprestimos, Scanner sc){
+        if (semClientes()) {
             return;
         }
         if(emprestimos.getVetEmprestimo().isEmpty()){
@@ -214,7 +210,7 @@ public class ClienteC {
             System.out.println("Nao existe emprestimo para o CPF informado.");
         }
     }
-    public void ConsultarHistoricoDeEmprestimoPorCPF(EmprestimoC emprestimos, Scanner sc){
+    public void consultarHistoricoDeEmprestimoPorCPF(EmprestimoC emprestimos, Scanner sc){
         if (SemEmprestimo(emprestimos)){
             return;
         }
@@ -230,7 +226,7 @@ public class ClienteC {
         System.out.println("Nao existe emprestimo para o CPF informado.");
         }
     }
-    public void ConsultarEmprestimoPorCPF(EmprestimoC emprestimos, Scanner sc){
+    public void consultarEmprestimoPorCPF(EmprestimoC emprestimos, Scanner sc){
         if(SemEmprestimo(emprestimos)){
             return;
         }
@@ -242,8 +238,8 @@ public class ClienteC {
 
             opcao = ValidadorM.lerInt(sc);
             switch(opcao){
-                case 1 -> ConsultarEmprestimosAtivosPorCPF(emprestimos, sc);
-                case 2 -> ConsultarHistoricoDeEmprestimoPorCPF(emprestimos, sc);
+                case 1 -> consultarEmprestimosAtivosPorCPF(emprestimos, sc);
+                case 2 -> consultarHistoricoDeEmprestimoPorCPF(emprestimos, sc);
                 case 3 -> System.out.println("Voltar");
                 default -> System.out.println("Opcao invalida");
             }
@@ -258,7 +254,7 @@ public class ClienteC {
 
         return false;
     }   
-    private boolean SemClientes(){
+    private boolean semClientes(){
         for(ClienteM cliente : vetClientes){
             if(cliente.isAtivo()){
                 return false;
@@ -267,11 +263,11 @@ public class ClienteC {
         System.out.println("Sem clientes ativos");
         return true;
     }
-    public void ReativarCadastro(Scanner sc){
+    public void reativarCadastro(Scanner sc){
         boolean encontrou = false;
         for(ClienteM cliente : vetClientes){
             if(!cliente.isAtivo()){
-                cliente.PrintCliente();
+                cliente.printCliente();
                 encontrou = true;
             }
         }

@@ -48,13 +48,13 @@ public class Main {
             opcao2 = ValidadorM.lerInt(sc);
 
             switch (opcao2) {
-                case 1 -> executar(() -> biblioteca.CadastrarLivro(sc));
-                case 2 -> executar(() -> biblioteca.ListarLivro());
-                case 3 -> executar(() -> biblioteca.BuscarLivro(sc));
-                case 4 -> executar(() -> biblioteca.RemoveLivro(sc, emprestimo));
-                case 5 -> executar(() -> biblioteca.AtualizarDadosLivro(sc));
-                case 6 -> executar(() -> biblioteca.AlterarEstoque(sc));
-                case 7 -> executar(() -> biblioteca.ListarLivroPor(sc));
+                case 1 -> executar(() -> biblioteca.cadastrarLivro(sc));
+                case 2 -> executar(() -> biblioteca.listarLivro());
+                case 3 -> executar(() -> biblioteca.buscarLivro(sc));
+                case 4 -> executar(() -> biblioteca.removeLivro(sc, emprestimo));
+                case 5 -> executar(() -> biblioteca.atualizarDadosLivro(sc));
+                case 6 -> executar(() -> biblioteca.alterarEstoque(sc));
+                case 7 -> executar(() -> biblioteca.listarLivroPor(sc));
                 case 8 -> System.out.println("Voltando ao menu principal...");
                 default -> System.out.println("Opcao invalida");
             }
@@ -83,15 +83,15 @@ private static void menuEmpregado(Scanner sc, EmpregadoC empregado, BibliotecaC 
         switch (opcao2){
 
         
-        case 1 -> executar(() -> empregado.CadastrarEmpregado(sc));
-        case 2 -> executar(() -> empregado.ListarEmpregado());
-        case 3 -> executar(() -> empregado.BuscarEmpregado(sc));
-        case 4 -> executar(() -> empregado.RemoveEmpregado(sc, emprestimo));
-        case 5 -> executar(() -> empregado.AtualizarDadosEmpregado(sc));
-        case 6 -> executar(() -> empregado.EmprestarLivros(biblioteca, cliente, emprestimo, sc));
-        case 7 -> executar(() -> empregado.ListarEmprestimos(sc, emprestimo));
-        case 8 -> executar(() -> empregado.ConsultarEmprestimoPorCPF(emprestimo, sc));
-        case 9 -> executar(() -> empregado.ReativarCadastro(sc));
+        case 1 -> executar(() -> empregado.cadastrarEmpregado(sc));
+        case 2 -> executar(() -> empregado.listarEmpregado());
+        case 3 -> executar(() -> empregado.buscarEmpregado(sc));
+        case 4 -> executar(() -> empregado.removeEmpregado(sc, emprestimo));
+        case 5 -> executar(() -> empregado.atualizarDadosEmpregado(sc));
+        case 6 -> executar(() -> empregado.emprestarLivros(biblioteca, cliente, emprestimo, sc));
+        case 7 -> executar(() -> empregado.listarEmprestimos(sc, emprestimo));
+        case 8 -> executar(() -> empregado.consultarEmprestimoPorCPF(emprestimo, sc));
+        case 9 -> executar(() -> empregado.reativarCadastro(sc));
         case 10 -> System.out.println("Voltando ao menu principal...");
         default -> System.out.println("Opcao invalida");
         }
@@ -116,14 +116,14 @@ private static void menuEmpregado(Scanner sc, EmpregadoC empregado, BibliotecaC 
         opcao2 = ValidadorM.lerInt(sc);
 
             switch (opcao2) {
-                case 1 -> executar(() -> cliente.CadastrarCliente(sc));
+                case 1 -> executar(() -> cliente.cadastrarCliente(sc));
                 case 2 -> executar(() -> cliente.listarClientes());
                 case 3 -> executar(() -> cliente.BuscarClientePorCPF(sc));
-                case 4 -> executar(() -> cliente.RemoverClientePorCPF(sc, emprestimo));
-                case 5 -> executar(() -> cliente.AtualizarDadosCliente(sc));
-                case 6 -> executar(() -> cliente.DevolverLivro(emprestimo, sc));
-                case 7 -> executar(() -> cliente.ConsultarEmprestimoPorCPF(emprestimo, sc));
-                case 8 -> executar(() -> cliente.ReativarCadastro(sc));
+                case 4 -> executar(() -> cliente.removerClientePorCPF(sc, emprestimo));
+                case 5 -> executar(() -> cliente.atualizarDadosCliente(sc));
+                case 6 -> executar(() -> cliente.devolverLivro(emprestimo, sc));
+                case 7 -> executar(() -> cliente.consultarEmprestimoPorCPF(emprestimo, sc));
+                case 8 -> executar(() -> cliente.reativarCadastro(sc));
                 case 9 -> System.out.println("Voltando ao menu principal...");
                 default -> System.out.println("Opcao invalida");
             }

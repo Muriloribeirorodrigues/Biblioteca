@@ -51,7 +51,7 @@ public class Livro {
           Quantidade = quantidade;
      }
 
-     public void PrintBiblioteca(){
+     public void printBiblioteca(){
           System.out.println("NomeDoLivro: "+this.getNomeDoLivro());
           System.out.println("Autor: "+this.getAutor());
           System.out.println("Genero: "+this.getGenero());
