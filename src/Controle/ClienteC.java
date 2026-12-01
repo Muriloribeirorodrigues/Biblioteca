@@ -164,8 +164,8 @@ public class ClienteC {
         }
     } 
     public void devolverLivro(EmprestimoC emprestimos, Scanner sc){
-        if(emprestimos.emprestimoAtivo()){
-            System.out.println("Não ha emprestimos registrados");
+        if (!emprestimos.emprestimosAtivos()) {
+            System.out.println("Sem emprestimos ativos");
             return;
         }
         String cpfFormatado = ValidadorM.lerCPF(sc, "Digite o CPF do cliente que deseja devolver o livro: ");

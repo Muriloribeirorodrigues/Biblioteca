@@ -1,8 +1,8 @@
 package Controle;
 import BibliotecaM.*;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.time.LocalDateTime;
 
 public class EmpregadoC {
     private ArrayList<EmpregadoM> vetEmpregado;
@@ -184,10 +184,18 @@ public class EmpregadoC {
 
         System.out.println("Livros disponiveis para emprestimo:");
 
+        boolean existelivroparaemprestimo = false;
+
         for (Livro livro : biblioteca.getVetBiblioteca()) {
             if (livro.getQuantidade() > 0) {
                 System.out.println("- " + livro.getNomeDoLivro());
+                existelivroparaemprestimo = true;
             }
+        }
+
+        if(!existelivroparaemprestimo){
+            System.out.println("Nao existem livros disponiveis para emprestimo");
+            return;
         }
 
 
