@@ -164,10 +164,7 @@ public class ClienteC {
         }
     } 
     public void devolverLivro(EmprestimoC emprestimos, Scanner sc){
-        if (emprestimos.emprestimoAtivo()) {
-            return;
-        }
-        if(emprestimos.getVetEmprestimo().isEmpty()){
+        if(emprestimos.emprestimoAtivo()){
             System.out.println("Não ha emprestimos registrados");
             return;
         }

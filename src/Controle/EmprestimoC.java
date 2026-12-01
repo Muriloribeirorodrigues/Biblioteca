@@ -47,10 +47,13 @@ public class EmprestimoC {
     }
 
     public boolean emprestimoAtivo(){
-            if(vetEmprestimo.isEmpty()){
+            
+        for(EmprestimoM emprestimo : vetEmprestimo){
+            if(emprestimo.isAtivo()){
                 System.out.println("Nao existe emprestimo ativo");
                 return true;
             }
+        }
         return false;
     }
 }
