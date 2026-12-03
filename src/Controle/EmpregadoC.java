@@ -3,11 +3,15 @@ import BibliotecaM.*;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Collections;
 
 public class EmpregadoC {
     private ArrayList<EmpregadoM> vetEmpregado;
 
-
+    public List<EmpregadoM> getVetEmpregado(){
+        return Collections.unmodifiableList(vetEmpregado);
+    }
 
     public EmpregadoC(){
         vetEmpregado = new ArrayList<EmpregadoM>();
@@ -248,9 +252,9 @@ public class EmpregadoC {
             null
         );
 
-        emprestimo.registrarEmprestimo(novoEmprestimo);
 
         livroSelecionado.emprestarExemplar();
+        emprestimo.registrarEmprestimo(novoEmprestimo);
 
         System.out.println("Emprestimo realizado com sucesso!");
     }

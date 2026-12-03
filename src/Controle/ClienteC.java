@@ -2,12 +2,14 @@ package Controle;
 import BibliotecaM.*;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.List;
+import java.util.Collections;
 
 public class ClienteC {
     private ArrayList<ClienteM> vetClientes;
 
-    public ArrayList<ClienteM> getVetClientes() {
-        return vetClientes;
+    public List<ClienteM> getVetClientes() {
+        return Collections.unmodifiableList(vetClientes);
     }
 
     public ClienteC() {
