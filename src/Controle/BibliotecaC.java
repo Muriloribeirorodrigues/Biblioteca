@@ -125,11 +125,13 @@ public class BibliotecaC {
 
                     switch(opcao){
                         case 1 -> {System.out.println("Quanto Livro deseja adicionar? ");
-                            livro.adicionarEstoque(sc);
+                        int quantidade = ValidadorM.lerInt(sc);    
+                        livro.adicionarEstoque(quantidade);
                             return;
                         }
                         case 2 -> {System.out.println("Quantos Livro deseja retirar? ");
-                            livro.diminuirEstoque(sc);
+                            int quantidade = ValidadorM.lerInt(sc);
+                            livro.diminuirEstoque(quantidade);
                             return;
                         }
                         case 3 -> {
@@ -274,9 +276,6 @@ public class BibliotecaC {
         livro.SetAutor(novoautor);
         String novogenero = ValidadorM.lerTextoSemNumero(sc, "Digite o novo nome do genero: ");
         livro.SetGenero(novogenero);
-        System.out.println("Digite a nova quantidade do livro no estoque");
-        int novaquantidade = ValidadorM.lerInt(sc);
-        livro.setarQuantidade(novaquantidade);
         System.out.println("Alteracao feita com sucesso");
         } 
 }

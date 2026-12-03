@@ -1,5 +1,4 @@
 package BibliotecaM;
-import java.util.Scanner;
 
 public class Livro {
      private String NomeDoLivro;
@@ -70,21 +69,24 @@ public class Livro {
           Quantidade++;
      }
 
-     public void adicionarEstoque(Scanner sc){
-          int quantidadeAdicional = ValidadorM.lerInt(sc);
-          this.setQuantidade(this.getQuantidade() + quantidadeAdicional);
-          System.out.println("Foram adicionados " + quantidadeAdicional + " do livro " + this.getNomeDoLivro() + " , totalizando " + this.getQuantidade());
+     public void adicionarEstoque(int quantidade){
+          if (quantidade <= 0) {
+          throw new IllegalArgumentException(
+          "Quantidade deve ser maior que zero"
+          );
+          }
+          this.setQuantidade(this.getQuantidade() + quantidade);
      }
 
-     public void diminuirEstoque(Scanner sc){
-          int quantidadeRetirada = ValidadorM.lerInt(sc) ;
-          if (quantidadeRetirada > this.getQuantidade()){
-          System.out.println("Estoque insuficiente. Só há " + this.getQuantidade() + " unidade no estoque.");
+     public void diminuirEstoque(int quantidade){
+          if (quantidade <= 0) {
+               throw new IllegalArgumentException("Quantidade deve ser maior que zero");
           }
-          else{
-          this.setQuantidade(this.getQuantidade() - quantidadeRetirada);
-          System.out.println("Foram retirados " + quantidadeRetirada + " do livro " + this.getNomeDoLivro() + " , restando " + this.getQuantidade());
+
+          if (quantidade > Quantidade) {
+               throw new IllegalStateException("Estoque insuficiente");
           }
+          this.setQuantidade(Quantidade - quantidade);
      }
 
      public void setarQuantidade(int quantidade){
