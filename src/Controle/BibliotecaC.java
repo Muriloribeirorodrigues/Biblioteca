@@ -84,7 +84,7 @@ public class BibliotecaC {
         System.out.println("Livro removido com sucesso");
         
     }
-    public void atualizarDadosLivro(Scanner sc){
+    public void atualizarDadosLivro(Scanner sc, EmprestimoC emprestimos){
         if(semLivro()){
             return;
         }
@@ -98,10 +98,10 @@ public class BibliotecaC {
             opcao = ValidadorM.lerInt(sc);
 
             switch(opcao){
-                case 1 -> alterarNome(sc);
+                case 1 -> alterarNome(sc, emprestimos);
                 case 2 -> alterarAutor(sc);
                 case 3 -> alterarGenero(sc);
-                case 4 -> alterarTudo(sc);
+                case 4 -> alterarTudo(sc, emprestimos);
                 case 5 -> System.out.println("Voltar");
                 default -> System.out.println("Opcao invalida");
             }
@@ -218,7 +218,7 @@ public class BibliotecaC {
         }
         return false;
     }
-    public void alterarNome(Scanner sc){
+    public void alterarNome(Scanner sc, EmprestimoC emprestimos){
         String nomelivro = ValidadorM.lerTextoObrigatorio(sc, "Digite o nome do livro que deseja alterar: ");
         Livro livro = buscarPorNome(nomelivro);
         if (livro == null){
@@ -226,6 +226,10 @@ public class BibliotecaC {
             return;
         }
         String novonome = ValidadorM.lerTextoObrigatorio(sc, "Digite o novo nome do livro: ");
+        if(emprestimos.possuiEmprestimoAtivoLivro(livro)){
+            System.out.println("Livro esta emprestado no momento e nao pode ter seu nome alterado");
+            return;
+        }
         Livro existente = buscarPorNome(novonome);
         if (existente != null && existente != livro){
             System.out.println("Ja existe outro livro com esse nome");
@@ -258,7 +262,7 @@ public class BibliotecaC {
         }
         System.out.println("Livro nao cadastrado no estoque");
     }
-    public void alterarTudo(Scanner sc){
+    public void alterarTudo(Scanner sc, EmprestimoC emprestimos){
         String nomelivro = ValidadorM.lerTextoObrigatorio(sc, "Digite o nome do livro que deseja alterar: ");
         Livro livro = buscarPorNome(nomelivro);
         if (livro == null){
@@ -270,6 +274,10 @@ public class BibliotecaC {
         if (existente != null && existente != livro){
         System.out.println("Ja existe outro livro com esse nome");
         return;
+        }
+        if(emprestimos.possuiEmprestimoAtivoLivro(livro)){
+            System.out.println("Livro esta emprestado no momento e nao pode ter seu nome alterado");
+            return;
         }
         livro.SetNomeDoLivro(novonome);
         String novoautor = ValidadorM.lerTextoSemNumero(sc, "Digite o novo nome do autor: ");

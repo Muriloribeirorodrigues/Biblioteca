@@ -64,7 +64,7 @@ public class ClienteC {
         }
     }
 
-    public void BuscarClientePorCPF(Scanner sc){
+    public void buscarClientePorCPF(Scanner sc){
         if (semClientes()) {
             return;
         }

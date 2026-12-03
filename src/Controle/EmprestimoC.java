@@ -2,12 +2,14 @@ package Controle;
 import BibliotecaM.*;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.util.List;
+import java.util.Collections;
 
 public class EmprestimoC {
     private ArrayList<EmprestimoM> vetEmprestimo;
 
-    public ArrayList<EmprestimoM> getVetEmprestimo(){
-        return vetEmprestimo;
+    public List<EmprestimoM> getVetEmprestimo(){
+        return Collections.unmodifiableList(vetEmprestimo);
     }
 
     public EmprestimoC() {
@@ -45,4 +47,11 @@ public class EmprestimoC {
 
         return false;
     }
-}
+
+    public void registrarEmprestimo(EmprestimoM emprestimo){
+        if (emprestimo == null) {
+            throw new IllegalArgumentException("Emprestimo nao pode ser nulo");
+            }
+        vetEmprestimo.add(emprestimo);
+    }
+}   

@@ -118,7 +118,7 @@ private static void menuEmpregado(Scanner sc, EmpregadoC empregado, BibliotecaC 
             switch (opcao2) {
                 case 1 -> executar(() -> cliente.cadastrarCliente(sc));
                 case 2 -> executar(() -> cliente.listarClientes());
-                case 3 -> executar(() -> cliente.BuscarClientePorCPF(sc));
+                case 3 -> executar(() -> cliente.buscarClientePorCPF(sc));
                 case 4 -> executar(() -> cliente.removerClientePorCPF(sc, emprestimo));
                 case 5 -> executar(() -> cliente.atualizarDadosCliente(sc));
                 case 6 -> executar(() -> cliente.devolverLivro(emprestimo, sc));

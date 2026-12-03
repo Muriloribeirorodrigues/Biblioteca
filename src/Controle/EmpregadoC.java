@@ -248,7 +248,7 @@ public class EmpregadoC {
             null
         );
 
-        emprestimo.getVetEmprestimo().add(novoEmprestimo);
+        emprestimo.registrarEmprestimo(novoEmprestimo);
 
         livroSelecionado.setQuantidade(
             livroSelecionado.getQuantidade() - 1
