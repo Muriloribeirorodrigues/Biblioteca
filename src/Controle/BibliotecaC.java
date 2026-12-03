@@ -125,22 +125,12 @@ public class BibliotecaC {
 
                     switch(opcao){
                         case 1 -> {System.out.println("Quanto Livro deseja adicionar? ");
-                            int quantidadeAdicional = ValidadorM.lerInt(sc);
-                            livro.setQuantidade(livro.getQuantidade() + quantidadeAdicional);
-                            System.out.println("Foram adicionados " + quantidadeAdicional + " do livro " + livro.getNomeDoLivro() + " , totalizando " + livro.getQuantidade());
+                            livro.adicionarEstoque(sc);
                             return;
                         }
                         case 2 -> {System.out.println("Quantos Livro deseja retirar? ");
-                            int quantidadeRetirada = ValidadorM.lerInt(sc) ;
-                            if (quantidadeRetirada > livro.getQuantidade()){
-                                System.out.println("Estoque insuficiente. Só há " + livro.getQuantidade() + " unidade no estoque.");
-                                return;
-                            }
-                            else{
-                                livro.setQuantidade(livro.getQuantidade() - quantidadeRetirada);
-                                System.out.println("Foram retirados " + quantidadeRetirada + " do livro " + livro.getNomeDoLivro() + " , restando " + livro.getQuantidade());
-                                return;
-                            }
+                            livro.diminuirEstoque(sc);
+                            return;
                         }
                         case 3 -> {
                             System.out.println("Voltar");
@@ -286,7 +276,7 @@ public class BibliotecaC {
         livro.SetGenero(novogenero);
         System.out.println("Digite a nova quantidade do livro no estoque");
         int novaquantidade = ValidadorM.lerInt(sc);
-        livro.setQuantidade(novaquantidade);
+        livro.setarQuantidade(novaquantidade);
         System.out.println("Alteracao feita com sucesso");
         } 
 }

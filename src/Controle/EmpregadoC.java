@@ -250,9 +250,7 @@ public class EmpregadoC {
 
         emprestimo.registrarEmprestimo(novoEmprestimo);
 
-        livroSelecionado.setQuantidade(
-            livroSelecionado.getQuantidade() - 1
-        );
+        livroSelecionado.emprestarExemplar();
 
         System.out.println("Emprestimo realizado com sucesso!");
     }

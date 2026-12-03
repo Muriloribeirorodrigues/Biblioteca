@@ -1,4 +1,5 @@
 package BibliotecaM;
+import java.util.Scanner;
 
 public class Livro {
      private String NomeDoLivro;
@@ -44,7 +45,7 @@ public class Livro {
           return Quantidade;
      }
 
-     public void setQuantidade(int quantidade){
+     private void setQuantidade(int quantidade){
           if(quantidade < 0){
                throw new IllegalArgumentException("Quantidade nao pode ser negativa");
           }
@@ -56,5 +57,37 @@ public class Livro {
           System.out.println("Autor: "+this.getAutor());
           System.out.println("Genero: "+this.getGenero());
           System.out.println("Quantidade: "+this.getQuantidade());
+     }
+
+     public void emprestarExemplar(){
+          if(Quantidade <= 0){
+               throw new IllegalStateException("Nao ha exemplates disponiveis para emprestimos");
+          }
+          Quantidade--;
+     }
+
+     public void devolverExemplar(){
+          Quantidade++;
+     }
+
+     public void adicionarEstoque(Scanner sc){
+          int quantidadeAdicional = ValidadorM.lerInt(sc);
+          this.setQuantidade(this.getQuantidade() + quantidadeAdicional);
+          System.out.println("Foram adicionados " + quantidadeAdicional + " do livro " + this.getNomeDoLivro() + " , totalizando " + this.getQuantidade());
+     }
+
+     public void diminuirEstoque(Scanner sc){
+          int quantidadeRetirada = ValidadorM.lerInt(sc) ;
+          if (quantidadeRetirada > this.getQuantidade()){
+          System.out.println("Estoque insuficiente. Só há " + this.getQuantidade() + " unidade no estoque.");
+          }
+          else{
+          this.setQuantidade(this.getQuantidade() - quantidadeRetirada);
+          System.out.println("Foram retirados " + quantidadeRetirada + " do livro " + this.getNomeDoLivro() + " , restando " + this.getQuantidade());
+          }
+     }
+
+     public void setarQuantidade(int quantidade){
+          this.setQuantidade(quantidade);
      }
 }

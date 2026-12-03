@@ -52,7 +52,7 @@ public class Main {
                 case 2 -> executar(() -> biblioteca.listarLivro());
                 case 3 -> executar(() -> biblioteca.buscarLivro(sc));
                 case 4 -> executar(() -> biblioteca.removeLivro(sc, emprestimo));
-                case 5 -> executar(() -> biblioteca.atualizarDadosLivro(sc));
+                case 5 -> executar(() -> biblioteca.atualizarDadosLivro(sc, emprestimo));
                 case 6 -> executar(() -> biblioteca.alterarEstoque(sc));
                 case 7 -> executar(() -> biblioteca.listarLivroPor(sc));
                 case 8 -> System.out.println("Voltando ao menu principal...");

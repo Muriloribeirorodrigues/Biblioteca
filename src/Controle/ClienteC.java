@@ -177,7 +177,7 @@ public class ClienteC {
             if(emprestimo.isAtivo() && emprestimo.getCliente().getCPF().equals(cpfFormatado) && emprestimo.getLivro().getNomeDoLivro().equalsIgnoreCase(nomelivro)){
                 emprestimo.devolver();
                 Livro livro = emprestimo.getLivro();
-                livro.setQuantidade(livro.getQuantidade()+1);
+                livro.devolverExemplar();
                 if(emprestimo.estaAtrasado()){
                     System.out.println("Livro devolvido com atraso de " + emprestimo.diasDeAtraso() + " dias");
                 }
