@@ -1,6 +1,7 @@
 package BibliotecaM;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
 public class Pessoa {
@@ -65,5 +66,11 @@ public class Pessoa {
         throw new IllegalArgumentException("Telefone invalido");
     }
         this.Telefone = telefone;
+    }
+    public String getNascimentoFormatado() {
+    DateTimeFormatter formato =
+        DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+    return Nascimento.format(formato);
     }
 }

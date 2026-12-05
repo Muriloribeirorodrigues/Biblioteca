@@ -62,12 +62,12 @@ public final class ValidadorM {
     }
     }
 
-    public static String lerData(Scanner sc, String mensagem) {
+    public static LocalDate lerData(Scanner sc, String mensagem) {
     while (true) {
         System.out.println(mensagem);
         try {
-            return ValidadorM.formatarData(sc.nextLine()).toString();
-            } catch (IllegalArgumentException | DateTimeParseException e) {
+            return ValidadorM.formatarData(sc.nextLine());
+            } catch (IllegalArgumentException e) {
             System.out.println(e.getMessage());
             }
         }

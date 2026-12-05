@@ -36,7 +36,7 @@ public class EmpregadoM extends Pessoa{
         System.out.println("Nome: "+this.getNome());
         System.out.println("Telefone: "+this.getTelefone());
         System.out.println("CPF: "+this.getCPF());
-        System.out.println("Nascimento: "+this.getNascimento());
+        System.out.println("Nascimento: "+this.getNascimentoFormatado());
         System.out.println("Cargo: "+this.getCargo());
         System.out.println("Sexo: "+this.getSexo());
     }

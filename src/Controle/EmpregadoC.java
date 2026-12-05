@@ -2,10 +2,10 @@ package Controle;
 import BibliotecaM.*;
 import java.util.ArrayList;
 import java.util.Scanner;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Collections;
+import java.time.LocalDate;
 
 public class EmpregadoC {
     private ArrayList<EmpregadoM> vetEmpregado;
@@ -51,13 +51,13 @@ public class EmpregadoC {
 
         String telefone = ValidadorM.lerTelefone(sc, "Telefone: ");
 
-        String nascimento = ValidadorM.lerData(sc, "Data de nascimento: ");
+        LocalDate nascimento = ValidadorM.lerData(sc, "Data de nascimento: ");
 
         String cargo = ValidadorM.lerTextoSemNumero(sc, "Cargo: ");
 
         char sexo = ValidadorM.lerSexo(sc, "Digite M (Masculino) ou F (Feminino): ");
 
-        EmpregadoM NovoEmpregado = new EmpregadoM(NomeCompleto, telefone, CPF, LocalDate.parse(nascimento), cargo, sexo);
+        EmpregadoM NovoEmpregado = new EmpregadoM(NomeCompleto, telefone, CPF, nascimento, cargo, sexo);
 
         vetEmpregado.add(NovoEmpregado);
 
@@ -149,7 +149,7 @@ public class EmpregadoC {
                 case 2 -> {empregado.setTelefone(ValidadorM.lerTelefone(sc, "Digite o novo telefone do empregado: "));
                     System.out.println("Alteracao feita com sucesso");
                             }
-                case 3 -> {empregado.setNascimento(LocalDate.parse(ValidadorM.lerData(sc, "Digite a nova data de nascimento do empregado: ")));
+                case 3 -> {empregado.setNascimento(ValidadorM.lerData(sc, "Digite a nova data de nascimento do empregado: "));
                     System.out.println("Alteracao feita com sucesso");
                             }
                 case 4 -> {empregado.setSexo(ValidadorM.lerSexo(sc, "Digite o novo sexo do empregado: "));
@@ -161,7 +161,7 @@ public class EmpregadoC {
                 case 6 -> {
                     empregado.setNome(ValidadorM.lerTextoSemNumero(sc, "Digite o novo nome do empregado: "));
                     empregado.setTelefone(ValidadorM.lerTelefone(sc, "Digite o novo telefone do empregado: "));
-                    empregado.setNascimento(LocalDate.parse(ValidadorM.lerData(sc, "Digite a nova data de nascimento do empregado: ")));
+                    empregado.setNascimento(ValidadorM.lerData(sc, "Digite a nova data de nascimento do empregado: "));
                     empregado.setSexo(ValidadorM.lerSexo(sc, "Digite o novo Sexo do empregado: "));
                     empregado.setCargo(ValidadorM.lerTextoObrigatorio(sc, "Digite o novo cargo do empregado: "));
                     System.out.println("Alteracao feita com sucesso");

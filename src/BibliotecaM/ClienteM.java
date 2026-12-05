@@ -25,7 +25,7 @@ public class ClienteM extends Pessoa {
         System.out.println("Nome: "+this.getNome());
         System.out.println("Telefone: "+this.getTelefone());
         System.out.println("CPF: "+this.getCPF());
-        System.out.println("Nascimento: "+this.getNascimento());
+        System.out.println("Nascimento: "+this.getNascimentoFormatado());
         System.out.println("Sexo: "+this.getSexo());
     }
 }
