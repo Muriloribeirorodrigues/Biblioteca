@@ -1,13 +1,16 @@
 package BibliotecaM;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+
 public class Pessoa {
     private String CPF;
-    private String Nascimento;
+    private LocalDate Nascimento;
     private String Nome;
     private char Sexo;
     private String Telefone;
 
-    public Pessoa(String nome, String telefone, String cpf, String nascimento, char sexo){
+    public Pessoa(String nome, String telefone, String cpf, LocalDate nascimento, char sexo){
         this.CPF = cpf;
         this.Nascimento = nascimento;
         this.Nome = nome;
@@ -22,14 +25,15 @@ public class Pessoa {
         this.CPF = cpf;
     }
 
-    public String getNascimento(){
+    public LocalDate getNascimento(){
         return Nascimento;
     }
 
-    public void setNascimento(String nascimento){
-        if (nascimento == null || nascimento.isBlank()) {
-        throw new IllegalArgumentException("nascimento invalido");
+    public void setNascimento(LocalDate nascimento) {
+    if (nascimento == null || nascimento.isAfter(LocalDate.now())) {
+        throw new IllegalArgumentException("Nascimento invalido");
     }
+
         this.Nascimento = nascimento;
     }
 

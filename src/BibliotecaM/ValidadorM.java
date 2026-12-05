@@ -29,30 +29,44 @@ public final class ValidadorM {
         }
     }
 
-    public static String formatarData(String data){
-        String digitos = data.replaceAll("[^\\d]","");
-        if(digitos.length()!=8){
-            throw new IllegalArgumentException("Data inválida.");
+    public static LocalDate formatarData(String data) {
+    String digitos = data.replaceAll("[^\\d]", "");
+
+    if (digitos.length() != 8) {
+        throw new IllegalArgumentException("Data invalida.");
+    }
+
+    DateTimeFormatter formato =
+        DateTimeFormatter.ofPattern("dd/MM/uuuu")
+            .withResolverStyle(ResolverStyle.STRICT);
+
+    String formatada = digitos.substring(0, 2) + "/"
+            + digitos.substring(2, 4) + "/"
+            + digitos.substring(4, 8);
+
+    try {
+        LocalDate date = LocalDate.parse(formatada, formato);
+
+        if (date.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException(
+                "A data nao pode ser no futuro"
+            );
         }
-        
-        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
-        String formatada = digitos.substring(0, 2) + "/" + digitos.substring(2, 4) + "/" + digitos.substring(4, 8);
-        try{
-            LocalDate date = LocalDate.parse(formatada, formato);
-            if(date.isAfter(LocalDate.now())){
-                throw new IllegalArgumentException("A data nao pode ser no futuro");
-            }
-        }catch(DateTimeParseException e){
-            throw new IllegalArgumentException("Data invalida. Esse dia nao existe no calendario");
-        }
-        return formatada;
+
+        return date;
+
+    } catch (DateTimeParseException e) {
+        throw new IllegalArgumentException(
+            "Data invalida. Esse dia nao existe no calendario"
+        );
+    }
     }
 
     public static String lerData(Scanner sc, String mensagem) {
     while (true) {
         System.out.println(mensagem);
         try {
-            return ValidadorM.formatarData(sc.nextLine());
+            return ValidadorM.formatarData(sc.nextLine()).toString();
             } catch (IllegalArgumentException | DateTimeParseException e) {
             System.out.println(e.getMessage());
             }

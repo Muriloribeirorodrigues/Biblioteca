@@ -1,11 +1,13 @@
 package BibliotecaM;
 
+import java.time.LocalDate;
+
 public class EmpregadoM extends Pessoa{
     
     private String Cargo;
     private boolean ativo = true;
 
-    public EmpregadoM(String nome, String telefone, String cpf, String nascimento, String cargo, char sexo){
+    public EmpregadoM(String nome, String telefone, String cpf, LocalDate nascimento, String cargo, char sexo){
         super(nome, telefone, cpf, nascimento, sexo);
         this.Cargo = cargo;
     }

@@ -1,10 +1,11 @@
 package BibliotecaM;
+import java.time.LocalDate;
 
 public class ClienteM extends Pessoa {
 
     private boolean ativo = true;
 
-    public ClienteM(String nome, String telefone, String cpf, String nascimento, char sexo){
+    public ClienteM(String nome, String telefone, String cpf, LocalDate nascimento, char sexo){
         super(nome, telefone, cpf, nascimento, sexo);
     }
 

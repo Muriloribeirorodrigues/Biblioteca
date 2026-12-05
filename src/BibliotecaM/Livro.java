@@ -7,10 +7,10 @@ public class Livro {
      private int Quantidade;
 
      public Livro(String nomedolivro, String autor, String genero, int quantidade){
-          this.NomeDoLivro = nomedolivro;
-          this.Autor = autor;
-          this.Genero = genero;
-          this.Quantidade = quantidade;
+          SetNomeDoLivro(nomedolivro);
+          SetAutor(autor);
+          SetGenero(genero);
+          setQuantidade(quantidade);
      }
 
      public String getNomeDoLivro(){
@@ -51,7 +51,7 @@ public class Livro {
           return Quantidade;
      }
 
-     public void setQuantidade(int quantidade){
+     private void setQuantidade(int quantidade){
           if(quantidade < 0){
                throw new IllegalArgumentException("Quantidade nao pode ser negativa");
           }

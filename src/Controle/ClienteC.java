@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.List;
 import java.util.Collections;
+import java.time.LocalDate;
 
 public class ClienteC {
     private ArrayList<ClienteM> vetClientes;
@@ -48,7 +49,7 @@ public class ClienteC {
 
         char sexo = ValidadorM.lerSexo(sc, "Digite M (Masculino) ou F (Feminino)");
 
-        ClienteM NovoCliente = new ClienteM(NomeCompleto, telefone, CPF, nascimento, sexo);
+        ClienteM NovoCliente = new ClienteM(NomeCompleto, telefone, CPF, LocalDate.parse(nascimento), sexo);
 
         vetClientes.add(NovoCliente);
 
@@ -143,7 +144,7 @@ public class ClienteC {
                 case 2 -> {cliente.setTelefone(ValidadorM.lerTelefone(sc, "Digite o novo telefone do cliente: "));
                     System.out.println("Alteracao feita com sucesso");
                 }
-                case 3 -> {cliente.setNascimento(ValidadorM.lerData(sc, "Digite a nova data de nascimento do cliente: "));
+                case 3 -> {cliente.setNascimento(LocalDate.parse(ValidadorM.lerData(sc, "Digite a nova data de nascimento do cliente: ")));
                     System.out.println("Alteracao feita com sucesso");
                 }
                 case 4 -> {cliente.setSexo(ValidadorM.lerSexo(sc, "Digite o novo sexo do cliente: "));
@@ -152,7 +153,7 @@ public class ClienteC {
                 case 5 -> {
                     cliente.setNome(ValidadorM.lerTextoSemNumero(sc, "Digite o novo nome do cliente: "));
                     cliente.setTelefone(ValidadorM.lerTelefone(sc, "Digite o novo telefone do cliente: "));
-                    cliente.setNascimento(ValidadorM.lerData(sc, "Digite a nova data de nascimento do cliente: "));
+                    cliente.setNascimento(LocalDate.parse(ValidadorM.lerData(sc, "Digite a nova data de nascimento do cliente: ")));
                     cliente.setSexo(ValidadorM.lerSexo(sc, "Digite o novo sexo do cliente: "));
                     System.out.println("Alteracao feita com sucesso");
                 }
