@@ -88,8 +88,9 @@ public final class ValidadorM {
         }
     }
 
-    public static int lerInt(Scanner sc){
+    public static int lerInt(Scanner sc, String mensagem){
         while (true) { 
+            System.out.println(mensagem);
             try {
                 int numero = Integer.parseInt(sc.nextLine().trim());
 

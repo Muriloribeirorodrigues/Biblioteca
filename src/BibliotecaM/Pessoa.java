@@ -27,6 +27,9 @@ public class Pessoa {
     }
 
     public void setNascimento(String nascimento){
+        if (nascimento == null || nascimento.isBlank()) {
+        throw new IllegalArgumentException("nascimento invalido");
+    }
         this.Nascimento = nascimento;
     }
 
@@ -35,6 +38,9 @@ public class Pessoa {
     }
 
     public void setNome(String nome){
+        if (nome == null || nome.isBlank()) {
+        throw new IllegalArgumentException("Nome invalido");
+        }
         this.Nome = nome;
     }
 
@@ -51,6 +57,9 @@ public class Pessoa {
     }
 
     public void setTelefone(String telefone){
+        if (telefone == null || telefone.isBlank()) {
+        throw new IllegalArgumentException("Telefone invalido");
+    }
         this.Telefone = telefone;
     }
 }

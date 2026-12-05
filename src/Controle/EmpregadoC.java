@@ -139,7 +139,7 @@ public class EmpregadoC {
                 System.out.println("5 - Atualizar cargo do empregado");
                 System.out.println("6 - Alterar tudo");
                 System.out.println("7 - Voltar");
-                opcao = ValidadorM.lerInt(sc);
+                opcao = ValidadorM.lerInt(sc,"Escolha uma opcao: ");
 
             switch(opcao){
                 case 1 -> {empregado.setNome(ValidadorM.lerTextoSemNumero(sc, "Digite o novo nome do empregado: "));
@@ -291,7 +291,7 @@ public class EmpregadoC {
             System.out.println("2 - Mostrar Historico de emprestimos");
             System.out.println("3 - Voltar");
 
-            opcao = ValidadorM.lerInt(sc);
+            opcao = ValidadorM.lerInt(sc,"Escolha uma opcao: ");
 
             switch(opcao){
                 case 1 -> listarEmprestimosAtivos(emprestimos);
@@ -343,7 +343,7 @@ public class EmpregadoC {
             System.out.println("2 - Listar historico de emprestimos de um cpf");
             System.out.println("3 - Voltar");
 
-            opcao = ValidadorM.lerInt(sc);
+            opcao = ValidadorM.lerInt(sc,"Escolha uma opcao: ");
             switch(opcao){
                 case 1 -> consultarEmprestimosAtivosPorCPF(emprestimos, sc);
                 case 2 -> consultarHistoricoDeEmprestimoPorCPF(emprestimos, sc);

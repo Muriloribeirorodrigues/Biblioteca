@@ -27,8 +27,7 @@ public class BibliotecaC {
 
         String Genero = ValidadorM.lerTextoSemNumero(sc, "Genero: ");
 
-        System.out.println("Quantidade: ");
-        int Quantidade = ValidadorM.lerInt(sc);
+        int Quantidade = ValidadorM.lerInt(sc,"Quantidade: ");
 
         Livro novolivro = new Livro(NomeDoLivro, Autor, Genero, Quantidade);
 
@@ -97,7 +96,7 @@ public class BibliotecaC {
             System.out.println("3 - Alterar genero de um livro");
             System.out.println("4 - Alterar tudo");
             System.out.println("5 - Voltar");
-            opcao = ValidadorM.lerInt(sc);
+            opcao = ValidadorM.lerInt(sc, "Escolha uma opcao: ");
 
             switch(opcao){
                 case 1 -> alterarNome(sc, emprestimos);
@@ -113,6 +112,10 @@ public class BibliotecaC {
         if(semLivro()){
             return;
         }
+        System.out.println("Livros cadastrados:");
+        for (Livro livro : vetBiblioteca){
+            System.out.println("- " + livro.getNomeDoLivro() + " (estoque: " + livro.getQuantidade() + ")");
+            }
         String nomeLivro = ValidadorM.lerTextoObrigatorio(sc, "Qual o nome do livro que precisa de alteração de estoque: ");
         for (Livro livro : vetBiblioteca){
             if (livro.getNomeDoLivro().equalsIgnoreCase(nomeLivro)){
@@ -123,17 +126,19 @@ public class BibliotecaC {
                     System.out.println("2-Diminuir numero de Livro no estoque");
                     System.out.println("3-Voltar");
                     
-                    opcao = ValidadorM.lerInt(sc);
+                    opcao = ValidadorM.lerInt(sc,"Escolha uma opcao: ");
 
                     switch(opcao){
-                        case 1 -> {System.out.println("Quanto Livro deseja adicionar? ");
-                        int quantidade = ValidadorM.lerInt(sc);    
-                        livro.adicionarEstoque(quantidade);
+                        case 1 -> {
+                            int quantidade = ValidadorM.lerInt(sc,"Quantos exemplares deseja adicionar? ");    
+                            livro.adicionarEstoque(quantidade);
+                            System.out.println("Alteracao feita com sucesso");
                             return;
                         }
-                        case 2 -> {System.out.println("Quantos Livro deseja retirar? ");
-                            int quantidade = ValidadorM.lerInt(sc);
+                        case 2 -> {
+                            int quantidade = ValidadorM.lerInt(sc, "Quantos exemplares deseja retirar? ");
                             livro.diminuirEstoque(quantidade);
+                            System.out.println("Alteracao feita com sucesso");
                             return;
                         }
                         case 3 -> {
@@ -196,7 +201,7 @@ public class BibliotecaC {
             System.out.println("1-Listar Livro por genero");
             System.out.println("2-Listar Livro por autor");
             System.out.println("3-Voltar");
-            opcao = ValidadorM.lerInt(sc);
+            opcao = ValidadorM.lerInt(sc, "Escolha uma opcao: ");
             switch(opcao){
                 case 1 -> listarLivroPorGenero(sc);
                 case 2 -> listarLivroPorAutor(sc);

@@ -7,9 +7,6 @@ public class Livro {
      private int Quantidade;
 
      public Livro(String nomedolivro, String autor, String genero, int quantidade){
-          if(quantidade < 0){
-               throw new IllegalArgumentException("Quantidade nao pode ser negativa");
-          }
           this.NomeDoLivro = nomedolivro;
           this.Autor = autor;
           this.Genero = genero;
@@ -21,14 +18,21 @@ public class Livro {
      }
 
      public void SetNomeDoLivro (String nomedolivro){
+          if (nomedolivro == null || nomedolivro.isBlank()) {
+          throw new IllegalArgumentException("nomedolivro invalido");
+          }
           NomeDoLivro = nomedolivro;
      }
 
      public String getAutor(){
+          
           return Autor;
      }
 
      public void SetAutor (String autor){
+          if (autor == null || autor.isBlank()) {
+          throw new IllegalArgumentException("Autor invalido");
+     }
           Autor = autor;
      }
 
@@ -37,6 +41,9 @@ public class Livro {
      }
 
      public void SetGenero (String genero){
+          if (genero == null || genero.isBlank()) {
+          throw new IllegalArgumentException("genero invalido");
+     }
           Genero = genero;
      }
 
@@ -44,7 +51,7 @@ public class Livro {
           return Quantidade;
      }
 
-     private void setQuantidade(int quantidade){
+     public void setQuantidade(int quantidade){
           if(quantidade < 0){
                throw new IllegalArgumentException("Quantidade nao pode ser negativa");
           }
@@ -52,6 +59,7 @@ public class Livro {
      }
 
      public void printBiblioteca(){
+          System.out.println("------//------");
           System.out.println("NomeDoLivro: "+this.getNomeDoLivro());
           System.out.println("Autor: "+this.getAutor());
           System.out.println("Genero: "+this.getGenero());
@@ -60,7 +68,7 @@ public class Livro {
 
      public void emprestarExemplar(){
           if(Quantidade <= 0){
-               throw new IllegalStateException("Nao ha exemplates disponiveis para emprestimos");
+               throw new IllegalStateException("Nao ha exemplares disponiveis para emprestimos");
           }
           Quantidade--;
      }
@@ -70,10 +78,7 @@ public class Livro {
      }
 
      public void adicionarEstoque(int quantidade){
-          if (quantidade <= 0) {
-          throw new IllegalArgumentException(
-          "Quantidade deve ser maior que zero"
-          );
+          if (quantidade <= 0) { throw new IllegalArgumentException("Quantidade deve ser maior que zero");
           }
           this.setQuantidade(this.getQuantidade() + quantidade);
      }
@@ -87,9 +92,5 @@ public class Livro {
                throw new IllegalStateException("Estoque insuficiente");
           }
           this.setQuantidade(Quantidade - quantidade);
-     }
-
-     public void setarQuantidade(int quantidade){
-          this.setQuantidade(quantidade);
      }
 }

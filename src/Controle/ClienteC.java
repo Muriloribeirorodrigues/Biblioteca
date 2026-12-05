@@ -134,7 +134,7 @@ public class ClienteC {
             System.out.println("4 - Atualizar sexo do cliente");
             System.out.println("5 - Atualizar tudo");
             System.out.println("6 - Voltar");
-            opcao = ValidadorM.lerInt(sc);
+            opcao = ValidadorM.lerInt(sc,"Escolha uma opcao: ");
 
             switch(opcao){
                 case 1 -> {cliente.setNome(ValidadorM.lerTextoSemNumero(sc, "Digite o novo nome do cliente: "));
@@ -238,7 +238,7 @@ public class ClienteC {
             System.out.println("2 - Listar historico de emprestimos de um cpf");
             System.out.println("3 - Voltar");
 
-            opcao = ValidadorM.lerInt(sc);
+            opcao = ValidadorM.lerInt(sc,"Escolha uma opcao: ");
             switch(opcao){
                 case 1 -> consultarEmprestimosAtivosPorCPF(emprestimos, sc);
                 case 2 -> consultarHistoricoDeEmprestimoPorCPF(emprestimos, sc);

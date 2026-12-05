@@ -18,7 +18,7 @@ public class Main {
             System.out.println("3-Menu cliente");
             System.out.println("4-Sair");
 
-            opcao = ValidadorM.lerInt(sc);
+            opcao = ValidadorM.lerInt(sc,"Escolha uma opcao: ");
 
             switch (opcao) {
                 case 1 -> executar(() -> menuLivros(sc, biblioteca, emprestimo));
@@ -45,7 +45,7 @@ public class Main {
             System.out.println("7-Listar livros por genero ou autor");
             System.out.println("8-Voltar");
 
-            opcao2 = ValidadorM.lerInt(sc);
+            opcao2 = ValidadorM.lerInt(sc,"Escolha uma opcao: ");
 
             switch (opcao2) {
                 case 1 -> executar(() -> biblioteca.cadastrarLivro(sc));
@@ -78,7 +78,7 @@ private static void menuEmpregado(Scanner sc, EmpregadoC empregado, BibliotecaC 
         System.out.println("9-Reativar cadastro");
         System.out.println("10-Voltar");
         
-        opcao2 = ValidadorM.lerInt(sc);
+        opcao2 = ValidadorM.lerInt(sc,"Escolha uma opcao: ");
         
         switch (opcao2){
 
@@ -113,7 +113,7 @@ private static void menuEmpregado(Scanner sc, EmpregadoC empregado, BibliotecaC 
         System.out.println("8-Reativar cadastros");
         System.out.println("9-Voltar");
             
-        opcao2 = ValidadorM.lerInt(sc);
+        opcao2 = ValidadorM.lerInt(sc,"Escolha uma opcao: ");
 
             switch (opcao2) {
                 case 1 -> executar(() -> cliente.cadastrarCliente(sc));
