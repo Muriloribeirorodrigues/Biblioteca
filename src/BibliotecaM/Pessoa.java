@@ -2,75 +2,122 @@ package BibliotecaM;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 
 public class Pessoa {
-    private String CPF;
-    private LocalDate Nascimento;
-    private String Nome;
-    private char Sexo;
-    private String Telefone;
 
-    public Pessoa(String nome, String telefone, String cpf, LocalDate nascimento, char sexo){
-        this.CPF = cpf;
-        this.Nascimento = nascimento;
-        this.Nome = nome;
-        this.Sexo = sexo;
-        this.Telefone = telefone;
-    }
-    public String getCPF(){
-        return CPF;
-    }
+    private static DateTimeFormatter FORMATO_NASCIMENTO =
+        DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    private void setCPF(String cpf){
-        this.CPF = cpf;
+    private String cpf;
+    private LocalDate nascimento;
+    private String nome;
+    private char sexo;
+    private String telefone;
+
+    public Pessoa(String nome, String telefone, String cpf, LocalDate nascimento, char sexo) {
+
+        this.cpf = validarCPF(cpf);
+        this.nascimento = validarNascimento(nascimento);
+        this.nome = validarTexto(nome, "Nome");
+        this.sexo = validarSexo(sexo);
+        this.telefone = validarTelefone(telefone);
     }
 
-    public LocalDate getNascimento(){
-        return Nascimento;
+    public String getCPF() {
+        return cpf;
+    }
+
+    public LocalDate getNascimento() {
+        return nascimento;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public char getSexo() {
+        return sexo;
+    }
+
+    public String getTelefone() {
+        return telefone;
     }
 
     public void setNascimento(LocalDate nascimento) {
-    if (nascimento == null || nascimento.isAfter(LocalDate.now())) {
-        throw new IllegalArgumentException("Nascimento invalido");
+        this.nascimento = validarNascimento(nascimento);
     }
 
-        this.Nascimento = nascimento;
+    public void setNome(String nome) {
+        this.nome = validarTexto(nome, "Nome");
     }
 
-    public String getNome(){
-        return Nome;
+    public void setSexo(char sexo) {
+        this.sexo = validarSexo(sexo);
     }
 
-    public void setNome(String nome){
-        if (nome == null || nome.isBlank()) {
-        throw new IllegalArgumentException("Nome invalido");
-        }
-        this.Nome = nome;
+    public void setTelefone(String telefone) {
+        this.telefone = validarTelefone(telefone);
     }
 
-    public char getSexo(){
-        return Sexo;
-    }
-
-    public void setSexo(char sexo){
-        this.Sexo = sexo;
-    }
-
-    public String getTelefone(){
-        return Telefone;
-    }
-
-    public void setTelefone(String telefone){
-        if (telefone == null || telefone.isBlank()) {
-        throw new IllegalArgumentException("Telefone invalido");
-    }
-        this.Telefone = telefone;
-    }
     public String getNascimentoFormatado() {
-    DateTimeFormatter formato =
-        DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        return nascimento.format(FORMATO_NASCIMENTO);
+    }
 
-    return Nascimento.format(formato);
+    private static String validarTexto(String valor, String campo) {
+        if (valor == null || valor.isBlank()) {
+            throw new IllegalArgumentException(campo + " invalido");
+        }
+
+        return valor.trim();
+    }
+
+    private static String validarCPF(String cpf) {
+        if (cpf == null || cpf.isBlank()) {
+            throw new IllegalArgumentException("CPF invalido");
+        }
+
+        String digitos = cpf.replaceAll("\\D", "");
+
+        if (digitos.length() != 11 ||
+            digitos.matches("(\\d)\\1{10}")) {
+            throw new IllegalArgumentException("CPF invalido");
+        }
+
+        return digitos;
+    }
+
+    private static LocalDate validarNascimento(LocalDate nascimento) {
+        if (nascimento == null ||
+            nascimento.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Nascimento invalido");
+        }
+
+        return nascimento;
+    }
+
+    private static char validarSexo(char sexo) {
+        char valor = Character.toUpperCase(sexo);
+
+        if (valor != 'M' && valor != 'F') {
+            throw new IllegalArgumentException("Sexo invalido");
+        }
+
+        return valor;
+    }
+
+    private static String validarTelefone(String telefone) {
+        if (telefone == null || telefone.isBlank()) {
+            throw new IllegalArgumentException("Telefone invalido");
+        }
+
+        String digitos = telefone.replaceAll("\\D", "");
+
+        if (digitos.length() != 11) {
+            throw new IllegalArgumentException(
+                "Telefone deve possuir 11 digitos"
+            );
+        }
+
+        return digitos;
     }
 }

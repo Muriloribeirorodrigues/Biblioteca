@@ -7,10 +7,10 @@ public class Livro {
      private int Quantidade;
 
      public Livro(String nomedolivro, String autor, String genero, int quantidade){
-          SetNomeDoLivro(nomedolivro);
-          SetAutor(autor);
-          SetGenero(genero);
-          setQuantidade(quantidade);
+          this.NomeDoLivro = validarTexto(nomedolivro,"Nome do livro: " );
+          this.Autor = validarTexto(autor,"Autor: ");
+          this.Genero = validarTexto(genero,"Genero: ");
+          this.Quantidade = validarQuantidade(quantidade);
      }
 
      public String getNomeDoLivro(){
@@ -18,10 +18,7 @@ public class Livro {
      }
 
      public void SetNomeDoLivro (String nomedolivro){
-          if (nomedolivro == null || nomedolivro.isBlank()) {
-          throw new IllegalArgumentException("nomedolivro invalido");
-          }
-          NomeDoLivro = nomedolivro;
+          this.NomeDoLivro = validarTexto(nomedolivro,"Nome do livro: " );
      }
 
      public String getAutor(){
@@ -30,10 +27,7 @@ public class Livro {
      }
 
      public void SetAutor (String autor){
-          if (autor == null || autor.isBlank()) {
-          throw new IllegalArgumentException("Autor invalido");
-     }
-          Autor = autor;
+          this.Autor = validarTexto(autor,"Autor: ");
      }
 
      public String getGenero(){
@@ -41,10 +35,7 @@ public class Livro {
      }
 
      public void SetGenero (String genero){
-          if (genero == null || genero.isBlank()) {
-          throw new IllegalArgumentException("genero invalido");
-     }
-          Genero = genero;
+          this.Genero = validarTexto(genero,"Genero: ");
      }
 
      public int getQuantidade(){
@@ -52,10 +43,7 @@ public class Livro {
      }
 
      private void setQuantidade(int quantidade){
-          if(quantidade < 0){
-               throw new IllegalArgumentException("Quantidade nao pode ser negativa");
-          }
-          Quantidade = quantidade;
+          this.Quantidade = validarQuantidade(quantidade);
      }
 
      public void printBiblioteca(){
@@ -92,5 +80,20 @@ public class Livro {
                throw new IllegalStateException("Estoque insuficiente");
           }
           this.setQuantidade(Quantidade - quantidade);
+     }
+     private static String validarTexto(String valor, String campo) {
+     if (valor == null || valor.isBlank()) {
+          throw new IllegalArgumentException(campo + " invalido");
+     }
+          return valor.trim();
+     }
+
+     private static int validarQuantidade(int quantidade) {
+          if (quantidade < 0) {
+               throw new IllegalArgumentException(
+               "Quantidade nao pode ser negativa"
+          );
+     }
+          return quantidade;
      }
 }
