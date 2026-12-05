@@ -9,7 +9,7 @@ public class EmpregadoM extends Pessoa{
 
     public EmpregadoM(String nome, String telefone, String cpf, LocalDate nascimento, String cargo, char sexo){
         super(nome, telefone, cpf, nascimento, sexo);
-        this.Cargo = cargo;
+        this.Cargo = validarTexto(cargo, "Cargo: ");
     }
 
     public String getCargo(){
@@ -30,6 +30,12 @@ public class EmpregadoM extends Pessoa{
 
     public void ativar(){
         this.ativo = true;
+    }
+    private static String validarTexto(String valor, String campo) {
+        if (valor == null || valor.isBlank()) {
+            throw new IllegalArgumentException(campo + " invalido");
+        }
+            return valor.trim();
     }
 
     public void printEmpregado(){

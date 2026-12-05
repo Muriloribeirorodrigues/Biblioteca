@@ -20,7 +20,7 @@ public class ClienteM extends Pessoa {
     public void ativar(){
         this.ativo = true;
     }
-
+    
     public void printCliente(){
         System.out.println("Nome: "+this.getNome());
         System.out.println("Telefone: "+this.getTelefone());
