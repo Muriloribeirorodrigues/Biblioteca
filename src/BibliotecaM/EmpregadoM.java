@@ -17,7 +17,7 @@ public class EmpregadoM extends Pessoa{
     }
 
     public void setCargo(String cargo){
-        this.Cargo = cargo;
+        this.Cargo = validarTexto(cargo, "Cargo: ");
     }
 
     public boolean isAtivo(){

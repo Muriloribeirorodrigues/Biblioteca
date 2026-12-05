@@ -23,7 +23,7 @@ public class Main {
             switch (opcao) {
                 case 1 -> executar(() -> menuLivros(sc, biblioteca, emprestimo));
                 case 2 -> executar(() -> menuEmpregado(sc, empregado, biblioteca, cliente, emprestimo));
-                case 3 -> executar (() -> menuCliente(sc, cliente, biblioteca, empregado, emprestimo));
+                case 3 -> executar (() -> menuCliente(sc, cliente, emprestimo));
                 case 4 -> System.out.println("Saindo do programa");
                 default -> System.out.println("Opcao invalida");
             }
@@ -98,7 +98,7 @@ private static void menuEmpregado(Scanner sc, EmpregadoC empregado, BibliotecaC 
     }
 }
 
-    private static void menuCliente(Scanner sc, ClienteC cliente, BibliotecaC biblioteca, EmpregadoC empregado, EmprestimoC emprestimo) {
+    private static void menuCliente(Scanner sc, ClienteC cliente, EmprestimoC emprestimo) {
 
         int opcao2 = 0;
         while (opcao2 != 9) {

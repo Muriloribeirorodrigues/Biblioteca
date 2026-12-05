@@ -5,7 +5,7 @@ import java.time.format.DateTimeFormatter;
 
 public class Pessoa {
 
-    private static DateTimeFormatter FORMATO_NASCIMENTO =
+    private static final DateTimeFormatter FORMATO_NASCIMENTO =
         DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private String cpf;
@@ -83,7 +83,7 @@ public class Pessoa {
             throw new IllegalArgumentException("CPF invalido");
         }
 
-        return digitos;
+        return digitos.substring(0, 3) + "." + digitos.substring(3, 6) + "." + digitos.substring(6, 9) + "-" + digitos.substring(9, 11);
     }
 
     private static LocalDate validarNascimento(LocalDate nascimento) {
@@ -118,6 +118,6 @@ public class Pessoa {
             );
         }
 
-        return digitos;
+        return "(" + digitos.substring(0, 2) + ")" + digitos.substring(2, 7) + "-" + digitos.substring(7, 11);
     }
 }
