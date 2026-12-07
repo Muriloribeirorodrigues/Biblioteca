@@ -1,4 +1,4 @@
-package BibliotecaM;
+package Modelo;
 
 public class BibliotecaM {
      private String nomeDoLivro;

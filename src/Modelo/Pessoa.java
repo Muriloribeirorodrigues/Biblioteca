@@ -1,9 +1,9 @@
-package BibliotecaM;
+package Modelo;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-public class Pessoa {
+public abstract class Pessoa {
 
     private static final DateTimeFormatter FORMATO_NASCIMENTO =
         DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -13,6 +13,7 @@ public class Pessoa {
     private String nome;
     private char sexo;
     private String telefone;
+    private boolean ativo = true;
 
     public Pessoa(String nome, String telefone, String cpf, LocalDate nascimento, char sexo) {
 
@@ -119,5 +120,30 @@ public class Pessoa {
         }
 
         return "(" + digitos.substring(0, 2) + ")" + digitos.substring(2, 7) + "-" + digitos.substring(7, 11);
+    }
+
+    public boolean isAtivo(){
+        return ativo;
+    }
+
+    public void desativar(){
+        this.ativo = false;
+    }
+
+    public void ativar(){
+        this.ativo = true;
+    }
+
+    @Override
+    public String toString() {
+        return "Nome: " + nome +
+                "\nCPF: " + cpf +
+                "\nNascimento: " + getNascimentoFormatado() +
+                "\nSexo: " + sexo +
+                "\nTelefone: " + telefone;
+    }
+
+    public void imprimirPessoa(Pessoa pessoa){
+        System.out.println(pessoa);
     }
 }

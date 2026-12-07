@@ -1,7 +1,9 @@
 package Controle;
-import BibliotecaM.*;
 import java.util.ArrayList;
 import java.util.Scanner;
+
+import Modelo.*;
+
 import java.util.List;
 import java.util.Collections;
 

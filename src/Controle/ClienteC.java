@@ -1,7 +1,9 @@
 package Controle;
-import BibliotecaM.*;
 import java.util.ArrayList;
 import java.util.Scanner;
+
+import Modelo.*;
+
 import java.util.List;
 import java.util.Collections;
 import java.time.LocalDate;
@@ -62,7 +64,7 @@ public class ClienteC {
         }
         for (ClienteM cliente : vetClientes) {
             if(cliente.isAtivo()){
-                cliente.printCliente();
+                System.out.println(cliente);
             }
         }
     }
@@ -77,7 +79,7 @@ public class ClienteC {
             System.out.println("Cliente nao encontrado");
             return;
         }
-        cliente.printCliente();
+        System.out.println(cliente);
     }
 
     public ClienteM buscarPorCPF(String cpf){
@@ -270,7 +272,7 @@ public class ClienteC {
         boolean encontrou = false;
         for(ClienteM cliente : vetClientes){
             if(!cliente.isAtivo()){
-                cliente.printCliente();
+                System.out.println(cliente);
                 encontrou = true;
             }
         }

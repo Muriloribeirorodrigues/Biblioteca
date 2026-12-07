@@ -1,7 +1,9 @@
 package Controle;
-import BibliotecaM.*;
 import java.util.ArrayList;
 import java.util.Scanner;
+
+import Modelo.*;
+
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Collections;
@@ -66,7 +68,7 @@ public class EmpregadoC {
         }
         for (EmpregadoM empregado : vetEmpregado){
             if(empregado.isAtivo()){
-            empregado.printEmpregado();
+                System.out.println(empregado);
             }
         }
     }
@@ -77,7 +79,7 @@ public class EmpregadoC {
         String cpf = ValidadorM.lerCPF(sc, "Digite o cpf do empregado que deseja buscar: ");
         for (EmpregadoM empregado : vetEmpregado) {
             if (empregado.getCPF().equals(cpf) && empregado.isAtivo()) {
-                empregado.printEmpregado();
+                System.out.println(empregado);
                 return;
             }
         }
@@ -366,9 +368,9 @@ public class EmpregadoC {
     }
     public void reativarCadastro(Scanner sc){
         boolean encontrou = false;
-        for(EmpregadoM Empregado : vetEmpregado){
-            if(!Empregado.isAtivo()){
-                Empregado.printEmpregado();
+        for(EmpregadoM empregado : vetEmpregado){
+            if(!empregado.isAtivo()){
+                System.out.println(empregado);
                 encontrou = true;
             }
         }

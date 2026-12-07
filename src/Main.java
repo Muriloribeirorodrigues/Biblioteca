@@ -1,5 +1,6 @@
-import BibliotecaM.ValidadorM;
 import Controle.*;
+import Modelo.ValidadorM;
+
 import java.util.Scanner;
 
 public class Main {
