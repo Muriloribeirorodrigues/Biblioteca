@@ -1,49 +1,49 @@
 package BibliotecaM;
 
-public class Livro {
-     private String NomeDoLivro;
-     private String Autor;
-     private String Genero;
-     private int Quantidade;
+public class BibliotecaM {
+     private String nomeDoLivro;
+     private String autor;
+     private String genero;
+     private int quantidade;
 
-     public Livro(String nomedolivro, String autor, String genero, int quantidade){
-          this.NomeDoLivro = validarTexto(nomedolivro,"Nome do livro: " );
-          this.Autor = validarTexto(autor,"Autor: ");
-          this.Genero = validarTexto(genero,"Genero: ");
-          this.Quantidade = validarQuantidade(quantidade);
+     public BibliotecaM(String nomedolivro, String autor, String genero, int quantidade){
+          this.nomeDoLivro = validarTexto(nomedolivro,"Nome do livro" );
+          this.autor = validarTexto(autor,"Autor");
+          this.genero = validarTexto(genero,"Genero");
+          this.quantidade = validarQuantidade(quantidade);
      }
 
      public String getNomeDoLivro(){
-          return NomeDoLivro;
+          return nomeDoLivro;
      }
 
-     public void SetNomeDoLivro (String nomedolivro){
-          this.NomeDoLivro = validarTexto(nomedolivro,"Nome do livro: " );
+     public void setNomeDoLivro (String nomedolivro){
+          this.nomeDoLivro = validarTexto(nomedolivro,"Nome do livro: " );
      }
 
      public String getAutor(){
           
-          return Autor;
+          return autor;
      }
 
-     public void SetAutor (String autor){
-          this.Autor = validarTexto(autor,"Autor: ");
+     public void setAutor (String autor){
+          this.autor = validarTexto(autor,"Autor: ");
      }
 
      public String getGenero(){
-          return Genero;
+          return genero;
      }
 
-     public void SetGenero (String genero){
-          this.Genero = validarTexto(genero,"Genero: ");
+     public void setGenero (String genero){
+          this.genero = validarTexto(genero,"Genero: ");
      }
 
      public int getQuantidade(){
-          return Quantidade;
+          return quantidade;
      }
 
      private void setQuantidade(int quantidade){
-          this.Quantidade = validarQuantidade(quantidade);
+          this.quantidade = validarQuantidade(quantidade);
      }
 
      public void printBiblioteca(){
@@ -55,14 +55,14 @@ public class Livro {
      }
 
      public void emprestarExemplar(){
-          if(Quantidade <= 0){
+          if(quantidade <= 0){
                throw new IllegalStateException("Nao ha exemplares disponiveis para emprestimos");
           }
-          Quantidade--;
+          quantidade--;
      }
 
      public void devolverExemplar(){
-          Quantidade++;
+          quantidade++;
      }
 
      public void adicionarEstoque(int quantidade){
@@ -76,10 +76,10 @@ public class Livro {
                throw new IllegalArgumentException("Quantidade deve ser maior que zero");
           }
 
-          if (quantidade > Quantidade) {
+          if (quantidade > quantidade) {
                throw new IllegalStateException("Estoque insuficiente");
           }
-          this.setQuantidade(Quantidade - quantidade);
+          this.setQuantidade(quantidade - quantidade);
      }
      private static String validarTexto(String valor, String campo) {
      if (valor == null || valor.isBlank()) {

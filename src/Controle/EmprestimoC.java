@@ -34,7 +34,7 @@ public class EmprestimoC {
         return false;
     }
 
-    public boolean possuiEmprestimoAtivoLivro(Livro livro) {
+    public boolean possuiEmprestimoAtivoLivro(BibliotecaM livro) {
 
         for (EmprestimoM emprestimo : vetEmprestimo) {
 

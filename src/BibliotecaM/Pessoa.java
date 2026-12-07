@@ -8,7 +8,7 @@ public class Pessoa {
     private static final DateTimeFormatter FORMATO_NASCIMENTO =
         DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-    private String cpf;
+    private final String cpf;
     private LocalDate nascimento;
     private String nome;
     private char sexo;
