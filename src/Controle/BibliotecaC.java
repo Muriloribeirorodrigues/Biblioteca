@@ -6,14 +6,14 @@ import java.util.List;
 import java.util.Collections;
 
 public class BibliotecaC {
-    private ArrayList<quantidade> vetBiblioteca;
+    private ArrayList<BibliotecaM> vetBiblioteca;
 
-    public List<quantidade> getVetBiblioteca() {
+    public List<BibliotecaM> getVetBiblioteca() {
         return Collections.unmodifiableList(vetBiblioteca);
     }
     
     public BibliotecaC(){
-        vetBiblioteca = new ArrayList<quantidade>();
+        vetBiblioteca = new ArrayList<BibliotecaM>();
     }
 
     public void cadastrarLivro(Scanner sc){
@@ -29,7 +29,7 @@ public class BibliotecaC {
 
         int Quantidade = ValidadorM.lerInt(sc,"Quantidade: ");
 
-        quantidade novolivro = new quantidade(NomeDoLivro, Autor, Genero, Quantidade);
+        BibliotecaM novolivro = new BibliotecaM(NomeDoLivro, Autor, Genero, Quantidade);
 
         vetBiblioteca.add(novolivro);
 
@@ -39,7 +39,7 @@ public class BibliotecaC {
         if(semLivro()){
             return;
         }
-        for (quantidade biblioteca : vetBiblioteca){
+        for (BibliotecaM biblioteca : vetBiblioteca){
             biblioteca.printBiblioteca();
         }
     }
@@ -48,7 +48,7 @@ public class BibliotecaC {
             return;
         }
         String nomeLivro = ValidadorM.lerTextoObrigatorio(sc,"Digite o nome do livro que deseja buscar: ");
-        for (quantidade livro : vetBiblioteca) {
+        for (BibliotecaM livro : vetBiblioteca) {
             if (livro.getNomeDoLivro().equalsIgnoreCase(nomeLivro)) {
                 livro.printBiblioteca();
                 return;
@@ -56,8 +56,8 @@ public class BibliotecaC {
         }
         System.out.println("Livro não encontrado.");
     }
-    public quantidade buscarPorNome(String NomeDoLivro){
-        for (quantidade livro : vetBiblioteca) {
+    public BibliotecaM buscarPorNome(String NomeDoLivro){
+        for (BibliotecaM livro : vetBiblioteca) {
             if (livro.getNomeDoLivro().equalsIgnoreCase(NomeDoLivro)) {
                 return livro;
             }
@@ -69,7 +69,7 @@ public class BibliotecaC {
             return;
         }
         String Nomelivro = ValidadorM.lerTextoObrigatorio(sc, "Digite o nome do livro que deseja remover: ");
-        quantidade livro = buscarPorNome(Nomelivro);
+        BibliotecaM livro = buscarPorNome(Nomelivro);
 
         if(livro == null){
             System.out.println("Livro nao encontrado");
@@ -113,11 +113,11 @@ public class BibliotecaC {
             return;
         }
         System.out.println("Livros cadastrados:");
-        for (quantidade livro : vetBiblioteca){
+        for (BibliotecaM livro : vetBiblioteca){
             System.out.println("- " + livro.getNomeDoLivro() + " (estoque: " + livro.getQuantidade() + ")");
             }
         String nomeLivro = ValidadorM.lerTextoObrigatorio(sc, "Qual o nome do livro que precisa de alteração de estoque: ");
-        for (quantidade livro : vetBiblioteca){
+        for (BibliotecaM livro : vetBiblioteca){
             if (livro.getNomeDoLivro().equalsIgnoreCase(nomeLivro)){
                 int opcao = 0;
                 while (opcao != 3){
@@ -157,12 +157,12 @@ public class BibliotecaC {
             return;
         }
         System.out.println("Generos disponiveis:");
-        for(quantidade livro : vetBiblioteca){
+        for(BibliotecaM livro : vetBiblioteca){
             System.out.println("- " + livro.getGenero());
         }
         String genero = ValidadorM.lerTextoSemNumero(sc, "Digite o gênero que deseja listar os Livro: ");
         int encontrado = 0;
-        for (quantidade livro : vetBiblioteca){
+        for (BibliotecaM livro : vetBiblioteca){
             if(livro.getGenero().equalsIgnoreCase(genero)){
                 livro.printBiblioteca();
                 encontrado++;
@@ -177,12 +177,12 @@ public class BibliotecaC {
             return;
         }
         System.out.println("Autores disponiveis: ");
-        for(quantidade livro : vetBiblioteca){
+        for(BibliotecaM livro : vetBiblioteca){
             System.out.println("- " + livro.getAutor());
         }
         String autor = ValidadorM.lerTextoSemNumero(sc, "Digite o autor que deseja listar os Livro: ");
         int encontrado = 0;
-        for (quantidade livro : vetBiblioteca){
+        for (BibliotecaM livro : vetBiblioteca){
             if(livro.getAutor().equalsIgnoreCase(autor)){
                 livro.printBiblioteca();
                 encontrado++;
@@ -219,7 +219,7 @@ public class BibliotecaC {
     }
     public void alterarNome(Scanner sc, EmprestimoC emprestimos){
         String nomelivro = ValidadorM.lerTextoObrigatorio(sc, "Digite o nome do livro que deseja alterar: ");
-        quantidade livro = buscarPorNome(nomelivro);
+        BibliotecaM livro = buscarPorNome(nomelivro);
         if (livro == null){
             System.out.println("Livro nao cadastrado no estoque");
             return;
@@ -229,7 +229,7 @@ public class BibliotecaC {
             System.out.println("Livro esta emprestado no momento e nao pode ter seu nome alterado");
             return;
         }
-        quantidade existente = buscarPorNome(novonome);
+        BibliotecaM existente = buscarPorNome(novonome);
         if (existente != null && existente != livro){
             System.out.println("Ja existe outro livro com esse nome");
             return;
@@ -239,7 +239,7 @@ public class BibliotecaC {
     }
     public void alterarAutor(Scanner sc){
         String nomelivro = ValidadorM.lerTextoObrigatorio(sc, "Digite o nome do livro que deseja alterar: ");
-        for (quantidade livro : vetBiblioteca){
+        for (BibliotecaM livro : vetBiblioteca){
             if (livro.getNomeDoLivro().equalsIgnoreCase(nomelivro)){
                 String novoautor = ValidadorM.lerTextoSemNumero(sc, "Digite o novo nome do autor: ");
                 livro.setAutor(novoautor);
@@ -251,7 +251,7 @@ public class BibliotecaC {
     }
     public void alterarGenero(Scanner sc){
         String nomelivro = ValidadorM.lerTextoObrigatorio(sc, "Digite o nome do livro que deseja alterar: ");
-        for (quantidade livro : vetBiblioteca){
+        for (BibliotecaM livro : vetBiblioteca){
             if (livro.getNomeDoLivro().equalsIgnoreCase(nomelivro)){
                 String novogenero = ValidadorM.lerTextoSemNumero(sc, "Digite o novo nome do genero: ");
                 livro.setGenero(novogenero);
@@ -263,13 +263,13 @@ public class BibliotecaC {
     }
     public void alterarTudo(Scanner sc, EmprestimoC emprestimos){
         String nomelivro = ValidadorM.lerTextoObrigatorio(sc, "Digite o nome do livro que deseja alterar: ");
-        quantidade livro = buscarPorNome(nomelivro);
+        BibliotecaM livro = buscarPorNome(nomelivro);
         if (livro == null){
             System.out.println("Livro nao cadastrado no estoque");
             return;
         }
         String novonome = ValidadorM.lerTextoObrigatorio(sc, "Digite o novo nome do livro: ");
-        quantidade existente = buscarPorNome(novonome);
+        BibliotecaM existente = buscarPorNome(novonome);
         if (existente != null && existente != livro){
         System.out.println("Ja existe outro livro com esse nome");
         return;

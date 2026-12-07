@@ -192,7 +192,7 @@ public class EmpregadoC {
 
         boolean livrosparaemprestimo = false;
 
-        for (quantidade livro : biblioteca.getVetBiblioteca()) {
+        for (BibliotecaM livro : biblioteca.getVetBiblioteca()) {
             if (livro.getQuantidade() > 0) {
                 System.out.println("- " + livro.getNomeDoLivro());
                 livrosparaemprestimo = true;
@@ -208,9 +208,9 @@ public class EmpregadoC {
             sc, "Digite o nome do livro que deseja emprestar: "
         );
 
-        quantidade livroSelecionado = null;
+        BibliotecaM livroSelecionado = null;
 
-        for (quantidade livro : biblioteca.getVetBiblioteca()) {
+        for (BibliotecaM livro : biblioteca.getVetBiblioteca()) {
             if (livro.getNomeDoLivro().equalsIgnoreCase(nomeLivro)) {
                 livroSelecionado = livro;
                 break;

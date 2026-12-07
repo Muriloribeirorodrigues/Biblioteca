@@ -1,12 +1,12 @@
 package BibliotecaM;
 
-public class quantidade {
+public class BibliotecaM {
      private String nomeDoLivro;
      private String autor;
      private String genero;
      private int quantidade;
 
-     public quantidade(String nomedolivro, String autor, String genero, int quantidade){
+     public BibliotecaM(String nomedolivro, String autor, String genero, int quantidade){
           this.nomeDoLivro = validarTexto(nomedolivro,"Nome do livro: " );
           this.autor = validarTexto(autor,"Autor: ");
           this.genero = validarTexto(genero,"Genero: ");
