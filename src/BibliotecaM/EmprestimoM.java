@@ -5,12 +5,12 @@ import java.time.LocalDateTime;
 public class EmprestimoM{
     private ClienteM cliente;
     private EmpregadoM empregado;
-    private Livro livro;
+    private quantidade livro;
     private LocalDateTime dataEmprestimo;
     private LocalDateTime prazoDevolucao;
     private LocalDateTime dataDevolucao;
 
-    public EmprestimoM(ClienteM cliente, EmpregadoM empregado, Livro livro, LocalDateTime dataEmprestimo, LocalDateTime prazoDevolucao, LocalDateTime dataDevolucao){
+    public EmprestimoM(ClienteM cliente, EmpregadoM empregado, quantidade livro, LocalDateTime dataEmprestimo, LocalDateTime prazoDevolucao, LocalDateTime dataDevolucao){
         this.cliente = cliente;
         this.empregado = empregado;
         this.livro = livro;
@@ -27,7 +27,7 @@ public class EmprestimoM{
         return empregado;
     }
 
-    public Livro getLivro(){
+    public quantidade getLivro(){
         return livro;
     }
 

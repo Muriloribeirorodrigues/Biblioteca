@@ -19,10 +19,6 @@ public class EmpregadoC {
 
     }
 
-    public void CadastroDadosPessoais(EmpregadoM dpm){
-        vetEmpregado.add(dpm);
-    }
-
     public void cadastrarEmpregado(Scanner sc){
 
         String CPF = ValidadorM.lerCPF(sc, "CPF: ");
@@ -196,7 +192,7 @@ public class EmpregadoC {
 
         boolean livrosparaemprestimo = false;
 
-        for (Livro livro : biblioteca.getVetBiblioteca()) {
+        for (quantidade livro : biblioteca.getVetBiblioteca()) {
             if (livro.getQuantidade() > 0) {
                 System.out.println("- " + livro.getNomeDoLivro());
                 livrosparaemprestimo = true;
@@ -212,9 +208,9 @@ public class EmpregadoC {
             sc, "Digite o nome do livro que deseja emprestar: "
         );
 
-        Livro livroSelecionado = null;
+        quantidade livroSelecionado = null;
 
-        for (Livro livro : biblioteca.getVetBiblioteca()) {
+        for (quantidade livro : biblioteca.getVetBiblioteca()) {
             if (livro.getNomeDoLivro().equalsIgnoreCase(nomeLivro)) {
                 livroSelecionado = livro;
                 break;
