@@ -1,4 +1,4 @@
-package Modelo;
+package main.java.Modelo;
 import java.time.Duration;
 import java.time.LocalDateTime;
 

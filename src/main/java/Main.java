@@ -1,7 +1,9 @@
-import Controle.*;
-import Modelo.ValidadorM;
-
+package main.java;
 import java.util.Scanner;
+import main.java.Controle.*;
+import main.java.Modelo.ValidadorM;
+import main.*;
+import java.*;
 
 public class Main {
     public static void main(String[] args) {

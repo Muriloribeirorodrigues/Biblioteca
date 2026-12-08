@@ -1,4 +1,4 @@
-package Modelo;
+package main.java.Modelo;
 import java.time.LocalDate;
 
 public class ClienteM extends Pessoa {

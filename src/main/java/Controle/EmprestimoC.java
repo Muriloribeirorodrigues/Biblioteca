@@ -1,8 +1,8 @@
-package Controle;
+package main.java.Controle;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import Modelo.*;
+import main.java.Modelo.*;
 
 import java.util.List;
 import java.util.Collections;

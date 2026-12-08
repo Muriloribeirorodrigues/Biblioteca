@@ -1,4 +1,4 @@
-package Modelo;
+package main.java.Modelo;
 
 import java.time.LocalDate;
 
@@ -28,6 +28,6 @@ public class EmpregadoM extends Pessoa{
 
     @Override
     public String toString(){
-        return super.toString() + "\n Cargo: " + cargo;
+        return super.toString() + "\nCargo: " + cargo;
     }
 }

@@ -1,11 +1,12 @@
-package Controle;
-import Modelo.*;
+package main.java.Controle;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
+
+import main.java.Modelo.*;
 
 public class BibliotecaC {
     private ArrayList<BibliotecaM> vetBiblioteca;

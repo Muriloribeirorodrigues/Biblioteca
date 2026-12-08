@@ -1,10 +1,10 @@
-package Controle;
-import java.util.Scanner;
-import Modelo.*;
+package main.java.Controle;
+import java.time.LocalDate;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.HashMap;
-import java.time.LocalDate;
+import java.util.Scanner;
+import main.java.Modelo.*;
 
 public class ClienteC {
     private final Map<String, ClienteM> clientes = new HashMap<>();

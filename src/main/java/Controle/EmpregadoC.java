@@ -1,12 +1,11 @@
-package Controle;
-import Modelo.*;
-
+package main.java.Controle;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
+import main.java.Modelo.*;
 
 public class EmpregadoC {
     private final Map<String, EmpregadoM> empregados = new HashMap<>();
