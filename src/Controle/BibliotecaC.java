@@ -1,11 +1,11 @@
 package Controle;
-import java.util.ArrayList;
-import java.util.Scanner;
-
 import Modelo.*;
-
-import java.util.List;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Scanner;
+import java.util.Set;
 
 public class BibliotecaC {
     private ArrayList<BibliotecaM> vetBiblioteca;
@@ -154,45 +154,67 @@ public class BibliotecaC {
         }
         System.out.println("Livro nao encontrado");
     }
+
     public void listarLivroPorGenero(Scanner sc){
         if(semLivro()){
             return;
         }
-        System.out.println("Generos disponiveis:");
+        Set<String> generos = new LinkedHashSet<>();
         for(BibliotecaM livro : vetBiblioteca){
-            System.out.println("- " + livro.getGenero());
+            generos.add(livro.getGenero());
         }
-        String genero = ValidadorM.lerTextoSemNumero(sc, "Digite o gênero que deseja listar os Livro: ");
-        int encontrado = 0;
-        for (BibliotecaM livro : vetBiblioteca){
-            if(livro.getGenero().equalsIgnoreCase(genero)){
-                livro.printBiblioteca();
-                encontrado++;
+        if(generos.isEmpty()){
+            System.out.println("Nenhum genero encontrado");
+            return;
+        }
+        System.out.println("Generos disponiveis");
+        for (String genero : generos){
+                System.out.println("- " + genero);
             }
+        String generoescolhido = ValidadorM.lerTextoObrigatorio(sc, "Digite o genero desejado: ");
+        boolean encontrado = false;
+        System.out.println("Livros encontrado");
+        for(BibliotecaM livro : vetBiblioteca){
+            if(livro.getGenero().equalsIgnoreCase(generoescolhido)){
+                System.out.println("- " + livro.getNomeDoLivro());
+                encontrado = true;
+            }
+            
         }
-        if(encontrado==0){
-            System.out.println("Nao existe livro cadastrado com esse genero");
-        }
+        if(!encontrado){
+                System.out.println("Nenhum livro encontrado desse autor");
+            }
     }
+
+
     public void listarLivroPorAutor(Scanner sc){
         if(semLivro()){
             return;
         }
-        System.out.println("Autores disponiveis: ");
+        Set<String> autores = new LinkedHashSet<>();
         for(BibliotecaM livro : vetBiblioteca){
-            System.out.println("- " + livro.getAutor());
+            autores.add(livro.getAutor());
         }
-        String autor = ValidadorM.lerTextoSemNumero(sc, "Digite o autor que deseja listar os Livro: ");
-        int encontrado = 0;
-        for (BibliotecaM livro : vetBiblioteca){
-            if(livro.getAutor().equalsIgnoreCase(autor)){
-                livro.printBiblioteca();
-                encontrado++;
+        if(autores.isEmpty()){
+            System.out.println("Nenhum autor encontrado");
+            return;
+        }
+        System.out.println("Autores disponiveis");
+        for (String autor : autores){
+            System.out.println("- " + autor);
+            }
+        String autorescolhido = ValidadorM.lerTextoObrigatorio(sc, "Digite o autor desejado: ");
+        boolean encontrado = false;
+        System.out.println("Livros encontrado");
+        for(BibliotecaM livro : vetBiblioteca){
+            if(livro.getAutor().equalsIgnoreCase(autorescolhido)){
+                System.out.println("- " + livro.getNomeDoLivro());
+                encontrado = true;
             }
         }
-        if(encontrado==0){
-            System.out.println("Nao existe livro cadastrado com esse genero");
-        }
+        if(!encontrado){
+                System.out.println("Nenhum livro encontrado desse autor");
+            }
     }
     public void listarLivroPor(Scanner sc){
         if(semLivro()){
