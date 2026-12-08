@@ -1,17 +1,13 @@
 package Controle;
-import java.util.ArrayList;
 import java.util.Scanner;
-
 import Modelo.*;
-
 import java.util.List;
 import java.util.Map;
-import java.util.Collections;
 import java.util.HashMap;
 import java.time.LocalDate;
 
 public class ClienteC {
-    private Map<String, ClienteM> clientes = new HashMap<>();
+    private final Map<String, ClienteM> clientes = new HashMap<>();
 
     public void cadastrarCliente(Scanner sc){
 
@@ -197,7 +193,7 @@ public class ClienteC {
         String cpfFormatado = ValidadorM.lerCPF(sc, "Digite o cpf que deseja consultar emprestimos");
         int encontrado = 0;
         for(EmprestimoM emprestimo : emprestimos.getVetEmprestimo()) {
-            if (emprestimo.getCliente().getCPF().equals(cpfFormatado) && emprestimo.isAtivo() && emprestimo.getCliente().isAtivo()) {
+            if (emprestimo.getCliente().getCPF().equals(cpfFormatado) && emprestimo.isAtivo()) {
                 System.out.println(emprestimo);
                 encontrado++;
             }

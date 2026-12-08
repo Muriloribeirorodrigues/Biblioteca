@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Collections;
 
 public class EmprestimoC {
-    private ArrayList<EmprestimoM> vetEmprestimo;
+    private final ArrayList<EmprestimoM> vetEmprestimo;
 
     public List<EmprestimoM> getVetEmprestimo(){
         return Collections.unmodifiableList(vetEmprestimo);

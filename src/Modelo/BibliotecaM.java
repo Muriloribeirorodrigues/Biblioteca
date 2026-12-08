@@ -79,7 +79,7 @@ public class BibliotecaM {
           if (quantidade > this.quantidade) {
                throw new IllegalStateException("Estoque insuficiente");
           }
-          this.setQuantidade(quantidade - quantidade);
+          this.setQuantidade(this.quantidade - quantidade);
      }
      private static String validarTexto(String valor, String campo) {
      if (valor == null || valor.isBlank()) {
