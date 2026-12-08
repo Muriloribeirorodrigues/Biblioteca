@@ -76,7 +76,7 @@ public class BibliotecaM {
                throw new IllegalArgumentException("Quantidade deve ser maior que zero");
           }
 
-          if (quantidade > quantidade) {
+          if (quantidade > this.quantidade) {
                throw new IllegalStateException("Estoque insuficiente");
           }
           this.setQuantidade(quantidade - quantidade);

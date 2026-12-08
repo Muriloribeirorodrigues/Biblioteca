@@ -2,6 +2,7 @@ package Modelo;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 
 public abstract class Pessoa {
 
@@ -134,6 +135,12 @@ public abstract class Pessoa {
         this.ativo = true;
     }
 
+    public static void listarPessoas(List<? extends Pessoa>pessoas){
+        for (Pessoa pessoa: pessoas){
+            System.out.println(pessoa);
+        }
+    }
+
     @Override
     public String toString() {
         return "Nome: " + nome +
@@ -141,9 +148,5 @@ public abstract class Pessoa {
                 "\nNascimento: " + getNascimentoFormatado() +
                 "\nSexo: " + sexo +
                 "\nTelefone: " + telefone;
-    }
-
-    public void imprimirPessoa(Pessoa pessoa){
-        System.out.println(pessoa);
     }
 }

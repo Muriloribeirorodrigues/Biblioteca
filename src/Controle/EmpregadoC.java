@@ -66,11 +66,7 @@ public class EmpregadoC {
         if(semEmpregado()){
             return;
         }
-        for (EmpregadoM empregado : vetEmpregado){
-            if(empregado.isAtivo()){
-                System.out.println(empregado);
-            }
-        }
+        Pessoa.listarPessoas(getVetEmpregado());
     }
     public void buscarEmpregado(Scanner sc){
         if(semEmpregado()){

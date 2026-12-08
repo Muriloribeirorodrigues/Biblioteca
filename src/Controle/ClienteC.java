@@ -62,11 +62,7 @@ public class ClienteC {
         if (semClientes()) {
             return;
         }
-        for (ClienteM cliente : vetClientes) {
-            if(cliente.isAtivo()){
-                System.out.println(cliente);
-            }
-        }
+        Pessoa.listarPessoas(getVetClientes());
     }
 
     public void buscarClientePorCPF(Scanner sc){
