@@ -1,4 +1,4 @@
-package main.java.Controle;
+package main.java.br.com.bibliotecarelembrar.Controle;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.Set;
 
-import main.java.Modelo.*;
+import main.java.br.com.bibliotecarelembrar.Modelo.*;
 
 public class BibliotecaC {
     private ArrayList<BibliotecaM> vetBiblioteca;

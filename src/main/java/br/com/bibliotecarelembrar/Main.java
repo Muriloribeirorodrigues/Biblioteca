@@ -1,9 +1,11 @@
-package main.java;
+package main.java.br.com.bibliotecarelembrar;
 import java.util.Scanner;
-import main.java.Controle.*;
-import main.java.Modelo.ValidadorM;
-import main.*;
-import java.*;
+
+import main.java.br.com.bibliotecarelembrar.Controle.BibliotecaC;
+import main.java.br.com.bibliotecarelembrar.Controle.ClienteC;
+import main.java.br.com.bibliotecarelembrar.Controle.EmpregadoC;
+import main.java.br.com.bibliotecarelembrar.Controle.EmprestimoC;
+import main.java.br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
 public class Main {
     public static void main(String[] args) {
