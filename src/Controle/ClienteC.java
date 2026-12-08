@@ -5,40 +5,37 @@ import java.util.Scanner;
 import Modelo.*;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Collections;
+import java.util.HashMap;
 import java.time.LocalDate;
 
 public class ClienteC {
-    private ArrayList<ClienteM> vetClientes;
-
-    public List<ClienteM> getVetClientes() {
-        return Collections.unmodifiableList(vetClientes);
-    }
-
-    public ClienteC() {
-        this.vetClientes = new ArrayList<ClienteM>();
-    }
+    private Map<String, ClienteM> clientes = new HashMap<>();
 
     public void cadastrarCliente(Scanner sc){
 
         String CPF = ValidadorM.lerCPF(sc, "CPF: ");
         
-        ClienteM existente = buscaClientesPorCPFIncluindoInativos(CPF);
+        ClienteM existente = clientes.get(CPF);
 
-        if (existente != null){
+        if(existente != null){
             if(existente.isAtivo()){
-                System.out.println("Cpf ja cadastrado");
+                System.out.println("CPF cadastrado");
                 return;
             }
-            System.out.println("Ja existe um cadastro inativo com esse cpf");
-            System.out.println("Deseja reativar esse cadastro? (S/N)");
-            String resposta = sc.nextLine().trim();
+            System.out.println("Existe um cadastro inativo com esse cpf");
+            String resposta = ValidadorM.lerTextoSemNumero(sc, "Deseja reativar esse cadastro? (S/N)");
+
             if(resposta.equalsIgnoreCase("S")){
                 existente.ativar();
-                System.out.println("Cliente reativado com sucesso");
+                System.out.println("Cadastro reativado com sucesso");
+            }
+            else if(resposta.equalsIgnoreCase("N")){
+                System.out.println("Operacao cancelada");
             }
             else{
-                System.out.println("Operacao cancelada");
+                throw new IllegalArgumentException("Opcao invalida");
             }
             return;
         }
@@ -51,9 +48,9 @@ public class ClienteC {
 
         char sexo = ValidadorM.lerSexo(sc, "Digite M (Masculino) ou F (Feminino)");
 
-        ClienteM NovoCliente = new ClienteM(NomeCompleto, telefone, CPF, nascimento, sexo);
+        ClienteM novoCliente = new ClienteM(NomeCompleto, telefone, CPF, nascimento, sexo);
 
-        vetClientes.add(NovoCliente);
+        clientes.put(novoCliente.getCPF(), novoCliente);
 
         System.out.println("Cliente cadastrado");
     }
@@ -62,7 +59,11 @@ public class ClienteC {
         if (semClientes()) {
             return;
         }
-        Pessoa.listarPessoas(getVetClientes());
+        List<ClienteM> ativos = clientes.values()
+            .stream()
+            .filter(ClienteM::isAtivo)
+            .toList();
+        Pessoa.listarPessoas(ativos);
     }
 
     public void buscarClientePorCPF(Scanner sc){
@@ -70,30 +71,24 @@ public class ClienteC {
             return;
         }
         String cpfFormatado = ValidadorM.lerCPF(sc, "Digite o CPF do cliente que deseja buscar: ");
-        ClienteM cliente = buscarPorCPF(cpfFormatado);
-        if(cliente == null){
+        ClienteM encontrado = clientes.get(cpfFormatado);
+        if(encontrado == null || !encontrado.isAtivo()){
             System.out.println("Cliente nao encontrado");
             return;
         }
-        System.out.println(cliente);
+        System.out.println(encontrado);
     }
 
     public ClienteM buscarPorCPF(String cpf){
-        for (ClienteM cliente : vetClientes) {
-            if (cliente.getCPF().equals(cpf) && cliente.isAtivo()) {
-                return cliente;
-            }
+        ClienteM cliente = clientes.get(cpf);
+        if(cliente != null && cliente.isAtivo()){
+            return cliente;
         }
         return null;
     }
 
     private ClienteM buscaClientesPorCPFIncluindoInativos(String cpf){
-        for(ClienteM cliente : vetClientes){
-            if(cliente.getCPF().equals(cpf)){
-                return cliente;
-            }
-        }
-        return null;
+        return clientes.get(cpf);
     }
 
     public void removerClientePorCPF(Scanner sc, EmprestimoC emprestimos){
@@ -256,7 +251,7 @@ public class ClienteC {
         return false;
     }   
     private boolean semClientes(){
-        for(ClienteM cliente : vetClientes){
+        for(ClienteM cliente : clientes.values()){
             if(cliente.isAtivo()){
                 return false;
             }
@@ -266,7 +261,7 @@ public class ClienteC {
     }
     public void reativarCadastro(Scanner sc){
         boolean encontrou = false;
-        for(ClienteM cliente : vetClientes){
+        for(ClienteM cliente : clientes.values()){
             if(!cliente.isAtivo()){
                 System.out.println(cliente);
                 encontrou = true;
@@ -277,17 +272,17 @@ public class ClienteC {
             return;
         }
         String cpf = ValidadorM.lerCPF(sc, "Digite o cpf que deseja reativar");
-        for(ClienteM cliente : vetClientes){
-            if(cliente.getCPF().equals(cpf)){
-                if(cliente.isAtivo()){
-                System.out.println("Cliente ja possui cpf ativado");
-                return;
-                }
-            cliente.ativar();
-            System.out.println("Cliente reativado com sucesso");
+        ClienteM cliente = clientes.get(cpf);
+        if(cliente == null){
+            System.out.println("Nao existe esse CPF no sistema");
             return;
-            }
         }
-        System.out.println("Nao existe esse cpf no sistema");
+        if (cliente.isAtivo()) {
+            System.out.println("Cliente ja esta ativo");
+            return;
+        }
+        cliente.ativar();
+
+        System.out.println("Cliente reativado com sucesso");
     }
 }

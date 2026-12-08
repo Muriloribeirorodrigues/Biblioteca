@@ -1,31 +1,23 @@
 package Controle;
-import java.util.ArrayList;
-import java.util.Scanner;
-
 import Modelo.*;
 
-import java.time.LocalDateTime;
-import java.util.List;
-import java.util.Collections;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Scanner;
 
 public class EmpregadoC {
-    private ArrayList<EmpregadoM> vetEmpregado;
-
-    public List<EmpregadoM> getVetEmpregado(){
-        return Collections.unmodifiableList(vetEmpregado);
-    }
-
-    public EmpregadoC(){
-        vetEmpregado = new ArrayList<EmpregadoM>();
-
-    }
+    private final Map<String, EmpregadoM> empregados = new HashMap<>();
 
     public void cadastrarEmpregado(Scanner sc){
 
-        String CPF = ValidadorM.lerCPF(sc, "CPF: ");
+        String cpf = ValidadorM.lerCPF(sc, "CPF: ");
         
-        EmpregadoM existente = buscaEmpregadosPorCPFIncluindoInativos(CPF);
+        EmpregadoM existente = empregados.get(cpf);
 
         if (existente != null){
             if(existente.isAtivo()){
@@ -33,19 +25,21 @@ public class EmpregadoC {
                 return;
             }
             System.out.println("Ja existe um cadastro inativo com esse cpf");
-            System.out.println("Deseja reativar esse cadastro? (S/N)");
-            String resposta = sc.nextLine().trim();
+            String resposta = ValidadorM.lerTextoObrigatorio(sc, "Deseja reativar esse cadastro? (S/N)");
             if(resposta.equalsIgnoreCase("S")){
                 existente.ativar();
                 System.out.println("Empregado reativado com sucesso");
             }
-            else{
+            else if(resposta.equalsIgnoreCase("N")){
                 System.out.println("Operacao cancelada");
+            }
+            else{
+                throw new IllegalArgumentException("Opcao invalida");
             }
             return;
         }
 
-        String NomeCompleto = ValidadorM.lerTextoSemNumero(sc, "Nome: ");
+        String nomeCompleto = ValidadorM.lerTextoSemNumero(sc, "Nome: ");
 
         String telefone = ValidadorM.lerTelefone(sc, "Telefone: ");
 
@@ -55,9 +49,9 @@ public class EmpregadoC {
 
         char sexo = ValidadorM.lerSexo(sc, "Digite M (Masculino) ou F (Feminino): ");
 
-        EmpregadoM NovoEmpregado = new EmpregadoM(NomeCompleto, telefone, CPF, nascimento, cargo, sexo);
+        EmpregadoM novoEmpregado = new EmpregadoM(nomeCompleto, telefone, cpf, nascimento, cargo, sexo);
 
-        vetEmpregado.add(NovoEmpregado);
+        empregados.put(novoEmpregado.getCPF(), novoEmpregado);
 
         System.out.println("Empregado cadastrado");
     }
@@ -66,36 +60,34 @@ public class EmpregadoC {
         if(semEmpregado()){
             return;
         }
-        Pessoa.listarPessoas(getVetEmpregado());
+        List<EmpregadoM> ativos = empregados.values()
+        .stream()
+        .filter(EmpregadoM::isAtivo)
+        .toList();
+        Pessoa.listarPessoas(ativos);
     }
     public void buscarEmpregado(Scanner sc){
         if(semEmpregado()){
             return;
         }
         String cpf = ValidadorM.lerCPF(sc, "Digite o cpf do empregado que deseja buscar: ");
-        for (EmpregadoM empregado : vetEmpregado) {
-            if (empregado.getCPF().equals(cpf) && empregado.isAtivo()) {
-                System.out.println(empregado);
-                return;
-            }
+        EmpregadoM encontrado = buscarEmpregadoPorCPF(cpf);
+
+        if(encontrado == null){
+            System.out.println("Empregado nao encontrado");
+            return;
         }
-        System.out.println("Empregado não encontrado.");
+        System.out.println(encontrado);
     }
     public EmpregadoM buscarEmpregadoPorCPF(String cpf){
-        for (EmpregadoM empregado : vetEmpregado) {
-            if (empregado.getCPF().equals(cpf) && empregado.isAtivo()) {
-                return empregado;
-            }
+        EmpregadoM empregado = empregados.get(cpf);
+        if(empregado != null && empregado.isAtivo()){
+            return empregado;
         }
         return null;
     }
     private EmpregadoM buscaEmpregadosPorCPFIncluindoInativos(String cpf){
-        for(EmpregadoM empregado : vetEmpregado){
-            if(empregado.getCPF().equals(cpf)){
-                return empregado;
-            }
-        }
-        return null;
+        return empregados.get(cpf);
     }
     public void removeEmpregado(Scanner sc, EmprestimoC emprestimos){
         if(semEmpregado()){
@@ -259,7 +251,7 @@ public class EmpregadoC {
         }
         int encontrados = 0;
         for (EmprestimoM emprestimo : emprestimos.getVetEmprestimo()) {
-            if (emprestimo.isAtivo() && emprestimo.getCliente().isAtivo()) {
+            if (emprestimo.isAtivo()) {
                 System.out.println(emprestimo);
                 encontrados++;
             }
@@ -303,7 +295,7 @@ public class EmpregadoC {
         String cpfFormatado = ValidadorM.lerCPF(sc, "Digite o cpf que deseja consultar emprestimos");
         int encontrado = 0;
         for(EmprestimoM emprestimo : emprestimos.getVetEmprestimo()) {
-            if (emprestimo.getCliente().getCPF().equals(cpfFormatado) && emprestimo.isAtivo() && emprestimo.getCliente().isAtivo()) {
+            if (emprestimo.getCliente().getCPF().equals(cpfFormatado) && emprestimo.isAtivo()) {
                 System.out.println(emprestimo);
                 encontrado++;
             }
@@ -355,16 +347,17 @@ public class EmpregadoC {
         return false;
     }
     private boolean semEmpregado(){
-        for(EmpregadoM empregado : vetEmpregado)
+        for(EmpregadoM empregado : empregados.values()){
             if (empregado.isAtivo()){
                 return false;
             }
+        }
         System.out.println("Sem empregados cadastrados");
         return true;
     }
     public void reativarCadastro(Scanner sc){
         boolean encontrou = false;
-        for(EmpregadoM empregado : vetEmpregado){
+        for(EmpregadoM empregado : empregados.values()){
             if(!empregado.isAtivo()){
                 System.out.println(empregado);
                 encontrou = true;
@@ -375,17 +368,16 @@ public class EmpregadoC {
             return;
         }
         String cpf = ValidadorM.lerCPF(sc, "Digite o cpf que deseja reativar");
-        for(EmpregadoM Empregado : vetEmpregado){
-            if(Empregado.getCPF().equals(cpf)){
-                if(Empregado.isAtivo()){
-                System.out.println("Empregado ja possui cpf ativado");
-                return;
-                }
-            Empregado.ativar();
-            System.out.println("Empregado reativado com sucesso");
+        EmpregadoM empregado = empregados.get(cpf);
+        if(empregado == null){
+            System.out.println("Nao existe esse CPF no sistema");
             return;
-            }
         }
-        System.out.println("Nao existe esse cpf no sistema");
+        if (empregado.isAtivo()) {
+            System.out.println("Empregado ja esta ativo");
+            return;
+        }
+        empregado.ativar();
+        System.out.println("Cadastro reativado com sucesso");
     }
 }

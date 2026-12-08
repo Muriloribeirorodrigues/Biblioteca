@@ -136,9 +136,20 @@ public abstract class Pessoa {
     }
 
     public static void listarPessoas(List<? extends Pessoa>pessoas){
-        for (Pessoa pessoa: pessoas){
-            System.out.println(pessoa);
-        }
+        if (pessoas == null) {
+        throw new IllegalArgumentException("A lista de pessoas nao pode ser nula");
+    }
+
+    boolean encontrou = false;
+
+    for (Pessoa pessoa : pessoas) {
+        System.out.println(pessoa);
+        encontrou = true;
+    }
+
+    if (!encontrou) {
+        System.out.println("Nenhuma pessoa encontrada");
+    }
     }
 
     @Override
