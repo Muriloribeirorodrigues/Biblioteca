@@ -1,4 +1,4 @@
-package main.java.br.com.bibliotecarelembrar.Modelo;
+package br.com.bibliotecarelembrar.Modelo;
 
 public class BibliotecaM {
      private String nomeDoLivro;

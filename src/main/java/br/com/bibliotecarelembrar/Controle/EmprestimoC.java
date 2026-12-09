@@ -1,8 +1,8 @@
-package main.java.br.com.bibliotecarelembrar.Controle;
+package br.com.bibliotecarelembrar.Controle;
 import java.util.ArrayList;
 import java.util.Scanner;
 
-import main.java.br.com.bibliotecarelembrar.Modelo.*;
+import br.com.bibliotecarelembrar.Modelo.*;
 
 import java.util.List;
 import java.util.Collections;

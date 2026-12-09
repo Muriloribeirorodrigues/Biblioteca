@@ -1,15 +1,11 @@
-package main.java.br.com.bibliotecarelembrar.Controle;
+package br.com.bibliotecarelembrar.Controle;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
-import main.java.br.com.bibliotecarelembrar.Modelo.BibliotecaM;
-import main.java.br.com.bibliotecarelembrar.Modelo.ClienteM;
-import main.java.br.com.bibliotecarelembrar.Modelo.EmprestimoM;
-import main.java.br.com.bibliotecarelembrar.Modelo.Pessoa;
-import main.java.br.com.bibliotecarelembrar.Modelo.ValidadorM;
+import br.com.bibliotecarelembrar.Modelo.*;
 
 public class ClienteC {
     private final Map<String, ClienteM> clientes = new HashMap<>();
@@ -51,7 +47,7 @@ public class ClienteC {
 
         ClienteM novoCliente = new ClienteM(NomeCompleto, telefone, CPF, nascimento, sexo);
 
-        clientes.put(novoCliente.getCPF(), novoCliente);
+        clientes.put(CPF, new ClienteM(NomeCompleto, telefone, CPF, nascimento, sexo));
 
         System.out.println("Cliente cadastrado");
     }

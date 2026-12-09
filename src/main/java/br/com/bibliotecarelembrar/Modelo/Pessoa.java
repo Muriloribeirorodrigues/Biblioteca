@@ -1,4 +1,4 @@
-package main.java.br.com.bibliotecarelembrar.Modelo;
+package br.com.bibliotecarelembrar.Modelo;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
