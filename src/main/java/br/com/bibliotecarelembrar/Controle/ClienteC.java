@@ -5,7 +5,11 @@ import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
-import br.com.bibliotecarelembrar.Modelo.*;
+import br.com.bibliotecarelembrar.Modelo.BibliotecaM;
+import br.com.bibliotecarelembrar.Modelo.ClienteM;
+import br.com.bibliotecarelembrar.Modelo.EmprestimoM;
+import br.com.bibliotecarelembrar.Modelo.Pessoa;
+import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
 public class ClienteC {
     private final Map<String, ClienteM> clientes = new HashMap<>();
@@ -47,7 +51,7 @@ public class ClienteC {
 
         ClienteM novoCliente = new ClienteM(NomeCompleto, telefone, CPF, nascimento, sexo);
 
-        clientes.put(CPF, new ClienteM(NomeCompleto, telefone, CPF, nascimento, sexo));
+        clientes.put(CPF, novoCliente);
 
         System.out.println("Cliente cadastrado");
     }
