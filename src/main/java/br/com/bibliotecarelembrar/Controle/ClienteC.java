@@ -204,7 +204,7 @@ public class ClienteC {
             }
         }
         if (encontrado == 0) {
-            System.out.println("Nao existe emprestimo para o CPF informado.");
+            System.out.println("Nao existe emprestimo ativo para o CPF informado.");
         }
     }
     public void consultarHistoricoDeEmprestimoPorCPF(EmprestimoC emprestimos, Scanner sc){

@@ -23,11 +23,11 @@ class ClienteCTest{
     @Test   
     void deveCadastrarClienteComSucesso(){
         String entrada = String.join("\n",
-            "03772709117",
-            "Murilo",
-            "67992782850",
-            "09102005",
-            "M"
+            "333.444.555-66",
+            "Sandra",
+            "67992594847",
+            "21101976",
+            "F"
         ) + "\n";
 
         Scanner sc = new Scanner(entrada);
@@ -81,6 +81,16 @@ class ClienteCTest{
         try(Scanner sc = new Scanner(dados_livro)){
             biblioteca.cadastrarLivro(sc);
         }
+
+        String dados_emprestimos = String.join("\n",
+            CPFEmpregadoFormatado,
+            "Dom Casmurro",
+            CPFClienteFormatado
+        ) + "\n";
+
+        try(Scanner sc = new Scanner(dados_emprestimos)){
+            empregados.emprestarLivros(biblioteca, cliente, emprestimos, sc);
+        }
     }
     @Test    
     void atualizarCadastro(){
@@ -126,6 +136,30 @@ class ClienteCTest{
         ClienteM reativado = cliente.buscarPorCPF(CPFClienteFormatado);
         assertNotNull(reativado);
         assertTrue(reativado.isAtivo());
+        }
+    }
+
+    @Test
+    void devolverLivroConsultarEmprestimosAtivosEHistoricoDeEmprestimosComSucesso(){
+        String visualizar = String.join("\n",
+        "1",    
+        CPFClienteFormatado,
+        "2",
+        CPFClienteFormatado,
+        "3"
+        ) + "\n";
+        try(Scanner sc = new Scanner(visualizar)){
+            cliente.consultarEmprestimoPorCPF(emprestimos, sc);
+        }
+        String devolucao = String.join("\n",
+            CPFClienteFormatado,
+            "Dom Casmurro"
+        ) + "\n";
+        try(Scanner sc = new Scanner(devolucao)){
+            cliente.devolverLivro(emprestimos, sc);
+        }
+        try(Scanner sc = new Scanner(visualizar)){
+            cliente.consultarEmprestimoPorCPF(emprestimos, sc);
         }
     }
 }
