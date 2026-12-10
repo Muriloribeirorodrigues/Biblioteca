@@ -35,11 +35,11 @@ public class EmprestimoM{
         return dataEmprestimo;
     }
 
-    public LocalDateTime getprazoDevolucao(){
+    public LocalDateTime getPrazoDevolucao(){
         return prazoDevolucao;
     }
 
-    public LocalDateTime getdataDevolucao(){
+    public LocalDateTime getDataDevolucao(){
         return dataDevolucao;
     }
     @Override
