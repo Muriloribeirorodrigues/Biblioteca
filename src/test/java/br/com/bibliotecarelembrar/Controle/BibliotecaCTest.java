@@ -1,7 +1,8 @@
 package br.com.bibliotecarelembrar.Controle;
 
 import java.util.Scanner;
-
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -91,6 +92,19 @@ public class BibliotecaCTest {
         }
         try(Scanner sc = new Scanner("Dom Casmurro")){
             biblioteca.buscarLivro(sc);
+        }
+    }
+    @Test
+    void diminuirComValorAbaixoDe0(){
+        
+        String diminuir = String.join("\n",
+            "Dom Casmurro",
+            "2",
+            "3"
+        ) + "\n";
+        try(Scanner sc = new Scanner(diminuir)){
+            IllegalStateException exception = assertThrows(IllegalStateException.class,() ->  biblioteca.alterarEstoque(sc));
+            assertEquals("Estoque insuficiente", exception.getMessage());
         }
     }
     @Test
