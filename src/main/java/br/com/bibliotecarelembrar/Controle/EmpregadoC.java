@@ -1,12 +1,14 @@
 package br.com.bibliotecarelembrar.Controle;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
-import br.com.bibliotecarelembrar.Modelo.*;
+import br.com.bibliotecarelembrar.Modelo.EmpregadoM;
+import br.com.bibliotecarelembrar.Modelo.EmprestimoM;
+import br.com.bibliotecarelembrar.Modelo.Pessoa;
+import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
 public class EmpregadoC {
     private final Map<String, EmpregadoM> empregados = new HashMap<>();
@@ -98,7 +100,8 @@ public class EmpregadoC {
             System.out.println("Empregado nao encontrado");
                 return;
             }
-        if(emprestimos.possuiEmprestimosAtivosEmpregado(cpf)){
+        if(emprestimos.getVetEmprestimo().stream()
+                .anyMatch(emprestimo -> emprestimo.getEmpregado().getCPF().equals(cpf) && emprestimo.isAtivo())){
             System.out.println("Empregado possui um emprestimo ativo e nao pode ser removido");
             return;
         }
@@ -155,94 +158,6 @@ public class EmpregadoC {
             }
         }
     }   
-    public void emprestarLivros(BibliotecaC biblioteca, ClienteC clientes, EmprestimoC emprestimo, Scanner sc) {
-
-        if (biblioteca == null || clientes == null || emprestimo == null) {
-            System.out.println("Erro ao acessar os cadastros");
-            return;
-        }
-
-        if (biblioteca.getVetBiblioteca().isEmpty()) {
-            System.out.println("Nao existem livros cadastrados");
-            return;
-        }
-
-        String cpf = ValidadorM.lerCPF(sc, "Digite o CPF do empregado: ");
-
-        EmpregadoM empregadoSelecionado = buscarEmpregadoPorCPF(cpf);
-
-        if (empregadoSelecionado == null) {
-            System.out.println("Empregado nao encontrado ou inativo");
-            return;
-        }
-
-        System.out.println("Livros disponiveis para emprestimo:");
-
-        boolean livrosparaemprestimo = false;
-
-        for (BibliotecaM livro : biblioteca.getVetBiblioteca()) {
-            if (livro.getQuantidade() > 0) {
-                System.out.println("- " + livro.getNomeDoLivro());
-                livrosparaemprestimo = true;
-            }
-        }
-
-        if(!livrosparaemprestimo){
-            System.out.println("Sem livros disponiveis para emprestimo");
-            return;
-        }
-
-        String nomeLivro = ValidadorM.lerTextoObrigatorio(
-            sc, "Digite o nome do livro que deseja emprestar: "
-        );
-
-        BibliotecaM livroSelecionado = null;
-
-        for (BibliotecaM livro : biblioteca.getVetBiblioteca()) {
-            if (livro.getNomeDoLivro().equalsIgnoreCase(nomeLivro)) {
-                livroSelecionado = livro;
-                break;
-            }
-        }
-
-        if (livroSelecionado == null) {
-            System.out.println("Livro nao encontrado");
-            return;
-        }
-
-        if (livroSelecionado.getQuantidade() <= 0) {
-            System.out.println("Livro sem exemplares disponiveis");
-            return;
-        }
-
-        String cpfCliente = ValidadorM.lerCPF(
-            sc, "Digite o CPF do cliente: "
-        );
-
-        ClienteM clienteSelecionado = clientes.buscarPorCPF(cpfCliente);
-
-        if (clienteSelecionado == null) {
-            System.out.println("Cliente nao encontrado ou inativo");
-            return;
-        }
-
-        LocalDateTime dataEmprestimo = LocalDateTime.now();
-
-        EmprestimoM novoEmprestimo = new EmprestimoM(
-            clienteSelecionado,
-            empregadoSelecionado,
-            livroSelecionado,
-            dataEmprestimo,
-            dataEmprestimo.plusDays(14),
-            null
-        );
-
-
-        livroSelecionado.emprestarExemplar();
-        emprestimo.registrarEmprestimo(novoEmprestimo);
-
-        System.out.println("Emprestimo realizado com sucesso!");
-    }
     public void listarEmprestimosAtivos(EmprestimoC emprestimos){
         if (semEmprestimo(emprestimos)){
             return;

@@ -1,99 +1,55 @@
 package br.com.bibliotecarelembrar.Modelo;
 
 public class BibliotecaM {
-     private String nomeDoLivro;
-     private String autor;
-     private String genero;
-     private int quantidade;
 
-     public BibliotecaM(String nomedolivro, String autor, String genero, int quantidade){
-          this.nomeDoLivro = validarTexto(nomedolivro,"Nome do livro: " );
-          this.autor = validarTexto(autor,"Autor: ");
-          this.genero = validarTexto(genero,"Genero: ");
-          this.quantidade = validarQuantidade(quantidade);
+     private final String codigo;
+     private String nome;
+     private String endereco;
+     private String horarioFuncionamento;
+
+     public BibliotecaM(String codigo, String nome, String endereco, String horarioFuncionamento
+     ) {
+          this.codigo = validarTexto(codigo, "Código");
+          this.nome = validarTexto(nome, "Nome");
+          this.endereco = validarTexto(endereco, "Endereço");
+          this.horarioFuncionamento =
+          validarTexto(horarioFuncionamento, "Horário de funcionamento");
      }
 
-     public String getNomeDoLivro(){
-          return nomeDoLivro;
+     public String getCodigo() {
+          return codigo;
      }
 
-     public void setNomeDoLivro (String nomedolivro){
-          this.nomeDoLivro = validarTexto(nomedolivro,"Nome do livro: " );
+     public String getNome() {
+          return nome;
      }
 
-     public String getAutor(){
-          
-          return autor;
+     public String getEndereco() {
+          return endereco;
      }
 
-     public void setAutor (String autor){
-          this.autor = validarTexto(autor,"Autor: ");
+     public String getHorarioFuncionamento() {
+          return horarioFuncionamento;
      }
 
-     public String getGenero(){
-          return genero;
+     public void setNome(String nome) {
+          this.nome = validarTexto(nome, "Nome");
      }
 
-     public void setGenero (String genero){
-          this.genero = validarTexto(genero,"Genero: ");
+     public void setEndereco(String endereco) {
+          this.endereco = validarTexto(endereco, "Endereço");
      }
 
-     public int getQuantidade(){
-          return quantidade;
+     public void setHorarioFuncionamento(String horario) {
+          this.horarioFuncionamento =
+               validarTexto(horario, "Horário de funcionamento");
      }
 
-     private void setQuantidade(int quantidade){
-          this.quantidade = validarQuantidade(quantidade);
-     }
-
-     public void printBiblioteca(){
-          System.out.println("------//------");
-          System.out.println("NomeDoLivro: "+this.getNomeDoLivro());
-          System.out.println("Autor: "+this.getAutor());
-          System.out.println("Genero: "+this.getGenero());
-          System.out.println("Quantidade: "+this.getQuantidade());
-     }
-
-     public void emprestarExemplar(){
-          if(quantidade <= 0){
-               throw new IllegalStateException("Nao ha exemplares disponiveis para emprestimos");
-          }
-          quantidade--;
-     }
-
-     public void devolverExemplar(){
-          quantidade++;
-     }
-
-     public void adicionarEstoque(int quantidade){
-          if (quantidade <= 0) { throw new IllegalArgumentException("Quantidade deve ser maior que zero");
-          }
-          this.setQuantidade(this.getQuantidade() + quantidade);
-     }
-
-     public void diminuirEstoque(int quantidade){
-          if (quantidade <= 0) {
-               throw new IllegalArgumentException("Quantidade deve ser maior que zero");
-          }
-
-          if (quantidade > this.quantidade) {
-               throw new IllegalStateException("Estoque insuficiente");
-          }
-          this.setQuantidade(this.quantidade - quantidade);
-     }
      private static String validarTexto(String valor, String campo) {
-     if (valor == null || valor.isBlank()) {
-          throw new IllegalArgumentException(campo + " invalido");
-     }
-          return valor.trim();
+          if (valor == null || valor.isBlank()) {
+               throw new IllegalArgumentException(campo + " inválido");
      }
 
-     private static int validarQuantidade(int quantidade) {
-          if (quantidade < 0) {
-               throw new IllegalArgumentException(
-               "Quantidade nao pode ser negativa"
-          );
-     }
-          return quantidade;
+     return valor.trim();
      }
 }

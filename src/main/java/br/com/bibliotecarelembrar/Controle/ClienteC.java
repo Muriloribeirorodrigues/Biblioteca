@@ -102,7 +102,8 @@ public class ClienteC {
             System.out.println("Cliente nao encontrado");
                 return;
             }
-        if(emprestimos.possuiEmprestimosAtivos(cpf)){
+        if(emprestimos.getVetEmprestimo().stream()
+                .anyMatch(emprestimo -> emprestimo.getCliente().getCPF().equals(cpf) && emprestimo.isAtivo())){
             System.out.println("Cliente possui um emprestimo ativo e nao pode ser removido");
             return;
         }
@@ -155,37 +156,6 @@ public class ClienteC {
                 default -> System.out.println("Opcao invalida");
             }
         }
-    } 
-    public void devolverLivro(EmprestimoC emprestimos, Scanner sc){
-        boolean emprestimoAtivo = false;
-        for(EmprestimoM emprestimo : emprestimos.getVetEmprestimo()){
-            if(emprestimo.isAtivo()){
-                emprestimoAtivo = true;
-                break;
-            }
-        }
-        if(!emprestimoAtivo){
-            System.out.println("Não ha emprestimos pendentes");
-            return;
-        }
-        String cpfFormatado = ValidadorM.lerCPF(sc, "Digite o CPF do cliente que deseja devolver o livro: ");
-        String nomelivro = ValidadorM.lerTextoObrigatorio(sc, "Digite o nome do livro que deseja devolver: ");
-        for(EmprestimoM emprestimo :  emprestimos.getVetEmprestimo()){
-            if(emprestimo.isAtivo() && emprestimo.getCliente().getCPF().equals(cpfFormatado) && emprestimo.getLivro().getNomeDoLivro().equalsIgnoreCase(nomelivro)){
-                emprestimo.devolver();
-                BibliotecaM livro = emprestimo.getLivro();
-                livro.devolverExemplar();
-                if(emprestimo.estaAtrasado()){
-                    System.out.println("Livro devolvido com atraso de " + emprestimo.diasDeAtraso() + " dias");
-                }
-                else{
-                    System.out.println("Livro devolvido dentro do prazo");
-                }
-                System.out.println("Livro devolvido com sucesso.");
-                return;
-            }
-        }
-        System.out.println("Emprestimo nao encontrado para esse cliente");
     }
     public void consultarEmprestimosAtivosPorCPF(EmprestimoC emprestimos, Scanner sc){
         if (semClientes()) {
