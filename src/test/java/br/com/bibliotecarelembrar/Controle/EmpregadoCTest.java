@@ -66,6 +66,10 @@ public class EmpregadoCTest {
             empregados.atualizarDadosEmpregado(sc);
         }
         assertDoesNotThrow(() -> empregados.buscarEmpregado(new Scanner("111.222.333-44")));
+        empregados.listarEmpregado();
+        try(Scanner sc = new Scanner(CPFEmpregadoFormatado)){
+            empregados.buscarEmpregado(sc);
+        }
     }
     @Test
     void removerEReativarCadastro(){

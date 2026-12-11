@@ -61,7 +61,7 @@ class EmprestimoFluxoTest{
     }
 
     @Test
-    void registrarEmprestimoEConsultarEmprestimosComSucesso(){
+    void registrarEDevolverLivroConsultarEmprestimosAtivosEHistoricoDeEmprestimosComSucesso(){
         String dados_emprestimos = String.join("\n",
             CPFEmpregadoFormatado,
             "Dom Casmurro",
@@ -70,20 +70,6 @@ class EmprestimoFluxoTest{
         try(Scanner sc = new Scanner(dados_emprestimos)){
             empregados.emprestarLivros(biblioteca, cliente, emprestimos, sc);
         }
-        String visualizar = String.join("\n",
-        "1",    
-        CPFClienteFormatado,
-        "2",
-        CPFClienteFormatado,
-        "3"
-        ) + "\n";
-        try(Scanner sc = new Scanner(visualizar)){
-            cliente.consultarEmprestimoPorCPF(emprestimos, sc);
-        }
-    }
-    
-    @Test
-    void devolverLivroConsultarEmprestimosAtivosEHistoricoDeEmprestimosComSucesso(){
         String visualizar = String.join("\n",
         "1",    
         CPFClienteFormatado,

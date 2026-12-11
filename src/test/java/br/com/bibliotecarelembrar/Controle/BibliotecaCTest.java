@@ -1,10 +1,15 @@
 package br.com.bibliotecarelembrar.Controle;
 
 import java.util.Scanner;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import br.com.bibliotecarelembrar.Modelo.BibliotecaM;
 
 public class BibliotecaCTest {
     private BibliotecaC biblioteca;
@@ -53,6 +58,11 @@ public class BibliotecaCTest {
         try(Scanner sc = new Scanner("Livro de acao proprio")){
             biblioteca.buscarLivro(sc);
         }
+        biblioteca.listarLivro();
+        BibliotecaM atualizado = biblioteca.buscarPorNome("Livro de acao proprio");
+        assertNotNull(atualizado);
+        assertEquals("Eu", atualizado.getAutor());
+        assertEquals("Acao", atualizado.getGenero());
     }
     @Test
     void removerLivroEFazerABuscaDele(){
@@ -64,9 +74,7 @@ public class BibliotecaCTest {
         ) + "\n";
         try(Scanner sc = new Scanner(remocao)){
             biblioteca.removeLivro(sc, emprestimos);
-        }
-        try(Scanner sc = new Scanner("Dom Casmurro")){
-            biblioteca.buscarLivro(sc);
+            assertNull(biblioteca.buscarPorNome("Dom Casmurro"));
         }
     }
     @Test
@@ -76,8 +84,10 @@ public class BibliotecaCTest {
             "1",
             "10"
         ) + "\n";
+        BibliotecaM livro = biblioteca.buscarPorNome("Dom Casmurro");
         try(Scanner sc = new Scanner(aumentar)){
             biblioteca.alterarEstoque(sc);
+            assertEquals(12, livro.getQuantidade());
         }
         try(Scanner sc = new Scanner("Dom Casmurro")){
             biblioteca.buscarLivro(sc);
@@ -89,6 +99,7 @@ public class BibliotecaCTest {
         ) + "\n";
         try(Scanner sc = new Scanner(diminuir)){
             biblioteca.alterarEstoque(sc);
+            assertEquals(7, livro.getQuantidade());
         }
         try(Scanner sc = new Scanner("Dom Casmurro")){
             biblioteca.buscarLivro(sc);
