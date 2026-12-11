@@ -1,94 +1,189 @@
 package br.com.bibliotecarelembrar.Controle;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Scanner;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import br.com.bibliotecarelembrar.Modelo.BibliotecaM;
 import br.com.bibliotecarelembrar.Modelo.EmpregadoM;
+import br.com.bibliotecarelembrar.Modelo.EmprestimoM;
+import br.com.bibliotecarelembrar.Modelo.ExemplarM;
+import br.com.bibliotecarelembrar.Modelo.ObraM;
+import br.com.bibliotecarelembrar.Modelo.ClienteM;
 
-public class EmpregadoCTest {
+class EmpregadoCTest {
+
     private EmpregadoC empregados;
     private EmprestimoC emprestimos;
-    
-    @Test   
-    void deveCadastrarClienteComSucesso(){
-        String entrada = String.join("\n",
-            "333.444.555-66",
-            "Sandra",
-            "67992594847",
-            "21101976",
-            "Atendente",
-            "F"
-        ) + "\n";
-
-        Scanner sc = new Scanner(entrada);
-        empregados.cadastrarEmpregado(sc);
-        assertDoesNotThrow(() -> empregados.buscarEmpregado(new Scanner("333.444.555-66")));
-    }
 
     private final String CPFEmpregado = "11122233344";
     private final String CPFEmpregadoFormatado = "111.222.333-44";
 
     @BeforeEach
-    void setUp(){
+    void setUp() {
+
         empregados = new EmpregadoC();
         emprestimos = new EmprestimoC();
-        String dados_empregado = String.join("\n",
+
+        String entrada = String.join("\n",
             CPFEmpregado,
-            "Murilo",
-            "67992782850",
-            "09102005",
+            "Luiz",
+            "67992956360",
+            "21041973",
             "Bibliotecario",
             "M"
         ) + "\n";
 
-        try (Scanner sc = new Scanner(dados_empregado)){
+        try (Scanner sc = new Scanner(entrada)) {
             empregados.cadastrarEmpregado(sc);
         }
     }
+
     @Test
-    void atualizarCadastroEConferirAtualizacao(){
+    void deveCadastrarEmpregadoComSucesso() {
+
+        EmpregadoM cadastrado =
+            empregados.buscarEmpregadoPorCPF(CPFEmpregadoFormatado);
+
+        assertNotNull(cadastrado);
+        assertEquals("Luiz", cadastrado.getNome());
+        assertEquals("Bibliotecario", cadastrado.getCargo());
+    }
+
+    @Test
+    void naoDeveCadastrarEmpregadoComCPFDuplicado() {
+
+        String entrada = CPFEmpregadoFormatado + "\n";
+
+        try (Scanner sc = new Scanner(entrada)) {
+            empregados.cadastrarEmpregado(sc);
+        }
+
+        assertNotNull(
+            empregados.buscarEmpregadoPorCPF(CPFEmpregadoFormatado)
+        );
+    }
+
+    @Test
+    void deveAtualizarCadastroDoEmpregado() {
+
         String entrada = String.join("\n",
             CPFEmpregadoFormatado,
             "6",
-            "Murilo Novo",
-            "67992956360",
-            "21082010",
+            "Luiz Novo",
+            "67992782850",
+            "09102005",
             "M",
-            "Bibliotecario",
+            "Atendente",
             "7"
         ) + "\n";
-        try(Scanner sc = new Scanner(entrada)){
+
+        try (Scanner sc = new Scanner(entrada)) {
             empregados.atualizarDadosEmpregado(sc);
         }
-        assertDoesNotThrow(() -> empregados.buscarEmpregado(new Scanner("111.222.333-44")));
-        empregados.listarEmpregado();
-        try(Scanner sc = new Scanner(CPFEmpregadoFormatado)){
-            empregados.buscarEmpregado(sc);
-        }
+
+        EmpregadoM atualizado =
+            empregados.buscarEmpregadoPorCPF(CPFEmpregadoFormatado);
+
+        assertNotNull(atualizado);
+        assertEquals("Luiz Novo", atualizado.getNome());
+        assertEquals("(67)99278-2850", atualizado.getTelefone());
+        assertEquals(LocalDate.of(2005, 10, 9), atualizado.getNascimento());
+        assertEquals("Atendente", atualizado.getCargo());
     }
+
     @Test
-    void removerEReativarCadastro(){
-        String remocao = String.join("\n",
-            CPFEmpregadoFormatado
-        ) + "\n";
-        assertNotNull(empregados.buscarEmpregadoPorCPF(CPFEmpregadoFormatado));
-        try(Scanner sc = new Scanner(remocao)){
-        empregados.removeEmpregado(sc, emprestimos);
-        assertNull(empregados.buscarEmpregadoPorCPF(CPFEmpregadoFormatado));
-        }   
-        String reativar = String.join("\n",
-            CPFEmpregadoFormatado
-        ) + "\n";
-        try(Scanner sc = new Scanner(reativar)){
-        empregados.reativarCadastro(sc);
-        EmpregadoM reativado = empregados.buscarEmpregadoPorCPF(CPFEmpregadoFormatado);
+    void deveRemoverEReativarEmpregado() {
+
+        EmpregadoM original =
+            empregados.buscarEmpregadoPorCPF(CPFEmpregadoFormatado);
+
+        assertNotNull(original);
+
+        try (Scanner sc = new Scanner(CPFEmpregadoFormatado + "\n")) {
+            empregados.removeEmpregado(sc, emprestimos);
+        }
+
+        assertNull(
+            empregados.buscarEmpregadoPorCPF(CPFEmpregadoFormatado)
+        );
+
+        try (Scanner sc = new Scanner(CPFEmpregadoFormatado + "\n")) {
+            empregados.reativarCadastro(sc);
+        }
+
+        EmpregadoM reativado =
+            empregados.buscarEmpregadoPorCPF(CPFEmpregadoFormatado);
+
         assertNotNull(reativado);
         assertTrue(reativado.isAtivo());
+        assertSame(original, reativado);
+    }
+
+    @Test
+    void naoDeveRemoverEmpregadoComEmprestimoAtivo() {
+
+        EmpregadoM empregado =
+            empregados.buscarEmpregadoPorCPF(CPFEmpregadoFormatado);
+
+        ClienteM cliente = new ClienteM(
+            "Murilo",
+            "67992782850",
+            "03772709117",
+            LocalDate.of(2005, 10, 9),
+            'M'
+        );
+
+        BibliotecaM biblioteca = new BibliotecaM(
+            "BIB001",
+            "Biblioteca Central",
+            "Rua A",
+            "08:00 às 18:00"
+        );
+
+        ObraM obra = new ObraM(
+            "9788535914849",
+            "Dom Casmurro",
+            "Machado de Assis",
+            "Companhia das Letras",
+            "Romance",
+            1899
+        );
+
+        ExemplarM exemplar = new ExemplarM(
+            "EX001",
+            "Estante A",
+            obra,
+            biblioteca
+        );
+
+        exemplar.emprestarExemplar();
+
+        LocalDateTime agora = LocalDateTime.now();
+
+        EmprestimoM emprestimo = new EmprestimoM(
+            cliente,
+            empregado,
+            exemplar,
+            agora,
+            agora.plusDays(14),
+            null
+        );
+
+        emprestimos.registrarEmprestimo(emprestimo);
+
+        try (Scanner sc = new Scanner(CPFEmpregadoFormatado + "\n")) {
+            empregados.removeEmpregado(sc, emprestimos);
         }
+
+        assertTrue(empregado.isAtivo());
+        assertNotNull(
+            empregados.buscarEmpregadoPorCPF(CPFEmpregadoFormatado)
+        );
     }
 }

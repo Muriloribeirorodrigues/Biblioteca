@@ -2,133 +2,161 @@ package br.com.bibliotecarelembrar.Controle;
 
 import java.util.Scanner;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import br.com.bibliotecarelembrar.Modelo.BibliotecaM;
 
-public class BibliotecaCTest {
-    private BibliotecaC biblioteca;
-    private EmprestimoC emprestimos;
+class BibliotecaCTest {
+
+    private BibliotecaC bibliotecas;
+
     @BeforeEach
-    void setUp(){
-        biblioteca = new BibliotecaC();
-        emprestimos = new EmprestimoC();
-        
-        String dados_livro = String.join("\n",
-            "Dom Casmurro",
-            "Machado de assis",
-            "Romance",
-            "2"
+    void setUp() {
+        bibliotecas = new BibliotecaC();
+    }
+
+    private void cadastrarBiblioteca(String codigo, String nome) {
+
+        String entrada = String.join("\n",
+            codigo,
+            nome,
+            "Rua A",
+            "08:00 às 18:00"
         ) + "\n";
 
-        Scanner sc = new Scanner(dados_livro);
-        biblioteca.cadastrarLivro(sc);
+        try (Scanner sc = new Scanner(entrada)) {
+            bibliotecas.cadastrarBiblioteca(sc);
+        }
     }
-    
+
     @Test
-    void cadastrarLivro(){
-        String dados_livro = String.join("\n",
-            "Pequeno principe",
-            "Antoine",
-            "Fabula",
-            "0"
+    void deveCadastrarBibliotecaComSucesso() {
+
+        cadastrarBiblioteca("BIB001", "Biblioteca Central");
+
+        BibliotecaM cadastrada =
+            bibliotecas.buscarBibliotecaPorCodigo("BIB001");
+
+        assertNotNull(cadastrada);
+        assertEquals("Biblioteca Central", cadastrada.getNome());
+        assertEquals("Rua A", cadastrada.getEndereco());
+    }
+
+    @Test
+    void deveCadastrarMaisDeUmaBiblioteca() {
+
+        cadastrarBiblioteca("BIB001", "Biblioteca Central");
+        cadastrarBiblioteca("BIB002", "Biblioteca Universitaria");
+
+        assertEquals(2, bibliotecas.getVetBiblioteca().size());
+
+        assertNotNull(bibliotecas.buscarBibliotecaPorCodigo("BIB001"));
+        assertNotNull(bibliotecas.buscarBibliotecaPorCodigo("BIB002"));
+    }
+
+    @Test
+    void naoDeveCadastrarBibliotecasComMesmoCodigo() {
+
+        cadastrarBiblioteca("BIB001", "Biblioteca Central");
+        cadastrarBiblioteca("BIB001", "Outra Biblioteca");
+
+        assertEquals(1, bibliotecas.getVetBiblioteca().size());
+
+        assertEquals(
+            "Biblioteca Central",
+            bibliotecas.buscarBibliotecaPorCodigo("BIB001").getNome()
+        );
+    }
+
+    @Test
+    void deveIgnorarDiferencaEntreMaiusculasEMinusculasNoCodigo() {
+
+        cadastrarBiblioteca("BIB001", "Biblioteca Central");
+
+        assertNotNull(
+            bibliotecas.buscarBibliotecaPorCodigo("bib001")
+        );
+
+        assertNotNull(
+            bibliotecas.buscarBibliotecaPorCodigo("BIB001")
+        );
+    }
+
+    @Test
+    void deveRetornarNullParaBibliotecaInexistente() {
+
+        assertNull(
+            bibliotecas.buscarBibliotecaPorCodigo("BIB999")
+        );
+    }
+
+    @Test
+    void deveAtualizarEnderecoDaBiblioteca() {
+
+        cadastrarBiblioteca("BIB001", "Biblioteca Central");
+
+        String entrada = String.join("\n",
+            "BIB001",
+            "2",
+            "Rua B",
+            "4"
         ) + "\n";
 
-        Scanner sc = new Scanner(dados_livro);
-        biblioteca.cadastrarLivro(sc);
+        try (Scanner sc = new Scanner(entrada)) {
+            bibliotecas.atualizarDadosBiblioteca(sc);
+        }
+
+        assertEquals(
+            "Rua B",
+            bibliotecas.buscarBibliotecaPorCodigo("BIB001").getEndereco()
+        );
     }
+
     @Test
-    void alterarTudoEMostrarAlteracao(){
-        String alteracao = String.join("\n",
-            "4",
-            "Dom Casmurro",
-            "Livro de acao proprio",
-            "Eu",
-            "Acao",
-            "5"
-        )+ "\n";
-        try(Scanner sc = new Scanner(alteracao)){
-            biblioteca.atualizarDadosLivro(sc, emprestimos);
+    void deveAtualizarHorarioDaBiblioteca() {
+
+        cadastrarBiblioteca("BIB001", "Biblioteca Central");
+
+        String entrada = String.join("\n",
+            "BIB001",
+            "3",
+            "07:00 às 17:00",
+            "4"
+        ) + "\n";
+
+        try (Scanner sc = new Scanner(entrada)) {
+            bibliotecas.atualizarDadosBiblioteca(sc);
         }
-        try(Scanner sc = new Scanner("Livro de acao proprio")){
-            biblioteca.buscarLivro(sc);
-        }
-        biblioteca.listarLivro();
-        BibliotecaM atualizado = biblioteca.buscarPorNome("Livro de acao proprio");
-        assertNotNull(atualizado);
-        assertEquals("Eu", atualizado.getAutor());
-        assertEquals("Acao", atualizado.getGenero());
+
+        assertEquals(
+            "07:00 às 17:00",
+            bibliotecas.buscarBibliotecaPorCodigo("BIB001").getHorarioFuncionamento()
+        );
     }
+
     @Test
-    void removerLivroEFazerABuscaDele(){
-        try(Scanner sc = new Scanner("Dom Casmurro")){
-            biblioteca.buscarLivro(sc);
+    void atualizarUmaBibliotecaNaoDeveAlterarOutra() {
+
+        cadastrarBiblioteca("BIB001", "Biblioteca Central");
+        cadastrarBiblioteca("BIB002", "Biblioteca Universitaria");
+
+        String entrada = "BIB001\n1\nNovo nome\n4\n";
+
+        try (Scanner sc = new Scanner(entrada)) {
+            bibliotecas.atualizarDadosBiblioteca(sc);
         }
-        String remocao = String.join("\n",
-            "Dom Casmurro"
-        ) + "\n";
-        try(Scanner sc = new Scanner(remocao)){
-            biblioteca.removeLivro(sc, emprestimos);
-            assertNull(biblioteca.buscarPorNome("Dom Casmurro"));
-        }
-    }
-    @Test
-    void aumentarEDiminuirQuantidadeDeUmLivro(){
-        String aumentar = String.join("\n",
-            "Dom Casmurro",
-            "1",
-            "10"
-        ) + "\n";
-        BibliotecaM livro = biblioteca.buscarPorNome("Dom Casmurro");
-        try(Scanner sc = new Scanner(aumentar)){
-            biblioteca.alterarEstoque(sc);
-            assertEquals(12, livro.getQuantidade());
-        }
-        try(Scanner sc = new Scanner("Dom Casmurro")){
-            biblioteca.buscarLivro(sc);
-        }
-        String diminuir = String.join("\n",
-            "Dom Casmurro",
-            "2",
-            "5"
-        ) + "\n";
-        try(Scanner sc = new Scanner(diminuir)){
-            biblioteca.alterarEstoque(sc);
-            assertEquals(7, livro.getQuantidade());
-        }
-        try(Scanner sc = new Scanner("Dom Casmurro")){
-            biblioteca.buscarLivro(sc);
-        }
-    }
-    @Test
-    void diminuirComValorAbaixoDe0(){
-        
-        String diminuir = String.join("\n",
-            "Dom Casmurro",
-            "2",
-            "3"
-        ) + "\n";
-        try(Scanner sc = new Scanner(diminuir)){
-            IllegalStateException exception = assertThrows(IllegalStateException.class,() ->  biblioteca.alterarEstoque(sc));
-            assertEquals("Estoque insuficiente", exception.getMessage());
-        }
-    }
-    @Test
-    void listarLivroPorAutorEGenero(){
-        String lista = String.join("\n",
-            "1",
-            "Romance",
-            "2",
-            "Machado de Assis",
-            "3"
-        ) + "\n";
-        try(Scanner sc = new Scanner(lista)){
-            biblioteca.listarLivroPor(sc);
-        }
+
+        assertEquals(
+            "Novo nome",
+            bibliotecas.buscarBibliotecaPorCodigo("BIB001").getNome()
+        );
+
+        assertEquals(
+            "Biblioteca Universitaria",
+            bibliotecas.buscarBibliotecaPorCodigo("BIB002").getNome()
+        );
     }
 }
