@@ -140,4 +140,11 @@ public final class ValidadorM {
             System.out.println("Esse campo deve conter apenas letras");
         }
     }
+
+    public static String validarTexto(String valor, String campo) {
+        if (valor == null || valor.isBlank()) {
+            throw new IllegalArgumentException(campo + " invalido");
+        }
+            return valor.trim();
+    }
 }

@@ -12,8 +12,8 @@ public class ExemplarM {
 
     public ExemplarM(String tombo, String localizacao, ObraM obra, BibliotecaM biblioteca) {
 
-        this.tombo = validarTexto(tombo, "Tombo: ");
-        this.localizacao = validarTexto(localizacao, "Localizacao: ");
+        this.tombo = ValidadorM.validarTexto(tombo, "Tombo: ");
+        this.localizacao = ValidadorM.validarTexto(localizacao, "Localizacao: ");
 
         if (obra == null || biblioteca == null) {
             throw new IllegalArgumentException("Obra e biblioteca sao obrigatorias");
@@ -48,7 +48,7 @@ public class ExemplarM {
     }
 
     public void setLocalizacao(String localizacao) {
-        this.localizacao = validarTexto(localizacao, "Localizacao: ");
+        this.localizacao = ValidadorM.validarTexto(localizacao, "Localizacao: ");
     }
 
     public void emprestarExemplar() {
@@ -79,14 +79,6 @@ public class ExemplarM {
         }
 
         ativo = false;
-    }
-
-    private static String validarTexto(String valor, String campo) {
-        if (valor == null || valor.isBlank()) {
-            throw new IllegalArgumentException(campo + "invalido");
-        }
-
-        return valor.trim();
     }
 
     @Override

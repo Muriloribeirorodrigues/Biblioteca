@@ -8,10 +8,10 @@ public class BibliotecaM {
     private String horarioFuncionamento;
 
     public BibliotecaM(String codigo, String nome, String endereco, String horarioFuncionamento) {
-        this.codigo = validarTexto(codigo, "Codigo: ");
-        this.nome = validarTexto(nome, "Nome: ");
-        this.endereco = validarTexto(endereco, "Endereco: ");
-        this.horarioFuncionamento = validarTexto(horarioFuncionamento, "Horario: ");
+        this.codigo = ValidadorM.validarTexto(codigo, "Codigo: ");
+        this.nome = ValidadorM.validarTexto(nome, "Nome: ");
+        this.endereco = ValidadorM.validarTexto(endereco, "Endereco: ");
+        this.horarioFuncionamento = ValidadorM.validarTexto(horarioFuncionamento, "Horario: ");
     }
 
     public String getCodigo() {
@@ -31,24 +31,16 @@ public class BibliotecaM {
     }
 
     public void setNome(String nome) {
-        this.nome = validarTexto(nome, "Nome: ");
+        this.nome = ValidadorM.validarTexto(nome, "Nome: ");
     }
 
     public void setEndereco(String endereco) {
-        this.endereco = validarTexto(endereco, "Endereco: ");
+        this.endereco = ValidadorM.validarTexto(endereco, "Endereco: ");
     }
 
     public void setHorarioFuncionamento(String horarioFuncionamento) {
-        this.horarioFuncionamento = validarTexto(horarioFuncionamento, "Horario: ");
+        this.horarioFuncionamento = ValidadorM.validarTexto(horarioFuncionamento, "Horario: ");
     }
-
-     private static String validarTexto(String valor, String campo) {
-     if (valor == null || valor.isBlank()) {
-          throw new IllegalArgumentException(campo + "invalido");
-     }
-
-     return valor.trim();
-     }
 
     @Override
     public String toString() {

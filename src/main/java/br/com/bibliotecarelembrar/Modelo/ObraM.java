@@ -11,11 +11,11 @@ public class ObraM {
 
     public ObraM(String isbn, String nomeDoLivro, String autor, String editora, String genero, int anoPublicacao) {
 
-        this.isbn = validarTexto(isbn, "ISBN: ");
-        this.nomeDoLivro = validarTexto(nomeDoLivro, "Nome do livro: ");
-        this.autor = validarTexto(autor, "Autor: ");
-        this.editora = validarTexto(editora, "Editora: ");
-        this.genero = validarTexto(genero, "Genero: ");
+        this.isbn = ValidadorM.validarTexto(isbn, "ISBN: ");
+        this.nomeDoLivro = ValidadorM.validarTexto(nomeDoLivro, "Nome do livro: ");
+        this.autor = ValidadorM.validarTexto(autor, "Autor: ");
+        this.editora = ValidadorM.validarTexto(editora, "Editora: ");
+        this.genero = ValidadorM.validarTexto(genero, "Genero: ");
         this.anoPublicacao = validarAno(anoPublicacao);
     }
 
@@ -44,31 +44,23 @@ public class ObraM {
     }
 
     public void setNomeDoLivro(String nomeDoLivro) {
-        this.nomeDoLivro = validarTexto(nomeDoLivro, "Nome do livro: ");
+        this.nomeDoLivro = ValidadorM.validarTexto(nomeDoLivro, "Nome do livro: ");
     }
 
     public void setAutor(String autor) {
-        this.autor = validarTexto(autor, "Autor: ");
+        this.autor = ValidadorM.validarTexto(autor, "Autor: ");
     }
 
     public void setEditora(String editora) {
-        this.editora = validarTexto(editora, "Editora: ");
+        this.editora = ValidadorM.validarTexto(editora, "Editora: ");
     }
 
     public void setGenero(String genero) {
-        this.genero = validarTexto(genero, "Genero: ");
+        this.genero = ValidadorM.validarTexto(genero, "Genero: ");
     }
 
     public void setAnoPublicacao(int anoPublicacao) {
         this.anoPublicacao = validarAno(anoPublicacao);
-    }
-
-    private static String validarTexto(String valor, String campo) {
-        if (valor == null || valor.isBlank()) {
-            throw new IllegalArgumentException(campo + "invalido");
-        }
-
-        return valor.trim();
     }
 
     private static int validarAno(int anoPublicacao) {

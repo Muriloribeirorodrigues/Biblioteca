@@ -20,7 +20,7 @@ public abstract class Pessoa {
 
         this.cpf = validarCPF(cpf);
         this.nascimento = validarNascimento(nascimento);
-        this.nome = validarTexto(nome, "Nome");
+        this.nome = ValidadorM.validarTexto(nome, "Nome");
         this.sexo = validarSexo(sexo);
         this.telefone = validarTelefone(telefone);
     }
@@ -50,7 +50,7 @@ public abstract class Pessoa {
     }
 
     public void setNome(String nome) {
-        this.nome = validarTexto(nome, "Nome");
+        this.nome = ValidadorM.validarTexto(nome, "Nome");
     }
 
     public void setSexo(char sexo) {
@@ -63,14 +63,6 @@ public abstract class Pessoa {
 
     public String getNascimentoFormatado() {
         return nascimento.format(FORMATO_NASCIMENTO);
-    }
-
-    private static String validarTexto(String valor, String campo) {
-        if (valor == null || valor.isBlank()) {
-            throw new IllegalArgumentException(campo + " invalido");
-        }
-
-        return valor.trim();
     }
 
     private static String validarCPF(String cpf) {

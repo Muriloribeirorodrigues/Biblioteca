@@ -18,9 +18,7 @@ public class EmprestimoM {
 
     private LocalDateTime dataDevolucao;
 
-    public EmprestimoM(ClienteM cliente, EmpregadoM empregado, ExemplarM exemplar,
-                       LocalDateTime dataEmprestimo, LocalDateTime prazoDevolucao,
-                       LocalDateTime dataDevolucao) {
+    public EmprestimoM(ClienteM cliente, EmpregadoM empregado, ExemplarM exemplar, LocalDateTime dataEmprestimo, LocalDateTime prazoDevolucao, LocalDateTime dataDevolucao) {
 
         if (cliente == null || empregado == null || exemplar == null) {
             throw new IllegalArgumentException(

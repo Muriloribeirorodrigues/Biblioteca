@@ -8,7 +8,7 @@ public class EmpregadoM extends Pessoa{
 
     public EmpregadoM(String nome, String telefone, String cpf, LocalDate nascimento, String cargo, char sexo){
         super(nome, telefone, cpf, nascimento, sexo);
-        this.cargo = validarTexto(cargo, "Cargo: ");
+        this.cargo = ValidadorM.validarTexto(cargo, "Cargo: ");
     }
 
     public String getCargo(){
@@ -16,14 +16,7 @@ public class EmpregadoM extends Pessoa{
     }
 
     public void setCargo(String cargo){
-        this.cargo = validarTexto(cargo, "Cargo: ");
-    }
-
-    private static String validarTexto(String valor, String campo) {
-        if (valor == null || valor.isBlank()) {
-            throw new IllegalArgumentException(campo + " invalido");
-        }
-            return valor.trim();
+        this.cargo = ValidadorM.validarTexto(cargo, "Cargo: ");
     }
 
     @Override
