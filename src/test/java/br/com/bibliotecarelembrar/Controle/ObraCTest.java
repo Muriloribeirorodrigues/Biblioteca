@@ -93,4 +93,16 @@ class ObraCTest {
         assertNull(obras.buscarPorISBN(ISBN));
         assertNull(exemplares.buscarExemplarPorTombo("EX001", biblioteca));
     }
+
+    @Test
+    void devePermitirObrasComMesmoNomeEISBNsDiferentes() {
+
+        cadastrarObra("9788535914849");
+        cadastrarObra("9788535914856");
+
+        assertEquals(2, obras.getVetObras().size());
+        
+        assertNotNull(obras.buscarPorISBN("9788535914849"));
+        assertNotNull(obras.buscarPorISBN("9788535914856"));
+    }
 }

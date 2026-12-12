@@ -11,11 +11,6 @@ import java.util.Set;
 import br.com.bibliotecarelembrar.Modelo.ObraM;
 import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
-/**
- * Controla as obras cadastradas no sistema.
- * Uma obra e identificada globalmente pelo ISBN, independentemente
- * da biblioteca que possui exemplares dela.
- */
 public class ObraC {
 
     private final Map<String, ObraM> obrasPorISBN = new LinkedHashMap<>();
@@ -48,13 +43,7 @@ public class ObraC {
         String genero = ValidadorM.lerTextoSemNumero(sc, "Genero: ");
         int ano = ValidadorM.lerInt(sc, "Ano de publicacao: ");
 
-        ObraM novaObra = new ObraM(
-            isbn,
-            nome,
-            autor,
-            editora,
-            genero,
-            ano
+        ObraM novaObra = new ObraM(isbn,nome,autor,editora,genero,ano
         );
 
         obrasPorISBN.put(novaObra.getIsbn(), novaObra);
@@ -108,11 +97,6 @@ public class ObraC {
         }
     }
 
-    /**
-     * Remove a obra globalmente e os exemplares que apontam para ela.
-     * O historico dos emprestimos continua guardado em EmprestimoC,
-     * pois cada EmprestimoM ainda mantem a referencia ao exemplar.
-     */
     public void removerObra(
         Scanner sc,
         EmprestimoC emprestimos,
@@ -262,14 +246,6 @@ public class ObraC {
                 "Livro esta emprestado no momento e nao pode ter seu nome alterado"
             );
             return;
-        }
-
-        for (ObraM existente : obrasPorISBN.values()) {
-            if (existente != obra &&
-                existente.getNomeDoLivro().equalsIgnoreCase(novoNome)) {
-                System.out.println("Ja existe outra obra com esse nome no sistema");
-                return;
-            }
         }
 
         obra.setNomeDoLivro(novoNome);

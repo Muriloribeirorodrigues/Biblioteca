@@ -95,7 +95,7 @@ class EmpregadoCTest {
 
         assertNotNull(atualizado);
         assertEquals("Luiz Novo", atualizado.getNome());
-        assertEquals("(67)99278-2850", atualizado.getTelefone());
+        assertEquals("(67)99999-8888", atualizado.getTelefone());
         assertEquals(LocalDate.of(2005, 10, 9), atualizado.getNascimento());
         assertEquals("Atendente", atualizado.getCargo());
     }

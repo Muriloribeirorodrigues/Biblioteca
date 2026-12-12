@@ -12,10 +12,6 @@ import br.com.bibliotecarelembrar.Modelo.ExemplarM;
 import br.com.bibliotecarelembrar.Modelo.ObraM;
 import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
-/**
- * Controla os exemplares fisicos de cada biblioteca.
- * O tombo pode se repetir em bibliotecas diferentes.
- */
 public class ExemplarC {
 
     private final Map<String, LinkedHashMap<String, ExemplarM>> exemplaresPorBiblioteca =

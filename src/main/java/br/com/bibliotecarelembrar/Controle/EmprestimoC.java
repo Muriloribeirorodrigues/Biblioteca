@@ -104,7 +104,6 @@ public class EmprestimoC {
         return null;
     }
 
-    /** Interface de console: coleta dados e chama a regra emprestar(). */
     public void emprestarLivro(
         BibliotecaC bibliotecas,
         ExemplarC exemplares,

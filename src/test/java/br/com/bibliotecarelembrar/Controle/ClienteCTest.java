@@ -90,7 +90,7 @@ class ClienteCTest {
 
         assertNotNull(atualizado);
         assertEquals("Murilo Novo", atualizado.getNome());
-        assertEquals("(67)99295-6360", atualizado.getTelefone());
+        assertEquals("(67)99999-8888", atualizado.getTelefone());
         assertEquals(LocalDate.of(1973, 4, 21), atualizado.getNascimento());
         assertEquals('M', atualizado.getSexo());
     }
