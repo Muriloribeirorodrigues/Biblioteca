@@ -1,6 +1,7 @@
+
 package br.com.bibliotecarelembrar.Controle;
 
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
@@ -10,7 +11,7 @@ import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
 public class BibliotecaC {
 
-    private final Map<String, BibliotecaM> vetBiblioteca = new HashMap<>();
+    private final Map<String, BibliotecaM> vetBiblioteca = new LinkedHashMap<>();
 
     public void cadastrarBiblioteca(Scanner sc) {
 

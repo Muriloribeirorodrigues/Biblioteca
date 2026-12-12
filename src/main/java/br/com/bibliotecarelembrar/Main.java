@@ -1,12 +1,14 @@
+
 package br.com.bibliotecarelembrar;
 
 import java.util.Scanner;
 
 import br.com.bibliotecarelembrar.Controle.BibliotecaC;
-import br.com.bibliotecarelembrar.Controle.CatalogoC;
 import br.com.bibliotecarelembrar.Controle.ClienteC;
 import br.com.bibliotecarelembrar.Controle.EmpregadoC;
 import br.com.bibliotecarelembrar.Controle.EmprestimoC;
+import br.com.bibliotecarelembrar.Controle.ExemplarC;
+import br.com.bibliotecarelembrar.Controle.ObraC;
 import br.com.bibliotecarelembrar.Modelo.BibliotecaM;
 import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
@@ -17,7 +19,8 @@ public class Main {
         Scanner sc = new Scanner(System.in);
 
         BibliotecaC bibliotecas = new BibliotecaC();
-        CatalogoC catalogo = new CatalogoC();
+        ObraC obras = new ObraC();
+        ExemplarC exemplares = new ExemplarC();
         EmpregadoC empregados = new EmpregadoC();
         ClienteC clientes = new ClienteC();
         EmprestimoC emprestimos = new EmprestimoC();
@@ -36,32 +39,18 @@ public class Main {
             opcao = ValidadorM.lerInt(sc, "Escolha uma opcao: ");
 
             switch (opcao) {
-
-                case 1 -> executar(
-                    () -> menuBibliotecas(sc, bibliotecas)
-                );
-
+                case 1 -> executar(() -> menuBibliotecas(sc, bibliotecas));
                 case 2 -> executar(
-                    () -> menuCatalogo(sc, bibliotecas, catalogo, emprestimos)
+                    () -> menuCatalogo(sc, bibliotecas, obras, exemplares, emprestimos)
                 );
-
-                case 3 -> executar(
-                    () -> menuEmpregado(sc, empregados, emprestimos)
-                );
-
-                case 4 -> executar(
-                    () -> menuCliente(sc, clientes, emprestimos)
-                );
-
+                case 3 -> executar(() -> menuEmpregado(sc, empregados, emprestimos));
+                case 4 -> executar(() -> menuCliente(sc, clientes, emprestimos));
                 case 5 -> executar(
                     () -> menuEmprestimos(
-                        sc, bibliotecas, catalogo,
-                        empregados, clientes, emprestimos
+                        sc, bibliotecas, exemplares, empregados, clientes, emprestimos
                     )
                 );
-
                 case 6 -> System.out.println("Saindo do programa");
-
                 default -> System.out.println("Opcao invalida");
             }
         }
@@ -69,13 +58,9 @@ public class Main {
         sc.close();
     }
 
-    private static void menuBibliotecas(
-        Scanner sc,
-        BibliotecaC bibliotecas
-    ) {
+    private static void menuBibliotecas(Scanner sc, BibliotecaC bibliotecas) {
 
         int opcao = 0;
-
         while (opcao != 5) {
 
             System.out.println("1 - Cadastrar biblioteca");
@@ -85,114 +70,115 @@ public class Main {
             System.out.println("5 - Voltar");
 
             opcao = ValidadorM.lerInt(sc, "Escolha uma opcao: ");
-
             switch (opcao) {
-
-                case 1 -> executar(
-                    () -> bibliotecas.cadastrarBiblioteca(sc)
-                );
-
-                case 2 -> executar(
-                    bibliotecas::listarBibliotecas
-                );
-
-                case 3 -> executar(
-                    () -> bibliotecas.consultarBiblioteca(sc)
-                );
-
-                case 4 -> executar(
-                    () -> bibliotecas.atualizarDadosBiblioteca(sc)
-                );
-
+                case 1 -> executar(() -> bibliotecas.cadastrarBiblioteca(sc));
+                case 2 -> executar(bibliotecas::listarBibliotecas);
+                case 3 -> executar(() -> bibliotecas.consultarBiblioteca(sc));
+                case 4 -> executar(() -> bibliotecas.atualizarDadosBiblioteca(sc));
                 case 5 -> System.out.println("Voltando ao menu principal...");
-
                 default -> System.out.println("Opcao invalida");
             }
         }
     }
 
+    /** Menu que separa o gerenciamento das obras do gerenciamento dos exemplares. */
     private static void menuCatalogo(
         Scanner sc,
         BibliotecaC bibliotecas,
-        CatalogoC catalogo,
+        ObraC obras,
+        ExemplarC exemplares,
         EmprestimoC emprestimos
     ) {
 
-        BibliotecaM biblioteca = selecionarBiblioteca(sc, bibliotecas);
+        int opcao = 0;
+        while (opcao != 3) {
 
-        if (biblioteca == null) {
-            return;
+            System.out.println("1 - Gerenciar obras");
+            System.out.println("2 - Gerenciar exemplares");
+            System.out.println("3 - Voltar");
+
+            opcao = ValidadorM.lerInt(sc, "Escolha uma opcao: ");
+            switch (opcao) {
+                case 1 -> executar(() -> menuObras(sc, obras, exemplares, emprestimos));
+                case 2 -> executar(() -> menuExemplares(sc, bibliotecas, obras, exemplares, emprestimos));
+                case 3 -> System.out.println("Voltando ao menu principal...");
+                default -> System.out.println("Opcao invalida");
+            }
         }
+    }
+
+    private static void menuObras(
+        Scanner sc,
+        ObraC obras,
+        ExemplarC exemplares,
+        EmprestimoC emprestimos
+    ) {
 
         int opcao = 0;
+        while (opcao != 7) {
 
-        while (opcao != 12) {
-
-            System.out.println("Biblioteca selecionada: " + biblioteca.getNome());
             System.out.println("1 - Cadastrar obra");
             System.out.println("2 - Listar obras");
             System.out.println("3 - Buscar obra por ISBN");
             System.out.println("4 - Remover obra");
             System.out.println("5 - Atualizar dados da obra");
-            System.out.println("6 - Cadastrar exemplar");
-            System.out.println("7 - Listar exemplares");
-            System.out.println("8 - Buscar exemplar por tombo");
-            System.out.println("9 - Atualizar localizacao do exemplar");
-            System.out.println("10 - Retirar exemplar de circulacao");
-            System.out.println("11 - Listar obras por genero ou autor");
-            System.out.println("12 - Voltar");
+            System.out.println("6 - Listar obras por genero ou autor");
+            System.out.println("7 - Voltar");
 
             opcao = ValidadorM.lerInt(sc, "Escolha uma opcao: ");
-
             switch (opcao) {
-
-                case 1 -> executar(
-                    () -> catalogo.cadastrarObra(sc, biblioteca)
-                );
-
-                case 2 -> executar(
-                    () -> catalogo.listarObras(biblioteca)
-                );
-
-                case 3 -> executar(
-                    () -> catalogo.buscarObra(sc, biblioteca)
-                );
-
-                case 4 -> executar(
-                    () -> catalogo.removerObra(sc, biblioteca, emprestimos)
-                );
-
-                case 5 -> executar(
-                    () -> catalogo.atualizarDadosObra(sc, biblioteca, emprestimos)
-                );
-
-                case 6 -> executar(
-                    () -> catalogo.cadastrarExemplar(sc, biblioteca)
-                );
-
-                case 7 -> executar(
-                    () -> catalogo.listarExemplares(biblioteca)
-                );
-
-                case 8 -> executar(
-                    () -> catalogo.buscarExemplar(sc, biblioteca)
-                );
-
-                case 9 -> executar(
-                    () -> catalogo.atualizarLocalizacaoExemplar(sc, biblioteca)
-                );
-
-                case 10 -> executar(
-                    () -> catalogo.retirarExemplar(sc, biblioteca, emprestimos)
-                );
-
-                case 11 -> executar(
-                    () -> catalogo.listarObraPor(sc, biblioteca)
-                );
-
-                case 12 -> System.out.println("Voltando ao menu principal...");
-
+                case 1 -> executar(() -> obras.cadastrarObra(sc));
+                case 2 -> executar(obras::listarObras);
+                case 3 -> executar(() -> obras.buscarObra(sc));
+                case 4 -> executar(() -> obras.removerObra(sc, emprestimos, exemplares));
+                case 5 -> executar(() -> obras.atualizarDadosObra(sc, emprestimos));
+                case 6 -> executar(() -> obras.listarObraPor(sc));
+                case 7 -> System.out.println("Voltando...");
                 default -> System.out.println("Opcao invalida");
+            }
+
+            if (opcao == 7) {
+                return;
+            }
+        }
+    }
+
+    private static void menuExemplares(
+        Scanner sc,
+        BibliotecaC bibliotecas,
+        ObraC obras,
+        ExemplarC exemplares,
+        EmprestimoC emprestimos
+    ) {
+
+        BibliotecaM biblioteca = selecionarBiblioteca(sc, bibliotecas);
+        if (biblioteca == null) {
+            return;
+        }
+
+        int opcao = 0;
+        while (opcao != 6) {
+
+            System.out.println("Biblioteca selecionada: " + biblioteca.getNome());
+            System.out.println("1 - Cadastrar exemplar");
+            System.out.println("2 - Listar exemplares");
+            System.out.println("3 - Buscar exemplar por tombo");
+            System.out.println("4 - Atualizar localizacao do exemplar");
+            System.out.println("5 - Retirar exemplar de circulacao");
+            System.out.println("6 - Voltar");
+
+            opcao = ValidadorM.lerInt(sc, "Escolha uma opcao: ");
+            switch (opcao) {
+                case 1 -> executar(() -> exemplares.cadastrarExemplar(sc, biblioteca, obras));
+                case 2 -> executar(() -> exemplares.listarExemplares(biblioteca));
+                case 3 -> executar(() -> exemplares.buscarExemplar(sc, biblioteca));
+                case 4 -> executar(() -> exemplares.atualizarLocalizacaoExemplar(sc, biblioteca));
+                case 5 -> executar(() -> exemplares.retirarExemplar(sc, biblioteca, emprestimos));
+                case 6 -> System.out.println("Voltando...");
+                default -> System.out.println("Opcao invalida");
+            }
+            if (opcao == 6) {
+                return;
             }
         }
     }
@@ -204,7 +190,6 @@ public class Main {
     ) {
 
         int opcao = 0;
-
         while (opcao != 7) {
 
             System.out.println("1 - Cadastrar empregado");
@@ -216,35 +201,14 @@ public class Main {
             System.out.println("7 - Voltar");
 
             opcao = ValidadorM.lerInt(sc, "Escolha uma opcao: ");
-
             switch (opcao) {
-
-                case 1 -> executar(
-                    () -> empregados.cadastrarEmpregado(sc)
-                );
-
-                case 2 -> executar(
-                    empregados::listarEmpregado
-                );
-
-                case 3 -> executar(
-                    () -> empregados.buscarEmpregado(sc)
-                );
-
-                case 4 -> executar(
-                    () -> empregados.removeEmpregado(sc, emprestimos)
-                );
-
-                case 5 -> executar(
-                    () -> empregados.atualizarDadosEmpregado(sc)
-                );
-
-                case 6 -> executar(
-                    () -> empregados.reativarCadastro(sc)
-                );
-
+                case 1 -> executar(() -> empregados.cadastrarEmpregado(sc));
+                case 2 -> executar(empregados::listarEmpregado);
+                case 3 -> executar(() -> empregados.buscarEmpregado(sc));
+                case 4 -> executar(() -> empregados.removeEmpregado(sc, emprestimos));
+                case 5 -> executar(() -> empregados.atualizarDadosEmpregado(sc));
+                case 6 -> executar(() -> empregados.reativarCadastro(sc));
                 case 7 -> System.out.println("Voltando ao menu principal...");
-
                 default -> System.out.println("Opcao invalida");
             }
         }
@@ -257,7 +221,6 @@ public class Main {
     ) {
 
         int opcao = 0;
-
         while (opcao != 7) {
 
             System.out.println("1 - Cadastrar cliente");
@@ -269,35 +232,14 @@ public class Main {
             System.out.println("7 - Voltar");
 
             opcao = ValidadorM.lerInt(sc, "Escolha uma opcao: ");
-
             switch (opcao) {
-
-                case 1 -> executar(
-                    () -> clientes.cadastrarCliente(sc)
-                );
-
-                case 2 -> executar(
-                    clientes::listarClientes
-                );
-
-                case 3 -> executar(
-                    () -> clientes.buscarClientePorCPF(sc)
-                );
-
-                case 4 -> executar(
-                    () -> clientes.removerClientePorCPF(sc, emprestimos)
-                );
-
-                case 5 -> executar(
-                    () -> clientes.atualizarDadosCliente(sc)
-                );
-
-                case 6 -> executar(
-                    () -> clientes.reativarCadastro(sc)
-                );
-
+                case 1 -> executar(() -> clientes.cadastrarCliente(sc));
+                case 2 -> executar(clientes::listarClientes);
+                case 3 -> executar(() -> clientes.buscarClientePorCPF(sc));
+                case 4 -> executar(() -> clientes.removerClientePorCPF(sc, emprestimos));
+                case 5 -> executar(() -> clientes.atualizarDadosCliente(sc));
+                case 6 -> executar(() -> clientes.reativarCadastro(sc));
                 case 7 -> System.out.println("Voltando ao menu principal...");
-
                 default -> System.out.println("Opcao invalida");
             }
         }
@@ -306,14 +248,13 @@ public class Main {
     private static void menuEmprestimos(
         Scanner sc,
         BibliotecaC bibliotecas,
-        CatalogoC catalogo,
+        ExemplarC exemplares,
         EmpregadoC empregados,
         ClienteC clientes,
         EmprestimoC emprestimos
     ) {
 
         int opcao = 0;
-
         while (opcao != 5) {
 
             System.out.println("1 - Emprestar exemplar");
@@ -323,29 +264,20 @@ public class Main {
             System.out.println("5 - Voltar");
 
             opcao = ValidadorM.lerInt(sc, "Escolha uma opcao: ");
-
             switch (opcao) {
-
                 case 1 -> executar(
                     () -> emprestimos.emprestarLivro(
-                        bibliotecas, catalogo, empregados, clientes, sc
+                        bibliotecas, exemplares, empregados, clientes, sc
                     )
                 );
-
                 case 2 -> executar(
-                    () -> emprestimos.devolverLivro(bibliotecas, sc)
+                    () -> emprestimos.devolverLivro(
+                        bibliotecas, exemplares, clientes, sc
+                    )
                 );
-
-                case 3 -> executar(
-                    () -> emprestimos.listarEmprestimos(sc)
-                );
-
-                case 4 -> executar(
-                    () -> emprestimos.consultarEmprestimoPorCPF(sc)
-                );
-
+                case 3 -> executar(() -> emprestimos.listarEmprestimos(sc));
+                case 4 -> executar(() -> emprestimos.consultarEmprestimoPorCPF(sc));
                 case 5 -> System.out.println("Voltando ao menu principal...");
-
                 default -> System.out.println("Opcao invalida");
             }
         }
@@ -362,14 +294,11 @@ public class Main {
         }
 
         bibliotecas.listarBibliotecas();
-
         String codigo = ValidadorM.lerTextoObrigatorio(
             sc, "Digite o codigo da biblioteca que deseja acessar: "
         );
 
-        BibliotecaM biblioteca =
-            bibliotecas.buscarBibliotecaPorCodigo(codigo);
-
+        BibliotecaM biblioteca = bibliotecas.buscarBibliotecaPorCodigo(codigo);
         if (biblioteca == null) {
             System.out.println("Biblioteca nao encontrada");
             return null;
@@ -379,7 +308,6 @@ public class Main {
     }
 
     private static void executar(Runnable acao) {
-
         try {
             acao.run();
         } catch (IllegalArgumentException | IllegalStateException e) {

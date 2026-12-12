@@ -1,7 +1,8 @@
+
 package br.com.bibliotecarelembrar.Controle;
 
 import java.time.LocalDate;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
@@ -12,7 +13,7 @@ import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
 public class ClienteC {
 
-    private final Map<String, ClienteM> clientes = new HashMap<>();
+    private final Map<String, ClienteM> clientes = new LinkedHashMap<>();
 
     public void cadastrarCliente(Scanner sc) {
 

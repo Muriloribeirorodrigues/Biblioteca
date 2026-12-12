@@ -1,4 +1,7 @@
+
 package br.com.bibliotecarelembrar.Modelo;
+
+import java.time.LocalDate;
 
 public class ObraM {
 
@@ -11,7 +14,7 @@ public class ObraM {
 
     public ObraM(String isbn, String nomeDoLivro, String autor, String editora, String genero, int anoPublicacao) {
 
-        this.isbn = ValidadorM.validarTexto(isbn, "ISBN: ");
+        this.isbn = ValidadorM.formatarISBN(isbn);
         this.nomeDoLivro = ValidadorM.validarTexto(nomeDoLivro, "Nome do livro: ");
         this.autor = ValidadorM.validarTexto(autor, "Autor: ");
         this.editora = ValidadorM.validarTexto(editora, "Editora: ");
@@ -64,7 +67,7 @@ public class ObraM {
     }
 
     private static int validarAno(int anoPublicacao) {
-        if (anoPublicacao <= 0) {
+        if (anoPublicacao <= 0 || anoPublicacao > LocalDate.now().getYear()) {
             throw new IllegalArgumentException("Ano de publicacao invalido");
         }
 

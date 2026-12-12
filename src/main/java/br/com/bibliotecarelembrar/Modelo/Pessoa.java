@@ -1,3 +1,4 @@
+
 package br.com.bibliotecarelembrar.Modelo;
 
 import java.time.LocalDate;
@@ -18,11 +19,11 @@ public abstract class Pessoa {
 
     public Pessoa(String nome, String telefone, String cpf, LocalDate nascimento, char sexo) {
 
-        this.cpf = validarCPF(cpf);
+        this.cpf = ValidadorM.formatarCPF(cpf);
         this.nascimento = validarNascimento(nascimento);
         this.nome = ValidadorM.validarTexto(nome, "Nome");
         this.sexo = validarSexo(sexo);
-        this.telefone = validarTelefone(telefone);
+        this.telefone = ValidadorM.formatarTelefone(telefone);
     }
 
     public String getCPF() {
@@ -58,26 +59,11 @@ public abstract class Pessoa {
     }
 
     public void setTelefone(String telefone) {
-        this.telefone = validarTelefone(telefone);
+        this.telefone = ValidadorM.formatarTelefone(telefone);
     }
 
     public String getNascimentoFormatado() {
         return nascimento.format(FORMATO_NASCIMENTO);
-    }
-
-    private static String validarCPF(String cpf) {
-        if (cpf == null || cpf.isBlank()) {
-            throw new IllegalArgumentException("CPF invalido");
-        }
-
-        String digitos = cpf.replaceAll("\\D", "");
-
-        if (digitos.length() != 11 ||
-            digitos.matches("(\\d)\\1{10}")) {
-            throw new IllegalArgumentException("CPF invalido");
-        }
-
-        return digitos.substring(0, 3) + "." + digitos.substring(3, 6) + "." + digitos.substring(6, 9) + "-" + digitos.substring(9, 11);
     }
 
     private static LocalDate validarNascimento(LocalDate nascimento) {
@@ -97,22 +83,6 @@ public abstract class Pessoa {
         }
 
         return valor;
-    }
-
-    private static String validarTelefone(String telefone) {
-        if (telefone == null || telefone.isBlank()) {
-            throw new IllegalArgumentException("Telefone invalido");
-        }
-
-        String digitos = telefone.replaceAll("\\D", "");
-
-        if (digitos.length() != 11) {
-            throw new IllegalArgumentException(
-                "Telefone deve possuir 11 digitos"
-            );
-        }
-
-        return "(" + digitos.substring(0, 2) + ")" + digitos.substring(2, 7) + "-" + digitos.substring(7, 11);
     }
 
     public boolean isAtivo(){

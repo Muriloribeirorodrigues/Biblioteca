@@ -1,3 +1,4 @@
+
 package br.com.bibliotecarelembrar.Modelo;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -72,6 +73,43 @@ class ObraMTest {
         assertThrows(
             IllegalArgumentException.class,
             () -> obra.setAnoPublicacao(0)
+        );
+    }
+
+    @Test
+    void deveConverterISBN10ParaISBN13Canonico() {
+        ObraM obraComISBN10 = new ObraM(
+            "8535914846",
+            "Dom Casmurro",
+            "Machado de Assis",
+            "Companhia das Letras",
+            "Romance",
+            1899
+        );
+
+        assertEquals("9788535914849", obraComISBN10.getIsbn());
+    }
+
+    @Test
+    void naoDevePermitirISBNComDigitoVerificadorInvalido() {
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> new ObraM(
+                "9788535914840",
+                "Dom Casmurro",
+                "Machado de Assis",
+                "Companhia das Letras",
+                "Romance",
+                1899
+            )
+        );
+    }
+
+    @Test
+    void naoDevePermitirAnoDePublicacaoFuturo() {
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> obra.setAnoPublicacao(java.time.LocalDate.now().getYear() + 1)
         );
     }
 
