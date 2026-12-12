@@ -2,8 +2,12 @@ package br.com.bibliotecarelembrar.Controle;
 
 import java.util.Scanner;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -22,8 +26,8 @@ class EmprestimoFluxoTest {
     private BibliotecaM biblioteca1;
     private BibliotecaM biblioteca2;
 
-    private final String CPFCliente = "03772709117";
-    private final String CPFClienteFormatado = "037.727.091-17";
+    private final String CPFCliente = "11122255566";
+    private final String CPFClienteFormatado = "111.222.555-66";
 
     private final String CPFEmpregado = "11122233344";
     private final String CPFEmpregadoFormatado = "111.222.333-44";
@@ -56,7 +60,7 @@ class EmprestimoFluxoTest {
         String entrada = String.join("\n",
             CPFCliente,
             "Murilo",
-            "67992782850",
+            "67992788082",
             "09102005",
             "M"
         ) + "\n";
@@ -71,7 +75,7 @@ class EmprestimoFluxoTest {
         String entrada = String.join("\n",
             CPFEmpregado,
             "Luiz",
-            "67992956360",
+            "67999998888",
             "21041973",
             "Bibliotecario",
             "M"

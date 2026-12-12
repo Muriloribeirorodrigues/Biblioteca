@@ -4,17 +4,20 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Scanner;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import br.com.bibliotecarelembrar.Modelo.BibliotecaM;
+import br.com.bibliotecarelembrar.Modelo.ClienteM;
 import br.com.bibliotecarelembrar.Modelo.EmpregadoM;
 import br.com.bibliotecarelembrar.Modelo.EmprestimoM;
 import br.com.bibliotecarelembrar.Modelo.ExemplarM;
 import br.com.bibliotecarelembrar.Modelo.ObraM;
-import br.com.bibliotecarelembrar.Modelo.ClienteM;
 
 class EmpregadoCTest {
 
@@ -33,7 +36,7 @@ class EmpregadoCTest {
         String entrada = String.join("\n",
             CPFEmpregado,
             "Luiz",
-            "67992956360",
+            "67999998888",
             "21041973",
             "Bibliotecario",
             "M"
@@ -76,7 +79,7 @@ class EmpregadoCTest {
             CPFEmpregadoFormatado,
             "6",
             "Luiz Novo",
-            "67992782850",
+            "67992788082",
             "09102005",
             "M",
             "Atendente",

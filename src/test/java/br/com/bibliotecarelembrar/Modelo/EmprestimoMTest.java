@@ -1,10 +1,15 @@
 package br.com.bibliotecarelembrar.Modelo;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -22,7 +27,7 @@ class EmprestimoMTest {
         cliente = new ClienteM(
             "Murilo",
             "67992782850",
-            "03772709117",
+            "11122255566",
             LocalDate.of(2005, 10, 9),
             'M'
         );

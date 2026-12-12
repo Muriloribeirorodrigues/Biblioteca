@@ -4,8 +4,11 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Scanner;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -21,8 +24,8 @@ class ClienteCTest {
     private ClienteC cliente;
     private EmprestimoC emprestimos;
 
-    private final String CPFCliente = "03772709117";
-    private final String CPFClienteFormatado = "037.727.091-17";
+    private final String CPFCliente = "11122255566";
+    private final String CPFClienteFormatado = "111.222.555-66";
 
     @BeforeEach
     void setUp() {
@@ -33,7 +36,7 @@ class ClienteCTest {
         String entrada = String.join("\n",
             CPFCliente,
             "Murilo",
-            "67992782850",
+            "67992788082",
             "09102005",
             "M"
         ) + "\n";
@@ -72,7 +75,7 @@ class ClienteCTest {
             CPFClienteFormatado,
             "5",
             "Murilo Novo",
-            "67992956360",
+            "67999998888",
             "21041973",
             "M",
             "6"
@@ -137,7 +140,7 @@ class ClienteCTest {
 
         EmpregadoM empregado = new EmpregadoM(
             "Luiz",
-            "67992956360",
+            "67999998888",
             "11122233344",
             LocalDate.of(1973, 4, 21),
             "Bibliotecario",
