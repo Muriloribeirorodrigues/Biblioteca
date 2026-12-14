@@ -11,14 +11,14 @@ import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
 public class BibliotecaC {
 
-    private final Map<String, BibliotecaM> vetBiblioteca = new LinkedHashMap<>();
+    private final Map<String, BibliotecaM> bibliotecas = new LinkedHashMap<>();
 
     public void cadastrarBiblioteca(Scanner sc) {
 
         String codigo = ValidadorM.lerTextoObrigatorio(sc, "Codigo da biblioteca: ");
         String chave = normalizarCodigo(codigo);
 
-        if (vetBiblioteca.containsKey(chave)) {
+        if (bibliotecas.containsKey(chave)) {
             System.out.println("Codigo de biblioteca ja cadastrado");
             return;
         }
@@ -29,7 +29,7 @@ public class BibliotecaC {
 
         BibliotecaM novaBiblioteca = new BibliotecaM(codigo, nome, endereco, horario);
 
-        vetBiblioteca.put(chave, novaBiblioteca);
+        bibliotecas.put(chave, novaBiblioteca);
 
         System.out.println("Biblioteca cadastrada com sucesso");
     }
@@ -40,24 +40,24 @@ public class BibliotecaC {
             return null;
         }
 
-        return vetBiblioteca.get(normalizarCodigo(codigo));
+        return bibliotecas.get(normalizarCodigo(codigo));
     }
 
     public void listarBibliotecas() {
 
-        if (vetBiblioteca.isEmpty()) {
+        if (bibliotecas.isEmpty()) {
             System.out.println("Sem bibliotecas cadastradas");
             return;
         }
 
-        for (BibliotecaM biblioteca : vetBiblioteca.values()) {
+        for (BibliotecaM biblioteca : bibliotecas.values()) {
             System.out.println(biblioteca);
         }
     }
 
     public void consultarBiblioteca(Scanner sc) {
 
-        if (vetBiblioteca.isEmpty()) {
+        if (bibliotecas.isEmpty()) {
             System.out.println("Sem bibliotecas cadastradas");
             return;
         }
@@ -78,7 +78,7 @@ public class BibliotecaC {
 
     public void atualizarDadosBiblioteca(Scanner sc) {
 
-        if (vetBiblioteca.isEmpty()) {
+        if (bibliotecas.isEmpty()) {
             System.out.println("Sem bibliotecas cadastradas");
             return;
         }
@@ -134,11 +134,27 @@ public class BibliotecaC {
         }
     }
 
-    public List<BibliotecaM> getVetBiblioteca() {
-        return List.copyOf(vetBiblioteca.values());
+    public List<BibliotecaM> getbibliotecas() {
+        return List.copyOf(bibliotecas.values());
     }
 
     private String normalizarCodigo(String codigo) {
         return codigo.trim().toUpperCase();
+    }
+
+    public void salvarDados(){
+        List<String> linhas = bibliotecas.values()
+            .stream()
+            .map(BibliotecaM::toCSV)
+            .toList();
+        
+            Utilidades.salvarLinhas("Biblioteca.txt", linhas);
+    }
+
+    public void carregarDados(){
+        for(String linha : Utilidades.lerLinhas("Biblioteca.txt")){
+            BibliotecaM b = BibliotecaM.fromCSV(linha);
+            bibliotecas.put(b.getCodigo(), b);
+        }
     }
 }

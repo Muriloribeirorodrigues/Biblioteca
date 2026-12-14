@@ -43,10 +43,7 @@ public class ExemplarC {
         return exemplares == null ? List.of() : List.copyOf(exemplares.values());
     }
 
-    public void cadastrarExemplar(
-        Scanner sc,
-        BibliotecaM biblioteca,
-        ObraC obras
+    public void cadastrarExemplar(Scanner sc,BibliotecaM biblioteca,ObraC obras
     ) {
 
         if (biblioteca == null || obras == null) {
@@ -246,5 +243,35 @@ public class ExemplarC {
 
     private String normalizarTombo(String tombo) {
         return tombo.trim().toUpperCase();
+    }
+
+    public void salvarDados(){
+        List<String> linhas = exemplaresPorBiblioteca.values()
+        .stream()
+        .flatMap(mapaInterno -> mapaInterno.values().stream())
+        .map(ExemplarM::toCSV)
+        .toList();
+
+        Utilidades.salvarLinhas("Exemplar.txt", linhas);
+    }
+
+    public void carregarDados(ObraC obras, BibliotecaC bibliotecas){
+        for(String linhas : Utilidades.lerLinhas("Exemplar.txt")){
+            String[] dados = linhas.split(";");
+
+            String isbn = dados[1];
+            String codigo = dados[2];
+            ObraM obra = obras.buscarPorISBN(isbn);
+            BibliotecaM biblioteca = bibliotecas.buscarBibliotecaPorCodigo(codigo);
+
+            if (obra != null && biblioteca != null) {
+                ExemplarM exemplar = ExemplarM.fromCSV(linhas, obra, biblioteca);
+                
+                obterExemplares(biblioteca).put(
+                    normalizarTombo(exemplar.getTombo()),
+                    exemplar
+                );
+            }
+        }
     }
 }

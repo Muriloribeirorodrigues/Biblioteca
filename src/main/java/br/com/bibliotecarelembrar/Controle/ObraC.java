@@ -1,4 +1,3 @@
-
 package br.com.bibliotecarelembrar.Controle;
 
 import java.util.LinkedHashMap;
@@ -252,10 +251,7 @@ public class ObraC {
         System.out.println("Alteracao feita com sucesso");
     }
 
-    private void alterarTudo(
-        Scanner sc,
-        EmprestimoC emprestimos,
-        ObraM obra
+    private void alterarTudo(Scanner sc,EmprestimoC emprestimos,ObraM obra
     ) {
 
         if (emprestimos.possuiEmprestimoAtivoObra(obra)) {
@@ -268,14 +264,6 @@ public class ObraC {
         String novoNome = ValidadorM.lerTextoObrigatorio(
             sc, "Digite o novo nome do livro: "
         );
-
-        for (ObraM existente : obrasPorISBN.values()) {
-            if (existente != obra &&
-                existente.getNomeDoLivro().equalsIgnoreCase(novoNome)) {
-                System.out.println("Ja existe outra obra com esse nome no sistema");
-                return;
-            }
-        }
 
         String novoAutor = ValidadorM.lerTextoSemNumero(
             sc, "Digite o novo autor: "
@@ -393,6 +381,20 @@ public class ObraC {
                 case 3 -> System.out.println("Voltando...");
                 default -> System.out.println("Opcao invalida");
             }
+        }
+    }
+    public void salvarDados(){
+        List<String> linhas = obrasPorISBN.values()
+            .stream()
+            .map(ObraM::toCSV)
+            .toList();
+
+            Utilidades.salvarLinhas("Obras.txt", linhas);
+    }
+    public void carregarDados(){
+        for(String linha : Utilidades.lerLinhas("Obras.txt")){
+            ObraM o = ObraM.fromCSV(linha);
+            obrasPorISBN.put(o.getIsbn(), o);
         }
     }
 }

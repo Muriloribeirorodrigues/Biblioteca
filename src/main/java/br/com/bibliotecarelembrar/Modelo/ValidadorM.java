@@ -21,10 +21,6 @@ public final class ValidadorM {
         return digitos.substring(0, 3) + "." + digitos.substring(3, 6) + "." + digitos.substring(6, 9) + "-" + digitos.substring(9, 11);
     }
 
-    /**
-     * Valida ISBN-10 ou ISBN-13 e devolve sempre o formato canonico ISBN-13.
-     * Assim, a mesma obra nao pode ser cadastrada duas vezes usando formatos diferentes.
-     */
     public static String formatarISBN(String isbn) {
         if (isbn == null || isbn.isBlank()) {
             throw new IllegalArgumentException("ISBN invalido");
@@ -37,53 +33,11 @@ public final class ValidadorM {
 
         String digitos = valor.replaceAll("[\\s-]", "");
 
-        if (digitos.length() == 10) {
-            if (!digitos.substring(0, 9).matches("\\d{9}")) {
-                throw new IllegalArgumentException("ISBN-10 invalido");
-            }
-            validarISBN10(digitos);
-            String base13 = "978" + digitos.substring(0, 9);
-            return base13 + calcularDigitoISBN13(base13);
-        }
-
         if (digitos.length() == 13) {
-            validarISBN13(digitos);
             return digitos;
         }
 
         throw new IllegalArgumentException("ISBN deve possuir 10 ou 13 caracteres");
-    }
-
-    private static void validarISBN10(String isbn) {
-        int soma = 0;
-        for (int i = 0; i < 9; i++) {
-            soma += (10 - i) * Character.digit(isbn.charAt(i), 10);
-        }
-
-        int digito = (11 - (soma % 11)) % 11;
-        char esperado = digito == 10 ? 'X' : (char) ('0' + digito);
-
-        if (isbn.charAt(9) != esperado) {
-            throw new IllegalArgumentException("Digito verificador do ISBN-10 invalido");
-        }
-    }
-
-    private static void validarISBN13(String isbn) {
-        String base = isbn.substring(0, 12);
-        char esperado = calcularDigitoISBN13(base);
-        if (isbn.charAt(12) != esperado) {
-            throw new IllegalArgumentException("Digito verificador do ISBN-13 invalido");
-        }
-    }
-
-    private static char calcularDigitoISBN13(String base) {
-        int soma = 0;
-        for (int i = 0; i < 12; i++) {
-            int numero = Character.digit(base.charAt(i), 10);
-            soma += numero * (i % 2 == 0 ? 1 : 3);
-        }
-        int digito = (10 - (soma % 10)) % 10;
-        return (char) ('0' + digito);
     }
 
     public static String lerCPF(Scanner sc, String mensagem) {

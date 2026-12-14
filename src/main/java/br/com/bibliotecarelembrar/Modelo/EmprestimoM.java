@@ -117,4 +117,38 @@ public class EmprestimoM {
             "\nPrazo de devolucao: " + prazoDevolucao.format(FORMATO) +
             "\nSituacao: " + situacao;
     }
+
+    public String toCSV() {
+        String devolucaoStr = (dataDevolucao == null) ? "null" : dataDevolucao.format(FORMATO);
+
+        return cliente.getCPF() + ";" +
+            empregado.getCPF() + ";" +
+            exemplar.getTombo() + ";" +
+            dataEmprestimo.format(FORMATO) + ";" +
+            prazoDevolucao.format(FORMATO) + ";" +
+            devolucaoStr;
+    }
+
+    public static EmprestimoM fromCSV(
+        String linha,
+        ClienteM cliente,
+        EmpregadoM empregado,
+        ExemplarM exemplar
+    ) {
+        String[] dados = linha.split(";");
+        LocalDateTime dataEmprestimo = LocalDateTime.parse(dados[4], FORMATO);
+        LocalDateTime prazoDevolucao = LocalDateTime.parse(dados[5], FORMATO);
+        LocalDateTime dataDevolucao = dados[6].equals("null")
+            ? null
+            : LocalDateTime.parse(dados[5], FORMATO);
+
+        return new EmprestimoM(
+            cliente,
+            empregado,
+            exemplar,
+            dataEmprestimo,
+            prazoDevolucao,
+            dataDevolucao
+        );
+    }
 }

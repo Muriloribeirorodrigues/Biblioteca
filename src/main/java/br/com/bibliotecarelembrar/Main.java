@@ -1,4 +1,3 @@
-
 package br.com.bibliotecarelembrar;
 
 import java.util.Scanner;
@@ -13,7 +12,6 @@ import br.com.bibliotecarelembrar.Modelo.BibliotecaM;
 import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
 public class Main {
-
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
@@ -27,14 +25,16 @@ public class Main {
 
         int opcao = 0;
 
-        while (opcao != 6) {
+        while (opcao != 8) {
 
             System.out.println("1 - Menu bibliotecas");
             System.out.println("2 - Menu catalogo");
             System.out.println("3 - Menu empregado");
             System.out.println("4 - Menu cliente");
             System.out.println("5 - Menu emprestimos");
-            System.out.println("6 - Sair");
+            System.out.println("6 - Carregar dados");
+            System.out.println("7 - Carregar dados antigos");
+            System.out.println("8 - Sair");
 
             opcao = ValidadorM.lerInt(sc, "Escolha uma opcao: ");
 
@@ -50,7 +50,25 @@ public class Main {
                         sc, bibliotecas, exemplares, empregados, clientes, emprestimos
                     )
                 );
-                case 6 -> System.out.println("Saindo do programa");
+                case 6 ->{
+                    bibliotecas.salvarDados();
+                    obras.salvarDados();
+                    clientes.salvarDados();
+                    empregados.salvarDados();
+                    exemplares.salvarDados();
+                    emprestimos.salvarDados();
+
+                    System.out.println("Dados salvos com sucesso");
+                }
+                case 7 ->{
+                    bibliotecas.carregarDados();
+                    obras.carregarDados();
+                    clientes.carregarDados();
+                    empregados.carregarDados();
+                    exemplares.carregarDados(obras, bibliotecas);
+                    emprestimos.carregarDados(clientes, empregados, bibliotecas, exemplares);
+                }
+                case 8 -> System.out.println("Saindo do programa");
                 default -> System.out.println("Opcao invalida");
             }
         }
@@ -81,7 +99,6 @@ public class Main {
         }
     }
 
-    /** Menu que separa o gerenciamento das obras do gerenciamento dos exemplares. */
     private static void menuCatalogo(
         Scanner sc,
         BibliotecaC bibliotecas,
@@ -288,7 +305,7 @@ public class Main {
         BibliotecaC bibliotecas
     ) {
 
-        if (bibliotecas.getVetBiblioteca().isEmpty()) {
+        if (bibliotecas.getbibliotecas().isEmpty()) {
             System.out.println("Nenhuma biblioteca cadastrada");
             return null;
         }

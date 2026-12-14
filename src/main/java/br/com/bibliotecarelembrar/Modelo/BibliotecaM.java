@@ -45,10 +45,27 @@ public class BibliotecaM {
 
     @Override
     public String toString() {
-        return "------ Biblioteca ------" +
-            "\nCodigo: " + codigo +
+        return "\nCodigo: " + codigo +
             "\nNome: " + nome +
             "\nEndereco: " + endereco +
             "\nHorario de funcionamento: " + horarioFuncionamento;
+    }
+
+    public String toCSV(){
+        return getCodigo() + ";" +
+        getNome() + ";" +
+        getEndereco() + ";" +
+        getHorarioFuncionamento();
+    }
+
+    public static BibliotecaM fromCSV(String linha){
+        String[] dados = linha.split(";");
+
+        String codigo = dados[0];
+        String nome = dados[1];
+        String endereco = dados[2];
+        String horarioFuncionamento = dados[3];
+        BibliotecaM biblioteca = new BibliotecaM(codigo, nome, endereco, horarioFuncionamento);
+        return biblioteca;
     }
 }

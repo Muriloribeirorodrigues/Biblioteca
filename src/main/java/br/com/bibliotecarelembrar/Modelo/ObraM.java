@@ -84,4 +84,26 @@ public class ObraM {
             "\nGenero: " + genero +
             "\nAno de publicacao: " + anoPublicacao;
     }
+
+    public String toCSV(){
+        return getIsbn() + ";" +
+        getNomeDoLivro() + ";" +
+        getAutor() + ";" +
+        getEditora() + ";" +
+        getGenero() + ";" +
+        getAnoPublicacao();
+    }
+
+    public static ObraM fromCSV(String linha){
+        String dados[] = linha.split(";");
+
+        String isbn = dados[0];
+        String nomedolivro = dados[1];
+        String autor = dados[2];
+        String editora = dados[3];
+        String genero = dados[4];
+        int anopublicacao = Integer.parseInt(dados[5]);
+        ObraM obras = new ObraM(isbn, nomedolivro, autor, editora, genero, anopublicacao);
+        return(obras);
+    }
 }

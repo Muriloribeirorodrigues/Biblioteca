@@ -92,4 +92,33 @@ public class ExemplarM {
             "\nDisponivel: " + (isDisponivel() ? "Sim" : "Nao") +
             "\nEm circulacao: " + (ativo ? "Sim" : "Nao");
     }
+
+    public String toCSV(){
+        return getTombo() + ";" +
+        obra.getNomeDoLivro() + ";" +
+        biblioteca.getNome() + ";" +
+        getLocalizacao() + ";" +
+        isDisponivel() + ";" +
+        isAtivo();
+    }
+
+    public static ExemplarM fromCSV(String linha, ObraM obra, BibliotecaM biblioteca){
+        String dados[] = linha.split(";");
+
+        String tombo = dados[0];
+        String localizacao = dados[3];
+        boolean disponivel = Boolean.parseBoolean(dados[4]);
+        boolean ativo = Boolean.parseBoolean(dados[5]);
+        ExemplarM exemplar = new ExemplarM(tombo, localizacao, obra, biblioteca);
+
+        if (!disponivel) {
+            exemplar.emprestarExemplar();
+        }
+
+        if (!ativo) {
+            exemplar.retirarDeCirculacao();
+        }
+
+        return exemplar;
+    }
 }

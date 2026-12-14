@@ -301,4 +301,20 @@ public class EmpregadoC {
 
         System.out.println("Cadastro reativado com sucesso");
     }
+
+    public void salvarDados(){
+        List<String> linhas = empregados.values()
+            .stream()
+            .map(EmpregadoM::toCSV)
+            .toList();
+
+        Utilidades.salvarLinhas("Empregado.txt", linhas);
+    }
+
+    public void carregarDados(){
+        for(String linha : Utilidades.lerLinhas("Empregado.txt")){
+            EmpregadoM e = EmpregadoM.fromCSV(linha);
+            empregados.put(e.getCPF(), e);
+        }
+    }
 }

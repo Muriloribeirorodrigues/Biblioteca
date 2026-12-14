@@ -34,11 +34,7 @@ public class EmprestimoC {
         vetEmprestimo.add(emprestimo);
     }
 
-    /** Regra de negocio: cria e registra um emprestimo sem depender do Scanner. */
-    public EmprestimoM emprestar(
-        EmpregadoM empregado,
-        ClienteM cliente,
-        ExemplarM exemplar
+    public EmprestimoM emprestar(EmpregadoM empregado,ClienteM cliente,ExemplarM exemplar
     ) {
 
         if (empregado == null || cliente == null || exemplar == null) {
@@ -64,13 +60,7 @@ public class EmprestimoC {
         }
 
         LocalDateTime agora = LocalDateTime.now();
-        EmprestimoM novoEmprestimo = new EmprestimoM(
-            cliente,
-            empregado,
-            exemplar,
-            agora,
-            agora.plusDays(14),
-            null
+        EmprestimoM novoEmprestimo = new EmprestimoM(cliente,empregado,exemplar,agora,agora.plusDays(14),null
         );
 
         exemplar.emprestarExemplar();
@@ -79,10 +69,6 @@ public class EmprestimoC {
         return novoEmprestimo;
     }
 
-    /**
-     * Regra de negocio: devolve o exemplar do cliente e encerra o emprestimo.
-     * Retorna null quando nao existe emprestimo ativo para essa combinacao.
-     */
     public EmprestimoM devolver(ClienteM cliente, ExemplarM exemplar) {
 
         if (cliente == null || exemplar == null) {
@@ -104,12 +90,7 @@ public class EmprestimoC {
         return null;
     }
 
-    public void emprestarLivro(
-        BibliotecaC bibliotecas,
-        ExemplarC exemplares,
-        EmpregadoC empregados,
-        ClienteC clientes,
-        Scanner sc
+    public void emprestarLivro(BibliotecaC bibliotecas,ExemplarC exemplares,EmpregadoC empregados,ClienteC clientes,Scanner sc
     ) {
 
         if (bibliotecas == null || exemplares == null ||
@@ -421,5 +402,37 @@ public class EmprestimoC {
 
         System.out.println("Nao ha emprestimos pendentes");
         return true;
+    }
+
+    public void salvarDados(){
+        List<String> linhas = vetEmprestimo.stream()
+        .map(EmprestimoM::toCSV)
+        .toList();
+
+        Utilidades.salvarLinhas("Emprestimos.txt", linhas);
+    }
+
+    public void carregarDados(
+        ClienteC clientes,
+        EmpregadoC empregados,
+        BibliotecaC bibliotecas,
+        ExemplarC exemplares){
+        for(String linhas : Utilidades.lerLinhas("Emprestimos.txt")){
+            String[] dados = linhas.split(";");
+
+            String cpf_c = dados[0];
+            String cpf_e = dados[1];
+            String codigo = dados[2];
+            String tombo = dados[3];
+
+            ClienteM cliente = clientes.buscarPorCPF(cpf_c);
+            EmpregadoM empregado = empregados.buscarEmpregadoPorCPF(cpf_e);
+            BibliotecaM biblioteca = bibliotecas.buscarBibliotecaPorCodigo(codigo);
+            ExemplarM exemplar = exemplares.buscarExemplarPorTombo(tombo, biblioteca);
+            if (cliente != null && empregado != null && exemplar != null) {
+                EmprestimoM emp = EmprestimoM.fromCSV(linhas, cliente, empregado, exemplar);
+                vetEmprestimo.add(emp);
+            }
+        }
     }
 }

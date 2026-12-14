@@ -1,6 +1,7 @@
 package br.com.bibliotecarelembrar.Modelo;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class EmpregadoM extends Pessoa{
     
@@ -22,5 +23,35 @@ public class EmpregadoM extends Pessoa{
     @Override
     public String toString(){
         return super.toString() + "\nCargo: " + cargo;
+    }
+
+    private static final DateTimeFormatter FORMATO_BR = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+    public String toCSV() {
+        return getNome() + ";" +
+            getTelefone() + ";" +
+            getCPF() + ";" +
+            getNascimento().format(FORMATO_BR) + ";" + 
+            getCargo() + ";" +
+            getSexo() + ";" +
+            isAtivo();
+    }
+
+    public static EmpregadoM fromCSV(String linha) {
+        String[] dados = linha.split(";");
+        
+        String nome = dados[0];
+        String telefone = dados[1];
+        String cpf = dados[2];
+        LocalDate nascimento = LocalDate.parse(dados[3], FORMATO_BR);
+        String cargo = dados[4];
+        char sexo = dados[5].charAt(0);
+        boolean ativo = Boolean.parseBoolean(dados[5]);
+        EmpregadoM empregado = new EmpregadoM(nome, telefone, cpf, nascimento, cargo, sexo);
+        
+        if (!ativo) {
+            empregado.desativar();
+        }
+        
+        return empregado;
     }
 }

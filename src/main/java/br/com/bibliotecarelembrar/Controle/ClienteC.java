@@ -55,6 +55,7 @@ public class ClienteC {
         ClienteM novoCliente = new ClienteM(
             nome, telefone, cpf, nascimento, sexo
         );
+        
 
         clientes.put(cpf, novoCliente);
 
@@ -284,5 +285,21 @@ public class ClienteC {
         cliente.ativar();
 
         System.out.println("Cliente reativado com sucesso");
+    }
+
+    public void salvarDados(){
+        List<String> linhas = clientes.values()
+            .stream()
+            .map(ClienteM::toCSV)
+            .toList();
+
+        Utilidades.salvarLinhas("Cliente.txt", linhas);
+    }
+
+    public void carregarDados(){
+        for(String linha : Utilidades.lerLinhas("clientes.txt")){
+            ClienteM c = ClienteM.fromCSV(linha);
+            clientes.put(c.getCPF(), c);
+        }
     }
 }
