@@ -2,8 +2,9 @@ package br.com.bibliotecarelembrar.Controle;
 
 import java.util.Scanner;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -51,7 +52,7 @@ class BibliotecaCTest {
         cadastrarBiblioteca("BIB001", "Biblioteca Central");
         cadastrarBiblioteca("BIB002", "Biblioteca Universitaria");
 
-        assertEquals(2, bibliotecas.getVetBiblioteca().size());
+        assertEquals(2, bibliotecas.getvetBiblioteca().size());
 
         assertNotNull(bibliotecas.buscarBibliotecaPorCodigo("BIB001"));
         assertNotNull(bibliotecas.buscarBibliotecaPorCodigo("BIB002"));
@@ -63,7 +64,7 @@ class BibliotecaCTest {
         cadastrarBiblioteca("BIB001", "Biblioteca Central");
         cadastrarBiblioteca("BIB001", "Outra Biblioteca");
 
-        assertEquals(1, bibliotecas.getVetBiblioteca().size());
+        assertEquals(1, bibliotecas.getvetBiblioteca().size());
 
         assertEquals(
             "Biblioteca Central",

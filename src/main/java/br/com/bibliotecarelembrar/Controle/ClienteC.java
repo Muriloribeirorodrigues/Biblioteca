@@ -111,6 +111,13 @@ public class ClienteC {
         return null;
     }
 
+        public ClienteM buscarCadastroPorCPF(String cpf) {
+        if (cpf == null) {
+            return null;
+        }
+        return clientes.get(cpf);
+    }
+
     public void removerClientePorCPF(Scanner sc, EmprestimoC emprestimos) {
 
         if (semClientes()) {
@@ -293,13 +300,15 @@ public class ClienteC {
             .map(ClienteM::toCSV)
             .toList();
 
-        Utilidades.salvarLinhas("Cliente.txt", linhas);
+        Utilidades.salvarLinhas("Clientes.txt", linhas);
     }
 
-    public void carregarDados(){
-        for(String linha : Utilidades.lerLinhas("clientes.txt")){
-            ClienteM c = ClienteM.fromCSV(linha);
-            clientes.put(c.getCPF(), c);
+    public void carregarDados() {
+        clientes.clear();
+
+        for (String linha : Utilidades.lerLinhas("Cliente.txt")) {
+            ClienteM cliente = ClienteM.fromCSV(linha);
+            clientes.put(cliente.getCPF(), cliente);
         }
     }
 }

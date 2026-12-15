@@ -125,6 +125,13 @@ public class ObraC {
             return;
         }
 
+        if (emprestimos.possuiHistoricoDaObra(obra)) {
+            System.out.println(
+                "Obra possui historico de emprestimos e nao pode ser removida"
+            );
+            return;
+        }
+
         exemplares.removerExemplaresDaObra(obra);
         obrasPorISBN.remove(obra.getIsbn());
 
@@ -391,10 +398,12 @@ public class ObraC {
 
             Utilidades.salvarLinhas("Obras.txt", linhas);
     }
-    public void carregarDados(){
-        for(String linha : Utilidades.lerLinhas("Obras.txt")){
-            ObraM o = ObraM.fromCSV(linha);
-            obrasPorISBN.put(o.getIsbn(), o);
+    public void carregarDados() {
+        obrasPorISBN.clear();
+
+        for (String linha : Utilidades.lerLinhas("Obras.txt")) {
+            ObraM obra = ObraM.fromCSV(linha);
+            obrasPorISBN.put(obra.getIsbn(), obra);
         }
     }
 }

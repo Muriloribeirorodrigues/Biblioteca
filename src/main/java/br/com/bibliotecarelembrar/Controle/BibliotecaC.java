@@ -11,14 +11,14 @@ import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
 public class BibliotecaC {
 
-    private final Map<String, BibliotecaM> bibliotecas = new LinkedHashMap<>();
+    private final Map<String, BibliotecaM> vetBiblioteca = new LinkedHashMap<>();
 
     public void cadastrarBiblioteca(Scanner sc) {
 
         String codigo = ValidadorM.lerTextoObrigatorio(sc, "Codigo da biblioteca: ");
         String chave = normalizarCodigo(codigo);
 
-        if (bibliotecas.containsKey(chave)) {
+        if (vetBiblioteca.containsKey(chave)) {
             System.out.println("Codigo de biblioteca ja cadastrado");
             return;
         }
@@ -29,7 +29,7 @@ public class BibliotecaC {
 
         BibliotecaM novaBiblioteca = new BibliotecaM(codigo, nome, endereco, horario);
 
-        bibliotecas.put(chave, novaBiblioteca);
+        vetBiblioteca.put(chave, novaBiblioteca);
 
         System.out.println("Biblioteca cadastrada com sucesso");
     }
@@ -40,25 +40,25 @@ public class BibliotecaC {
             return null;
         }
 
-        return bibliotecas.get(normalizarCodigo(codigo));
+        return vetBiblioteca.get(normalizarCodigo(codigo));
     }
 
     public void listarBibliotecas() {
 
-        if (bibliotecas.isEmpty()) {
-            System.out.println("Sem bibliotecas cadastradas");
+        if (vetBiblioteca.isEmpty()) {
+            System.out.println("Sem vetBiblioteca cadastradas");
             return;
         }
 
-        for (BibliotecaM biblioteca : bibliotecas.values()) {
+        for (BibliotecaM biblioteca : vetBiblioteca.values()) {
             System.out.println(biblioteca);
         }
     }
 
     public void consultarBiblioteca(Scanner sc) {
 
-        if (bibliotecas.isEmpty()) {
-            System.out.println("Sem bibliotecas cadastradas");
+        if (vetBiblioteca.isEmpty()) {
+            System.out.println("Sem vetBiblioteca cadastradas");
             return;
         }
 
@@ -78,8 +78,8 @@ public class BibliotecaC {
 
     public void atualizarDadosBiblioteca(Scanner sc) {
 
-        if (bibliotecas.isEmpty()) {
-            System.out.println("Sem bibliotecas cadastradas");
+        if (vetBiblioteca.isEmpty()) {
+            System.out.println("Sem vetBiblioteca cadastradas");
             return;
         }
 
@@ -134,8 +134,8 @@ public class BibliotecaC {
         }
     }
 
-    public List<BibliotecaM> getbibliotecas() {
-        return List.copyOf(bibliotecas.values());
+    public List<BibliotecaM> getvetBiblioteca() {
+        return List.copyOf(vetBiblioteca.values());
     }
 
     private String normalizarCodigo(String codigo) {
@@ -143,7 +143,7 @@ public class BibliotecaC {
     }
 
     public void salvarDados(){
-        List<String> linhas = bibliotecas.values()
+        List<String> linhas = vetBiblioteca.values()
             .stream()
             .map(BibliotecaM::toCSV)
             .toList();
@@ -151,10 +151,12 @@ public class BibliotecaC {
             Utilidades.salvarLinhas("Biblioteca.txt", linhas);
     }
 
-    public void carregarDados(){
-        for(String linha : Utilidades.lerLinhas("Biblioteca.txt")){
-            BibliotecaM b = BibliotecaM.fromCSV(linha);
-            bibliotecas.put(b.getCodigo(), b);
+        public void carregarDados() {
+        vetBiblioteca.clear();
+
+        for (String linha : Utilidades.lerLinhas("Biblioteca.txt")) {
+            BibliotecaM biblioteca = BibliotecaM.fromCSV(linha);
+            vetBiblioteca.put(normalizarCodigo(biblioteca.getCodigo()), biblioteca);
         }
     }
 }

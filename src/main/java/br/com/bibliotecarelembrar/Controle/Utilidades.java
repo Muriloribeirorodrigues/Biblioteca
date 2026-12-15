@@ -1,51 +1,58 @@
 package br.com.bibliotecarelembrar.Controle;
 
-import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.util.ArrayList;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
-import java.util.Scanner;
 
-public class Utilidades {
+public final class Utilidades {
 
-    private static final String PASTA_DADOS = "dados/";
-    
+    private static final Path PASTA_DADOS = Path.of("dados");
+
+    private Utilidades() {
+    }
 
     public static void salvarLinhas(String nomeArquivo, List<String> linhas) {
-        File arquivo = new File(PASTA_DADOS + nomeArquivo);
-        if (arquivo.getParentFile() != null) {
-            arquivo.getParentFile().mkdirs();
+        if (nomeArquivo == null || nomeArquivo.isBlank()) {
+            throw new IllegalArgumentException("Nome do arquivo invalido");
         }
-        try (PrintWriter writer = new PrintWriter(new FileWriter(nomeArquivo, false))) {
-            for (String linha : linhas) {
-                writer.println(linha);
-            }
+        if (linhas == null) {
+            throw new IllegalArgumentException("A lista de linhas nao pode ser nula");
+        }
+
+        Path arquivo = PASTA_DADOS.resolve(nomeArquivo);
+
+        try {
+            Files.createDirectories(PASTA_DADOS);
+            Files.write(arquivo, linhas, StandardCharsets.UTF_8);
         } catch (IOException e) {
-            System.out.println("Erro ao salvar o arquivo " + nomeArquivo + ": " + e.getMessage());
+            throw new IllegalStateException(
+                "Erro ao salvar o arquivo " + nomeArquivo, e
+            );
         }
     }
 
     public static List<String> lerLinhas(String nomeArquivo) {
-        List<String> linhas = new ArrayList<>();
-        File arquivo = new File(PASTA_DADOS + nomeArquivo);
-
-        if (!arquivo.exists()) {
-            return linhas;
+        if (nomeArquivo == null || nomeArquivo.isBlank()) {
+            throw new IllegalArgumentException("Nome do arquivo invalido");
         }
 
-        try (Scanner leitor = new Scanner(arquivo)) {
-            while (leitor.hasNextLine()) {
-                String linha = leitor.nextLine();
-                if (!linha.isBlank()) {
-                    linhas.add(linha);
-                }
-            }
+        Path arquivo = PASTA_DADOS.resolve(nomeArquivo);
+
+        if (!Files.exists(arquivo)) {
+            return List.of();
+        }
+
+        try {
+            return Files.readAllLines(arquivo, StandardCharsets.UTF_8)
+                .stream()
+                .filter(linha -> !linha.isBlank())
+                .toList();
         } catch (IOException e) {
-            System.out.println("Erro ao ler o arquivo " + nomeArquivo + ": " + e.getMessage());
+            throw new IllegalStateException(
+                "Erro ao ler o arquivo " + nomeArquivo, e
+            );
         }
-
-        return linhas;
     }
 }

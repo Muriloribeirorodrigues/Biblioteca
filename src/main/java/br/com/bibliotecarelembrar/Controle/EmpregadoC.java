@@ -111,6 +111,13 @@ public class EmpregadoC {
         return null;
     }
 
+    public EmpregadoM buscarCadastroPorCPF(String cpf) {
+        if (cpf == null) {
+            return null;
+        }
+        return empregados.get(cpf);
+    }
+
     public void removeEmpregado(Scanner sc, EmprestimoC emprestimos) {
 
         if (semEmpregado()) {
@@ -311,10 +318,12 @@ public class EmpregadoC {
         Utilidades.salvarLinhas("Empregado.txt", linhas);
     }
 
-    public void carregarDados(){
-        for(String linha : Utilidades.lerLinhas("Empregado.txt")){
-            EmpregadoM e = EmpregadoM.fromCSV(linha);
-            empregados.put(e.getCPF(), e);
+    public void carregarDados() {
+        empregados.clear();
+
+        for (String linha : Utilidades.lerLinhas("Empregado.txt")) {
+            EmpregadoM empregado = EmpregadoM.fromCSV(linha);
+            empregados.put(empregado.getCPF(), empregado);
         }
     }
 }

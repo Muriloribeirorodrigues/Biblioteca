@@ -48,6 +48,10 @@ public class ExemplarM {
         return ativo;
     }
 
+    public boolean isEmprestado() {
+        return !disponivel;
+    }
+
     public void setLocalizacao(String localizacao) {
         this.localizacao = ValidadorM.validarTexto(localizacao, "Localizacao: ");
     }
@@ -93,28 +97,54 @@ public class ExemplarM {
             "\nEm circulacao: " + (ativo ? "Sim" : "Nao");
     }
 
-    public String toCSV(){
+    public String toCSV() {
         return getTombo() + ";" +
-        obra.getNomeDoLivro() + ";" +
-        biblioteca.getNome() + ";" +
-        getLocalizacao() + ";" +
-        isDisponivel() + ";" +
-        isAtivo();
+            obra.getIsbn() + ";" +
+            biblioteca.getCodigo() + ";" +
+            getLocalizacao() + ";" +
+            isEmprestado() + ";" +
+            isAtivo();
     }
 
-    public static ExemplarM fromCSV(String linha, ObraM obra, BibliotecaM biblioteca){
-        String dados[] = linha.split(";");
-
-        String tombo = dados[0];
-        String localizacao = dados[3];
-        boolean disponivel = Boolean.parseBoolean(dados[4]);
-        boolean ativo = Boolean.parseBoolean(dados[5]);
-        ExemplarM exemplar = new ExemplarM(tombo, localizacao, obra, biblioteca);
-
-        if (!disponivel) {
-            exemplar.emprestarExemplar();
+    public static ExemplarM fromCSV(
+        String linha,
+        ObraM obra,
+        BibliotecaM biblioteca
+    ) {
+        String[] dados = linha.split(";", -1);
+        if (dados.length != 6) {
+            throw new IllegalArgumentException("Linha de exemplar invalida");
+        }
+        if (obra == null || biblioteca == null) {
+            throw new IllegalArgumentException("Obra e biblioteca sao obrigatorias");
         }
 
+        String tombo = dados[0];
+        String isbn = dados[1];
+        String codigoBiblioteca = dados[2];
+        String localizacao = dados[3];
+        boolean emprestado = Boolean.parseBoolean(dados[4]);
+        boolean ativo = Boolean.parseBoolean(dados[5]);
+
+        if (!obra.getIsbn().equals(isbn) ||
+            !biblioteca.getCodigo().equalsIgnoreCase(codigoBiblioteca)) {
+            throw new IllegalArgumentException(
+                "Obra ou biblioteca da linha CSV nao corresponde ao exemplar"
+            );
+        }
+        if (emprestado && !ativo) {
+            throw new IllegalArgumentException(
+                "Um exemplar fora de circulacao nao pode estar emprestado"
+            );
+        }
+
+        ExemplarM exemplar = new ExemplarM(
+            tombo, localizacao, obra, biblioteca
+        );
+
+        if (emprestado) {
+            exemplar.emprestarExemplar();
+        }
         if (!ativo) {
             exemplar.retirarDeCirculacao();
         }

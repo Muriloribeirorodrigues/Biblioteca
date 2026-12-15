@@ -119,10 +119,13 @@ public class EmprestimoM {
     }
 
     public String toCSV() {
-        String devolucaoStr = (dataDevolucao == null) ? "null" : dataDevolucao.format(FORMATO);
+        String devolucaoStr = dataDevolucao == null
+            ? "null"
+            : dataDevolucao.format(FORMATO);
 
         return cliente.getCPF() + ";" +
             empregado.getCPF() + ";" +
+            exemplar.getBiblioteca().getCodigo() + ";" +
             exemplar.getTombo() + ";" +
             dataEmprestimo.format(FORMATO) + ";" +
             prazoDevolucao.format(FORMATO) + ";" +
@@ -135,12 +138,16 @@ public class EmprestimoM {
         EmpregadoM empregado,
         ExemplarM exemplar
     ) {
-        String[] dados = linha.split(";");
+        String[] dados = linha.split(";", -1);
+        if (dados.length != 7) {
+            throw new IllegalArgumentException("Linha de emprestimo invalida");
+        }
+
         LocalDateTime dataEmprestimo = LocalDateTime.parse(dados[4], FORMATO);
         LocalDateTime prazoDevolucao = LocalDateTime.parse(dados[5], FORMATO);
         LocalDateTime dataDevolucao = dados[6].equals("null")
             ? null
-            : LocalDateTime.parse(dados[5], FORMATO);
+            : LocalDateTime.parse(dados[6], FORMATO);
 
         return new EmprestimoM(
             cliente,

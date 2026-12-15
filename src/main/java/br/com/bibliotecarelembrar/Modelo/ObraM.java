@@ -76,8 +76,7 @@ public class ObraM {
 
     @Override
     public String toString() {
-        return "------ Obra ------" +
-            "\nISBN: " + isbn +
+        return "\nISBN: " + isbn +
             "\nNome do livro: " + nomeDoLivro +
             "\nAutor: " + autor +
             "\nEditora: " + editora +

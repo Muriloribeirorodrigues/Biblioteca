@@ -262,6 +262,20 @@ public class EmprestimoC {
         return false;
     }
 
+        public boolean possuiHistoricoDaObra(ObraM obra) {
+        if (obra == null) {
+            return false;
+        }
+
+        for (EmprestimoM emprestimo : vetEmprestimo) {
+            if (emprestimo.getExemplar().getObra().getIsbn().equals(obra.getIsbn())) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public boolean possuiEmprestimoAtivoExemplar(ExemplarM exemplar) {
         if (exemplar == null) {
             return false;

@@ -255,23 +255,32 @@ public class ExemplarC {
         Utilidades.salvarLinhas("Exemplar.txt", linhas);
     }
 
-    public void carregarDados(ObraC obras, BibliotecaC bibliotecas){
-        for(String linhas : Utilidades.lerLinhas("Exemplar.txt")){
-            String[] dados = linhas.split(";");
+    public void carregarDados(ObraC obras, BibliotecaC bibliotecas) {
+        exemplaresPorBiblioteca.clear();
+
+        for (String linha : Utilidades.lerLinhas("Exemplar.txt")) {
+            String[] dados = linha.split(";", -1);
+            if (dados.length != 6) {
+                throw new IllegalArgumentException("Linha de exemplar invalida");
+            }
 
             String isbn = dados[1];
             String codigo = dados[2];
+
             ObraM obra = obras.buscarPorISBN(isbn);
             BibliotecaM biblioteca = bibliotecas.buscarBibliotecaPorCodigo(codigo);
 
-            if (obra != null && biblioteca != null) {
-                ExemplarM exemplar = ExemplarM.fromCSV(linhas, obra, biblioteca);
-                
-                obterExemplares(biblioteca).put(
-                    normalizarTombo(exemplar.getTombo()),
-                    exemplar
+            if (obra == null || biblioteca == null) {
+                throw new IllegalStateException(
+                    "Nao foi possivel localizar a obra ou biblioteca do exemplar " + dados[0]
                 );
             }
+
+            ExemplarM exemplar = ExemplarM.fromCSV(linha, obra, biblioteca);
+            obterExemplares(biblioteca).put(
+                normalizarTombo(exemplar.getTombo()),
+                exemplar
+            );
         }
     }
 }

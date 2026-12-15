@@ -36,22 +36,28 @@ public class EmpregadoM extends Pessoa{
             isAtivo();
     }
 
-    public static EmpregadoM fromCSV(String linha) {
-        String[] dados = linha.split(";");
-        
+        public static EmpregadoM fromCSV(String linha) {
+        String[] dados = linha.split(";", -1);
+        if (dados.length != 7) {
+            throw new IllegalArgumentException("Linha de empregado invalida");
+        }
+
         String nome = dados[0];
         String telefone = dados[1];
         String cpf = dados[2];
         LocalDate nascimento = LocalDate.parse(dados[3], FORMATO_BR);
         String cargo = dados[4];
         char sexo = dados[5].charAt(0);
-        boolean ativo = Boolean.parseBoolean(dados[5]);
-        EmpregadoM empregado = new EmpregadoM(nome, telefone, cpf, nascimento, cargo, sexo);
-        
+        boolean ativo = Boolean.parseBoolean(dados[6]);
+
+        EmpregadoM empregado = new EmpregadoM(
+            nome, telefone, cpf, nascimento, cargo, sexo
+        );
+
         if (!ativo) {
             empregado.desativar();
         }
-        
+
         return empregado;
     }
 }
