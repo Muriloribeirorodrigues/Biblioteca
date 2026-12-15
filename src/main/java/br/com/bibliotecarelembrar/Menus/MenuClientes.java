@@ -4,13 +4,10 @@ import java.util.Scanner;
 
 import br.com.bibliotecarelembrar.Controle.ClienteC;
 import br.com.bibliotecarelembrar.Controle.EmprestimoC;
+import static br.com.bibliotecarelembrar.Controle.Utilidades.executar;
 import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
 public class MenuClientes {
-
-    private static void executar(Runnable acao) {
-        acao.run();
-    }
     
     public static void menuCliente(
         Scanner sc,

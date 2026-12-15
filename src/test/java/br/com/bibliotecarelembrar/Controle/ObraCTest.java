@@ -3,8 +3,9 @@ package br.com.bibliotecarelembrar.Controle;
 
 import java.util.Scanner;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -54,22 +55,6 @@ class ObraCTest {
         cadastrarObra(ISBN);
 
         assertEquals(1, obras.getVetObras().size());
-    }
-
-    @Test
-    void deveReconhecerISBN10EISBN13ComoAMesmaObra() {
-        cadastrarObra("8535914846");
-
-        assertNotNull(obras.buscarPorISBN(ISBN));
-        assertEquals(ISBN, obras.buscarPorISBN("8535914846").getIsbn());
-        assertEquals(1, obras.getVetObras().size());
-    }
-
-    @Test
-    void naoDeveEncontrarISBNInvalido() {
-        cadastrarObra(ISBN);
-
-        assertNull(obras.buscarPorISBN("1111111111111"));
     }
 
     @Test

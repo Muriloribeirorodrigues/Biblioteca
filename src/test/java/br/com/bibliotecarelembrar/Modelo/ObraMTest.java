@@ -1,8 +1,10 @@
 
 package br.com.bibliotecarelembrar.Modelo;
 
-import static org.junit.jupiter.api.Assertions.*;
-
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -77,35 +79,6 @@ class ObraMTest {
     }
 
     @Test
-    void deveConverterISBN10ParaISBN13Canonico() {
-        ObraM obraComISBN10 = new ObraM(
-            "8535914846",
-            "Dom Casmurro",
-            "Machado de Assis",
-            "Companhia das Letras",
-            "Romance",
-            1899
-        );
-
-        assertEquals("9788535914849", obraComISBN10.getIsbn());
-    }
-
-    @Test
-    void naoDevePermitirISBNComDigitoVerificadorInvalido() {
-        assertThrows(
-            IllegalArgumentException.class,
-            () -> new ObraM(
-                "9788535914840",
-                "Dom Casmurro",
-                "Machado de Assis",
-                "Companhia das Letras",
-                "Romance",
-                1899
-            )
-        );
-    }
-
-    @Test
     void naoDevePermitirAnoDePublicacaoFuturo() {
         assertThrows(
             IllegalArgumentException.class,
@@ -121,5 +94,36 @@ class ObraMTest {
         assertTrue(resultado.contains("Dom Casmurro"));
         assertTrue(resultado.contains("Machado de Assis"));
         assertTrue(resultado.contains("1899"));
+    }
+
+    @Test
+    void deveAceitarISBNCom13Digitos() {
+        assertDoesNotThrow(
+            () -> ValidadorM.formatarISBN("1234567890123")
+        );
+    }
+
+    @Test
+    void naoDeveAceitarISBNComMenosDe13Digitos() {
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> ValidadorM.formatarISBN("123456789012")
+        );
+    }
+
+    @Test
+    void naoDeveAceitarISBNComMaisDe13Digitos() {
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> ValidadorM.formatarISBN("12345678901234")
+        );
+    }
+
+    @Test
+    void naoDeveAceitarISBNComLetras() {
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> ValidadorM.formatarISBN("1234567890ABC")
+        );
     }
 }

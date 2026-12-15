@@ -3,13 +3,10 @@ package br.com.bibliotecarelembrar.Menus;
 import java.util.Scanner;
 
 import br.com.bibliotecarelembrar.Controle.BibliotecaC;
+import static br.com.bibliotecarelembrar.Controle.Utilidades.executar;
 import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
 public class MenuBibliotecas {
-
-    private static void executar(Runnable acao) {
-        acao.run();
-    }
 
     public static void menuBibliotecas(
         Scanner sc,

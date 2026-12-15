@@ -22,23 +22,15 @@ public final class ValidadorM {
     }
 
     public static String formatarISBN(String isbn) {
-        if (isbn == null || isbn.isBlank()) {
-            throw new IllegalArgumentException("ISBN invalido");
-        }
 
-        String valor = isbn.trim().toUpperCase();
-        if (!valor.matches("[0-9X\\- ]+")) {
-            throw new IllegalArgumentException("ISBN deve conter apenas digitos, hifens ou espacos");
-        }
-
-        String digitos = valor.replaceAll("[\\s-]", "");
-
-        if (digitos.length() == 13) {
-            return digitos;
-        }
-
-        throw new IllegalArgumentException("ISBN deve possuir 10 ou 13 caracteres");
+    if (isbn == null || !isbn.matches("\\d{13}")) {
+        throw new IllegalArgumentException(
+            "O ISBN deve possuir exatamente 13 digitos numericos."
+        );
     }
+
+    return isbn;
+}
 
     public static String lerCPF(Scanner sc, String mensagem) {
     while (true) {

@@ -55,4 +55,14 @@ public final class Utilidades {
             );
         }
     }
+
+    public static void executar(Runnable acao) {
+
+        try {
+            acao.run();
+
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            System.out.println("Erro: " + e.getMessage());
+        }
+    }
 }

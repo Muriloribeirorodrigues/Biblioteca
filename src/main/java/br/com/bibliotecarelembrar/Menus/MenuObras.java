@@ -5,13 +5,10 @@ import java.util.Scanner;
 import br.com.bibliotecarelembrar.Controle.EmprestimoC;
 import br.com.bibliotecarelembrar.Controle.ExemplarC;
 import br.com.bibliotecarelembrar.Controle.ObraC;
+import static br.com.bibliotecarelembrar.Controle.Utilidades.executar;
 import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
 public class MenuObras {
-
-    private static void executar(Runnable acao) {
-        acao.run();
-    }
 
     public static void menuObras(
         Scanner sc,

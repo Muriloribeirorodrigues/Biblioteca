@@ -9,6 +9,7 @@ import br.com.bibliotecarelembrar.Controle.EmpregadoC;
 import br.com.bibliotecarelembrar.Controle.EmprestimoC;
 import br.com.bibliotecarelembrar.Controle.ExemplarC;
 import br.com.bibliotecarelembrar.Controle.ObraC;
+import static br.com.bibliotecarelembrar.Controle.Utilidades.executar;
 import br.com.bibliotecarelembrar.Menus.MenuBibliotecas;
 import br.com.bibliotecarelembrar.Menus.MenuCatalogo;
 import br.com.bibliotecarelembrar.Menus.MenuClientes;
@@ -115,15 +116,5 @@ public class Main {
         empregados.carregarDados();
         exemplares.carregarDados(obras, bibliotecas);
         emprestimos.carregarDados(clientes, empregados, bibliotecas, exemplares);
-    }
-
-    private static void executar(Runnable acao) {
-
-        try {
-            acao.run();
-
-        } catch (IllegalArgumentException | IllegalStateException e) {
-            System.out.println("Erro: " + e.getMessage());
-        }
     }
 }
