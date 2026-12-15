@@ -431,6 +431,8 @@ public class EmprestimoC {
         EmpregadoC empregados,
         BibliotecaC bibliotecas,
         ExemplarC exemplares){
+        
+        vetEmprestimo.clear();
         for(String linhas : Utilidades.lerLinhas("Emprestimos.txt")){
             String[] dados = linhas.split(";");
 

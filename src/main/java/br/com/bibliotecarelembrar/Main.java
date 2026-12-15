@@ -30,8 +30,6 @@ public class Main {
         ClienteC clientes = new ClienteC();
         EmprestimoC emprestimos = new EmprestimoC();
 
-        carregarDados(bibliotecas, obras, clientes, empregados, exemplares, emprestimos);
-
         int opcao = 0;
 
         while (opcao != 8) {

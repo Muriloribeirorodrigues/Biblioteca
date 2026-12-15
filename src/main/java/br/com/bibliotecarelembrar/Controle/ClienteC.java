@@ -306,7 +306,7 @@ public class ClienteC {
     public void carregarDados() {
         clientes.clear();
 
-        for (String linha : Utilidades.lerLinhas("Cliente.txt")) {
+        for (String linha : Utilidades.lerLinhas("Clientes.txt")) {
             ClienteM cliente = ClienteM.fromCSV(linha);
             clientes.put(cliente.getCPF(), cliente);
         }
