@@ -26,7 +26,7 @@ class EmprestimoMTest {
 
         cliente = new ClienteM(
             "Murilo",
-            "67992782850",
+            "67999889999",
             "11122255566",
             LocalDate.of(2005, 10, 9),
             'M'
@@ -34,7 +34,7 @@ class EmprestimoMTest {
 
         empregado = new EmpregadoM(
             "Luiz",
-            "67992956360",
+            "67999998888",
             "11122233344",
             LocalDate.of(1973, 4, 21),
             "Bibliotecario",

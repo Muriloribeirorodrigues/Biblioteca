@@ -136,8 +136,8 @@ class EmpregadoCTest {
 
         ClienteM cliente = new ClienteM(
             "Murilo",
-            "67992782850",
-            "03772709117",
+            "67999889999",
+            "45678912345",
             LocalDate.of(2005, 10, 9),
             'M'
         );

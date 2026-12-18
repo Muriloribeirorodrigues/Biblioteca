@@ -441,8 +441,8 @@ public class EmprestimoC {
             String codigo = dados[2];
             String tombo = dados[3];
 
-            ClienteM cliente = clientes.buscarPorCPF(cpf_c);
-            EmpregadoM empregado = empregados.buscarEmpregadoPorCPF(cpf_e);
+            ClienteM cliente = clientes.buscarCadastroPorCPF(cpf_c);
+            EmpregadoM empregado = empregados.buscarCadastroPorCPF(cpf_e);
             BibliotecaM biblioteca = bibliotecas.buscarBibliotecaPorCodigo(codigo);
             ExemplarM exemplar = exemplares.buscarExemplarPorTombo(tombo, biblioteca);
             if (cliente != null && empregado != null && exemplar != null) {
