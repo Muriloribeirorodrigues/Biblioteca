@@ -4,6 +4,10 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.List;
 
 public final class Utilidades {
@@ -65,4 +69,15 @@ public final class Utilidades {
             System.out.println("Erro: " + e.getMessage());
         }
     }
+
+    public static void conectarBanco() {
+        try (Connection conexao = DriverManager.getConnection(
+                "jdbc:postgresql://localhost:5432/biblioteca", "postgres", "ucdb");
+            Statement stm = conexao.createStatement()) {
+            System.out.println("Banco de dados conectado com sucesso");
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 }
+

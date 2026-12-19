@@ -1,6 +1,10 @@
 
 package br.com.bibliotecarelembrar;
 
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.Scanner;
 
 import br.com.bibliotecarelembrar.Controle.BibliotecaC;
@@ -18,8 +22,20 @@ import br.com.bibliotecarelembrar.Menus.MenuEmprestimos;
 import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 
 public class Main {
-
     public static void main(String[] args) {
+
+        try{
+            Connection conexao = DriverManager.getConnection("jdbc:postgresql://localhost:5432/biblioteca",
+            "postgres", "ucdb");
+            if( conexao!= null){
+                System.out.println("Banco de dados conectado com sucesso");
+                Statement stm = conexao.createStatement();
+            } else{
+                System.out.println("Conexao falhou");
+            }
+        }catch(SQLException e) {
+            e.printStackTrace();
+        }
 
         Scanner sc = new Scanner(System.in);
 

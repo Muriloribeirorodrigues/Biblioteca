@@ -2,6 +2,7 @@
 package br.com.bibliotecarelembrar.Controle;
 
 import java.time.LocalDate;
+import java.sql.*;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,8 +11,13 @@ import java.util.Scanner;
 import br.com.bibliotecarelembrar.Modelo.ClienteM;
 import br.com.bibliotecarelembrar.Modelo.Pessoa;
 import br.com.bibliotecarelembrar.Modelo.ValidadorM;
+import br.com.bibliotecarelembrar.Main;
 
 public class ClienteC {
+
+    public ClienteC() {
+        Utilidades.conectarBanco();
+    }
 
     private final Map<String, ClienteM> clientes = new LinkedHashMap<>();
 
@@ -62,18 +68,32 @@ public class ClienteC {
         System.out.println("Cliente cadastrado");
     }
 
-    public void listarClientes() {
+    public void listarClientes(Statement stm) {
 
         if (semClientes()) {
             return;
         }
 
+        String sql = "select c.id_pessoa, p.nome,p.cpf,p.nascimento,p.sexo,p.telefone,p.ativo FROM Cliente c
+                    INNER JOIN Pessoa p ON c.id_pessoa = p.id";
+        try{
+            ResultSet result = stm.executeQuery(sql);
+            while(result.next){
+                System.out.println("id :" + result.getInt("c.id_pessoa") + ", nome :" + result.getString("p.nome" + 
+                ", cpf: " + result.getString("p.cpf") + ", nascimento" + result.getDate("p.nascimento") + ", sexo: " + 
+                result.getChar("p.sexo") + ", telefone: " + result.getString("p.telefone") + ", ativo: " + result.getBoolean("p.ativo");
+                ))
+            }
+        }catch(SQLException e){
+            e.PrintStackTrace();
+        }
         List<ClienteM> ativos = clientes.values()
             .stream()
             .filter(ClienteM::isAtivo)
             .toList();
 
         Pessoa.listarPessoas(ativos);
+        
     }
 
     public void buscarClientePorCPF(Scanner sc) {
@@ -311,4 +331,6 @@ public class ClienteC {
             clientes.put(cliente.getCPF(), cliente);
         }
     }
+
+    
 }
