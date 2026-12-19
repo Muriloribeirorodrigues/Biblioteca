@@ -70,14 +70,9 @@ public final class Utilidades {
         }
     }
 
-    public static void conectarBanco() {
-        try (Connection conexao = DriverManager.getConnection(
+    public static Connection conectarBanco() throws SQLException {
+        return DriverManager.getConnection(
                 "jdbc:postgresql://localhost:5432/biblioteca", "postgres", "ucdb");
-            Statement stm = conexao.createStatement()) {
-            System.out.println("Banco de dados conectado com sucesso");
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
     }
 }
 

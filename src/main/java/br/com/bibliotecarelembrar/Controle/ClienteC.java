@@ -1,8 +1,11 @@
 
 package br.com.bibliotecarelembrar.Controle;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDate;
-import java.sql.*;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -11,12 +14,15 @@ import java.util.Scanner;
 import br.com.bibliotecarelembrar.Modelo.ClienteM;
 import br.com.bibliotecarelembrar.Modelo.Pessoa;
 import br.com.bibliotecarelembrar.Modelo.ValidadorM;
-import br.com.bibliotecarelembrar.Main;
 
 public class ClienteC {
 
-    public ClienteC() {
-        Utilidades.conectarBanco();
+    static {
+        try {
+            Utilidades.conectarBanco();
+        } catch (SQLException e) {
+            throw new ExceptionInInitializerError(e);
+        }
     }
 
     private final Map<String, ClienteM> clientes = new LinkedHashMap<>();
@@ -68,24 +74,40 @@ public class ClienteC {
         System.out.println("Cliente cadastrado");
     }
 
-    public void listarClientes(Statement stm) {
+    public void listarClientes() {
 
         if (semClientes()) {
             return;
         }
 
-        String sql = "select c.id_pessoa, p.nome,p.cpf,p.nascimento,p.sexo,p.telefone,p.ativo FROM Cliente c
-                    INNER JOIN Pessoa p ON c.id_pessoa = p.id";
+        String sql = """
+            SELECT
+                c.id_pessoa,
+                p.nome,
+                p.cpf,
+                p.nascimento,
+                p.sexo,
+                p.telefone,
+                p.ativo
+            FROM Cliente c
+            INNER JOIN Pessoa p ON c.id_pessoa = p.id
+            """;
         try{
-            ResultSet result = stm.executeQuery(sql);
-            while(result.next){
-                System.out.println("id :" + result.getInt("c.id_pessoa") + ", nome :" + result.getString("p.nome" + 
-                ", cpf: " + result.getString("p.cpf") + ", nascimento" + result.getDate("p.nascimento") + ", sexo: " + 
-                result.getChar("p.sexo") + ", telefone: " + result.getString("p.telefone") + ", ativo: " + result.getBoolean("p.ativo");
-                ))
+            Connection conexao = Utilidades.conectarBanco();
+            PreparedStatement stm = conexao.prepareStatement(sql);
+            ResultSet result = stm.executeQuery();
+            boolean encontrou = false;
+            while(result.next()){
+                encontrou = true;
+                System.out.println("id :" + result.getInt("id_pessoa") + ", nome :" + result.getString("nome") +
+                    ", cpf: " + result.getString("cpf") + ", nascimento: " + result.getDate("nascimento") + ", sexo: " +
+                    result.getString("sexo") + ", telefone: " + result.getString("telefone") + ", ativo: " + result.getBoolean("ativo"));
+            }
+            if(!encontrou){
+                System.out.println("Nenhum cliente cadastrado");
             }
         }catch(SQLException e){
-            e.PrintStackTrace();
+            System.out.println("Erro ao consultar cliente " + e.getMessage());
         }
         List<ClienteM> ativos = clientes.values()
             .stream()
