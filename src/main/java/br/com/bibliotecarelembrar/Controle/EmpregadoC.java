@@ -42,7 +42,7 @@ public class EmpregadoC {
                 SET ativo = TRUE
                 WHERE cpf = ? AND
                 p.ativo = FALSE AND
-                AND EXISTS(
+                EXISTS(
                     SELECT 1
                     FROM Cliente c
                     WHERE c.id_pessoa = p.id)
@@ -94,13 +94,13 @@ public class EmpregadoC {
     public int inserirBancoDeDados(String cpf,LocalDate nascimento,String nome,char sexo,String telefone,String cargo)
         throws SQLException {
             String sql = """
-                INSERT INTO Pessoa(cpf,nascimento,nome,sexo,telefone,ativo)
+                INSERT INTO Pessoa(cpf,nascimento,nome,sexo,telefone)
                 VALUES(?,?,?,?,?)
                 RETURNING id
             """;
             String sqlempregado = """
                 INSERT INTO Empregado(id_pessoa,cargo)
-                VALUES(?)
+                VALUES(?,?)
             """;
         try (Connection conexao = Utilidades.conectarBanco()){
             conexao.setAutoCommit(false);
@@ -445,12 +445,14 @@ public class EmpregadoC {
                         );
                     String novoCargo = ValidadorM.lerTextoSemNumero(sc,"Digite o novo cargo do empregado: ");
                     String sql = """
+                    UPDATE Pessoa
+                    SET nome = ?,
+                    telefone = ?,
+                    nascimento = ?,
+                    sexo = ?
+                    WHERE cpf = ?;
                     UPDATE Empregado e
-                    SET p.nome = ?,
-                    p.telefone = ?,
-                    p.nascimento = ?,
-                    p.sexo = ?,
-                    e.cargo = ?
+                    SET cargo = ?
                     FROM Pessoa p
                     WHERE p.cpf = ? AND
                     e.id_pessoa = p.id
@@ -458,10 +460,10 @@ public class EmpregadoC {
                     try(Connection conexao = Utilidades.conectarBanco();
                         PreparedStatement stm = conexao.prepareStatement(sql)){
                             stm.setString(1, (novoNome));
-                            stm.setString(1, (novoTelefone));
-                            stm.setDate(1, java.sql.Date.valueOf(novoNascimento));
-                            stm.setString(1, String.valueOf(novoSexo));
-                            stm.setString(1, (novoCargo));
+                            stm.setString(2, (novoTelefone));
+                            stm.setDate(3, java.sql.Date.valueOf(novoNascimento));
+                            stm.setString(4, String.valueOf(novoSexo));
+                            stm.setString(5, (novoCargo));
                             stm.setString(6, cpf);
                             int linhasalteradas = stm.executeUpdate();
                             if(linhasalteradas == 1){

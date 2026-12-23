@@ -70,8 +70,23 @@ public final class Utilidades {
     }
 
     public static Connection conectarBanco() throws SQLException {
-        return DriverManager.getConnection(
-                "jdbc:postgresql://localhost:5432/biblioteca", "postgres", "ucdb");
+
+    String usuario = System.getenv("DB_USUARIO");
+    String senha = System.getenv("DB_SENHA");
+
+    if (usuario == null || usuario.isBlank()
+            || senha == null || senha.isBlank()) {
+
+        throw new SQLException(
+            "Variaveis de ambiente do banco nao configuradas."
+        );
+    }
+
+    return DriverManager.getConnection(
+        "jdbc:postgresql://localhost:5432/biblioteca",
+        usuario,
+        senha
+            );
     }
 }
 
