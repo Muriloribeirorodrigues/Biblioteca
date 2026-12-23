@@ -142,7 +142,7 @@ class ClienteCTest {
             "Luiz",
             "67999998888",
             "11122233344",
-            LocalDate.of(1973, 4, 21),
+            LocalDate.of(1973, 7, 24),
             "Bibliotecario",
             'M'
         );

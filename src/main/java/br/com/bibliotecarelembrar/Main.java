@@ -20,7 +20,6 @@ import br.com.bibliotecarelembrar.Modelo.ValidadorM;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-
         BibliotecaC bibliotecas = new BibliotecaC();
         ObraC obras = new ObraC();
         ExemplarC exemplares = new ExemplarC();
